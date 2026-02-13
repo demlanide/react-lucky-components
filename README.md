@@ -1,4 +1,4 @@
-# @split-buddy/react-native-components
+# @demlanide/react-lucky-components
 
 Styled React Native components extracted for reuse: **Switch**, **Tabs** (floating glass tab bar), and tab icons. Built for Expo / React Native with TypeScript.
 
@@ -14,7 +14,7 @@ Styled React Native components extracted for reuse: **Switch**, **Tabs** (floati
 In your React Native / Expo app:
 
 ```bash
-npm install @split-buddy/react-native-components
+npm install @demlanide/react-lucky-components
 ```
 
 Peer dependencies (install if not already present):
@@ -31,7 +31,7 @@ Peer dependencies (install if not already present):
 ### Switch
 
 ```tsx
-import { Switch } from '@split-buddy/react-native-components';
+import { Switch } from '@demlanide/react-lucky-components';
 
 // Standalone toggle
 <Switch value={on} onValueChange={setOn} />
@@ -54,8 +54,8 @@ import {
   ActivityTabIcon,
   AccountTabIcon,
   useFloatingTabBarScrollPadding,
-} from '@split-buddy/react-native-components';
-import type { TabItem } from '@split-buddy/react-native-components';
+} from '@demlanide/react-lucky-components';
+import type { TabItem } from '@demlanide/react-lucky-components';
 
 const tabs: TabItem[] = [
   {

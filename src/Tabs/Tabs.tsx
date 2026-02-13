@@ -7,7 +7,7 @@
  *
  * @example
  * ```tsx
- * import { Tabs, GroupTabIcon } from '@split-buddy/react-native-components';
+ * import { Tabs, GroupTabIcon } from '@demlanide/react-lucky-components';
  *
  * const tabs: TabItem[] = [
  *   { name: 'GroupsTab', label: 'Group', component: GroupsNav, icon: ({ color, size }) => <GroupTabIcon color={color} size={size} /> },
