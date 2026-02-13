@@ -1,0 +1,23 @@
+/**
+ * Switch dimensions and design tokens (from Figma node 1:2991).
+ * List-cell typography uses Figma design variables.
+ */
+
+/* ── Toggle dimensions ─────────────────────────────────────────────── */
+export const TRACK_WIDTH = 64;
+export const TRACK_HEIGHT = 28;
+export const TRACK_PADDING = 2;
+export const KNOB_WIDTH = 39;
+export const KNOB_HEIGHT = 24;
+export const TRAVEL = TRACK_WIDTH - TRACK_PADDING * 2 - KNOB_WIDTH; // 21 px
+
+/* "I" indicator — centred in the non-knob area when the switch is ON */
+export const INDICATOR_HEIGHT = 10;
+export const INDICATOR_LEFT = TRACK_PADDING + (TRAVEL - 1) / 2;
+
+/* ── List-cell typography (Figma design variables) ────────────────── */
+export const TEXT_PRIMARY = '#2C2C2C'; // Text/Primary
+export const TEXT_SECONDARY = '#738295'; // Text/Secondary
+
+/* ── List-cell image ───────────────────────────────────────────────── */
+export const IMG_SIZE = 44;
