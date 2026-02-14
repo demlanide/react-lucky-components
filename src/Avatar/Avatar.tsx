@@ -21,6 +21,8 @@ export interface AvatarProps {
   imageSource?: ImageSourcePropType;
   /** Name used to derive initials and accessibility label. */
   name?: string;
+  /** Email address to display below the name. */
+  email?: string;
   /** Avatar diameter in pixels. */
   size?: number;
   /** Optional container style override. */
@@ -35,6 +37,10 @@ export interface AvatarProps {
   shapes?: AvatarShape;
   /** Shows a bottom-right edit badge for profile-photo updates. */
   canEdit?: boolean;
+  /** When true, displays the name below the avatar. */
+  withName?: boolean;
+  /** When true, displays the email below the name. */
+  withEmail?: boolean;
   /** Forwarded to root container. */
   testID?: string;
   /** Custom accessibility label. */
@@ -44,6 +50,7 @@ export interface AvatarProps {
 export function Avatar({
   imageSource: source,
   name,
+  email,
   size = DEFAULT_AVATAR_SIZE,
   style,
   textStyle,
@@ -51,6 +58,8 @@ export function Avatar({
   textColor = AVATAR_COLORS.text,
   shapes,
   canEdit = false,
+  withName = false,
+  withEmail = false,
   testID,
   accessibilityLabel,
 }: AvatarProps) {
@@ -61,7 +70,9 @@ export function Avatar({
     romb: rombShape,
   };
 
-  return (
+  const showDetails = (withName && name) || (withEmail && email);
+
+  const avatarNode = (
     <View
       testID={testID}
       accessibilityRole="image"
@@ -72,7 +83,7 @@ export function Avatar({
           width: size,
           height: size,
         },
-        style,
+        !showDetails && style,
       ]}
     >
       {shapes && (
@@ -155,6 +166,32 @@ export function Avatar({
           <EditPhotoIcon size={editIconSize} color={AVATAR_COLORS.editBadgeIcon} />
         </View>
       )}
+    </View>
+  );
+
+  if (!showDetails) {
+    return avatarNode;
+  }
+
+  return (
+    <View style={[styles.wrapper, style]}>
+      {avatarNode}
+      {withName && name ? (
+        <Text
+          style={[styles.nameText, { fontSize: 32 }]}
+          numberOfLines={1}
+        >
+          {name}
+        </Text>
+      ) : null}
+      {withEmail && email ? (
+        <Text
+          style={[styles.emailText, { fontSize: 16 }]}
+          numberOfLines={1}
+        >
+          {email}
+        </Text>
+      ) : null}
     </View>
   );
 }

@@ -3,6 +3,9 @@ import { typography } from '../theme';
 import { AVATAR_COLORS } from './constants';
 
 export const styles = StyleSheet.create({
+  wrapper: {
+    alignItems: 'center',
+  },
   container: {
     position: 'relative',
   },
@@ -35,5 +38,16 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 0,
     resizeMode: 'contain',
+  },
+  nameText: {
+    marginTop: 12,
+    fontWeight: typography.fontWeight.bold,
+    color: AVATAR_COLORS.text,
+    textAlign: 'center',
+  },
+  emailText: {
+    marginTop: 4,
+    color: '#8E8E93',
+    textAlign: 'center',
   },
 });
