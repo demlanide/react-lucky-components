@@ -13,7 +13,7 @@ import {
 } from './constants';
 
 export const styles = StyleSheet.create({
-  /* Toggle */
+  /* ── Toggle ──────────────────────────────────────────────────────── */
   track: {
     width: TRACK_WIDTH,
     height: TRACK_HEIGHT,
@@ -40,16 +40,15 @@ export const styles = StyleSheet.create({
     opacity: 0.5,
   },
 
-  /* List-cell layout (Figma node 13:996, Right=Switch variant) */
+  /* ── List-cell layout ────────────────────────────────────────────── */
   cell: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 16,
     gap: 8,
   },
-  /** No left padding when there's no leading image — avoids double margin with parent content padding */
-  cellNoLeadingImage: {
-    paddingLeft: 0,
+  cellDisabled: {
+    opacity: 0.5,
   },
   leading: {
     flex: 1,
@@ -90,6 +89,20 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     lineHeight: 18,
     letterSpacing: -0.08,
+    color: TEXT_SECONDARY,
+  },
+
+  /* ── Navigation trailing (detail text + chevron) ─────────────────── */
+  trailingNavigation: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  detail: {
+    fontSize: 17,
+    fontWeight: '400',
+    lineHeight: 22,
+    letterSpacing: -0.43,
     color: TEXT_SECONDARY,
   },
 });

@@ -1,5 +1,5 @@
 /**
- * Switch dimensions and design tokens (from Figma node 1:2991).
+ * ListCell dimensions and design tokens (from Figma node 1:2991 / 27:776).
  * List-cell typography uses Figma design variables.
  */
 
@@ -21,3 +21,8 @@ export const TEXT_SECONDARY = '#738295'; // Text/Secondary
 
 /* ── List-cell image ───────────────────────────────────────────────── */
 export const IMG_SIZE = 44;
+
+/* ── Chevron (navigation trailing) ─────────────────────────────────── */
+export const CHEVRON_CONTAINER_SIZE = 24;
+export const CHEVRON_STROKE_WIDTH = 2;
+export const CHEVRON_COLOR = '#C7C7CC';

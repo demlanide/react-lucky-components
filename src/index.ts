@@ -1,5 +1,5 @@
-export { Switch } from './Switch/Switch';
-export type { SwitchProps } from './Switch/Switch';
+export { ListCell } from './ListCell/ListCell';
+export type { ListCellProps } from './ListCell/ListCell';
 
 export { Avatar } from './Avatar';
 export type { AvatarProps } from './Avatar';

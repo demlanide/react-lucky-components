@@ -1,10 +1,10 @@
 # @demlanide/react-lucky-components
 
-Styled React Native components extracted for reuse: **Switch**, **Tabs** (floating glass tab bar), and tab icons. Built for Expo / React Native with TypeScript.
+Styled React Native components extracted for reuse: **ListCell**, **Tabs** (floating glass tab bar), and tab icons. Built for Expo / React Native with TypeScript.
 
 ## Contents
 
-- **Switch** – Toggle with optional list-cell layout (title, subtitle, image).
+- **ListCell** – Versatile list-cell row with two trailing modes: **switch** (animated toggle) and **navigation** (detail text + chevron). Also works as a standalone toggle when no title is provided.
 - **Tabs** – Bottom tab navigator with frosted-glass pill design; uses `@react-navigation/bottom-tabs` with a custom tab bar.
 - **Tab icons** – `GroupTabIcon`, `ActivityTabIcon`, `AccountTabIcon` (SVG).
 - **useFloatingTabBarScrollPadding** – Hook for scroll padding above the floating tab bar.
@@ -28,22 +28,40 @@ Peer dependencies (install if not already present):
 
 ## Usage
 
-### Switch
+### ListCell
 
 ```tsx
-import { Switch } from '@demlanide/react-lucky-components';
+import { ListCell } from '@demlanide/react-lucky-components';
 
-// Standalone toggle
-<Switch value={on} onValueChange={setOn} />
+// Standalone toggle (no title)
+<ListCell value={on} onValueChange={setOn} />
 
-// List cell with label
-<Switch
+// List cell with switch trailing (default)
+<ListCell
   value={notifications}
   onValueChange={setNotifications}
   title="Notifications"
-  subtitle="Push and email"
+  subtitle="About transactions, debt, new expenses"
+/>
+
+// Navigation with detail text + chevron
+<ListCell
+  trailing="navigation"
+  title="Preferred Currency"
+  detail="£ · GBR"
+  onPress={() => navigation.navigate('Currency')}
+/>
+
+// Navigation with chevron only
+<ListCell
+  trailing="navigation"
+  title="Policies and terms"
+  onPress={() => navigation.navigate('Policies')}
 />
 ```
+
+> **Migration note:** `Switch` is still exported as an alias for backward
+> compatibility. New code should use `ListCell`.
 
 ### Tabs
 
@@ -95,7 +113,7 @@ function AccountScreen() {
 
 ### Theming
 
-Components use a small built-in theme (`colors.primary`, `colors.gray300`, etc.). Override via props where supported (e.g. `activeTintColor`, `inactiveTintColor` on `Tabs`; `activeTrackColor`, `inactiveTrackColor`, `thumbColor` on `Switch`). The package also exports `colors` and `typography` from `./theme` if you need them.
+Components use a small built-in theme (`colors.primary`, `colors.gray300`, etc.). Override via props where supported (e.g. `activeTintColor`, `inactiveTintColor` on `Tabs`; `activeTrackColor`, `inactiveTrackColor`, `thumbColor` on `ListCell`). The package also exports `colors` and `typography` from `./theme` if you need them.
 
 ## Repo setup: вынести в отдельный GitHub и публикация в npm
 
