@@ -4,7 +4,13 @@
 
 import { StyleSheet, Platform } from 'react-native';
 import { colors, typography } from '../theme';
-import { TAB_WIDTH, PILL_RADIUS, LABEL_SIZE } from './constants';
+import {
+  TAB_WIDTH,
+  PILL_RADIUS,
+  LABEL_SIZE,
+  SELECTED_TAB_BACKGROUND,
+  PILL_INSET,
+} from './constants';
 
 export const styles = StyleSheet.create({
   /* Absolute-positioned wrapper – floats over content so blur has something to frost */
@@ -39,6 +45,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     borderRadius: PILL_RADIUS,
     overflow: 'hidden',
+    padding: PILL_INSET,
   },
 
   /*
@@ -71,14 +78,14 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.7)',
   },
 
-  /* Selection indicator – darker inset pill so selected tab reads clearly (Figma) */
+  /* Selection indicator – light inset pill (Figma: fills/vibrant tertiary) */
   indicator: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    bottom: 0,
+    top: PILL_INSET,
+    left: PILL_INSET,
+    bottom: PILL_INSET,
     width: TAB_WIDTH,
-    backgroundColor: 'rgba(0, 0, 0, 0.12)',
+    backgroundColor: SELECTED_TAB_BACKGROUND,
     borderRadius: PILL_RADIUS,
   },
 

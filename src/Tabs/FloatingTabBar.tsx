@@ -22,6 +22,7 @@ import {
   TAB_WIDTH,
   ICON_SIZE,
   BLUR_INTENSITY,
+  DEFAULT_ACTIVE_COLOR,
   DEFAULT_INACTIVE_COLOR,
 } from './constants';
 import { styles } from './styles';
@@ -94,8 +95,9 @@ export function FloatingTabBar({
               const tab = tabs[index];
               if (!tab) return null;
 
-              // Icon and label stay black for both selected and unselected (selection = darker pill only)
-              const tintColor = inactiveColor ?? DEFAULT_INACTIVE_COLOR;
+              const tintColor = isFocused
+                ? activeColor ?? DEFAULT_ACTIVE_COLOR
+                : inactiveColor ?? DEFAULT_INACTIVE_COLOR;
 
               const onPress = () => {
                 const event = navigation.emit({

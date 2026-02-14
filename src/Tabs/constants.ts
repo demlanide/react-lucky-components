@@ -4,8 +4,8 @@
 
 import { colors } from '../theme';
 
-/** Width of each individual tab button (px) – Figma: w-[72px] */
-export const TAB_WIDTH = 72;
+/** Width of each individual tab button (px), tuned to match reference proportions */
+export const TAB_WIDTH = 86;
 
 /** Border-radius of the pill container – Figma: rounded-[296px] (fully rounded) */
 export const PILL_RADIUS = 100;
@@ -16,17 +16,23 @@ export const DEFAULT_ACTIVE_COLOR = colors.primary; // #007AFF
 /** Inactive tab tint – Figma: --labels---vibrant---controls/primary #404040 */
 export const DEFAULT_INACTIVE_COLOR = '#404040';
 
+/** Selected tab background – Figma: --fills---vibrant/tertiary #ededed */
+export const SELECTED_TAB_BACKGROUND = '#EDEDED';
+
 /** Label font size – Figma: 10px */
 export const LABEL_SIZE = 10;
 
 /** Default icon size passed to the icon render function */
-export const ICON_SIZE = 22;
+export const ICON_SIZE = 24;
+
+/** Inner inset around the tab row inside the main glass capsule */
+export const PILL_INSET = 4;
 
 /** Blur intensity for liquid glass – higher so content silhouettes show through (0-100) */
 export const BLUR_INTENSITY = 56;
 
-/** Total height of the pill (top-pad + icon + gap + label + bottom-pad) */
-export const PILL_HEIGHT = 6 + 28 + 1 + 12 + 7; // 54
+/** Total height of the pill including the capsule inset */
+export const PILL_HEIGHT = PILL_INSET + 6 + 28 + 1 + 12 + 7 + PILL_INSET; // 62
 
 /** Vertical padding above the pill in the tab bar container – Figma: pt-[16px] */
 export const TAB_BAR_TOP_PADDING = 16;
