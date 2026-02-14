@@ -67,6 +67,7 @@
     "url": "https://github.com/your-org/react-native-components.git"
   },
   "dependencies": {
-    "@babel/plugin-proposal-export-namespace-from": "^7.18.9"
+    "@babel/plugin-proposal-export-namespace-from": "^7.18.9",
+    "styled-components": "^6.3.9"
   }
 }

@@ -1,53 +1,92 @@
-import { StyleSheet } from 'react-native';
+import styled from 'styled-components/native';
 import { typography } from '../theme';
-import { AVATAR_COLORS } from './constants';
 
-export const styles = StyleSheet.create({
-  wrapper: {
-    alignItems: 'center',
-  },
-  container: {
-    position: 'relative',
-  },
-  content: {
-    zIndex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: AVATAR_COLORS.border,
-    backgroundColor: AVATAR_COLORS.background,
-  },
-  image: {
-    width: '100%',
-    height: '100%',
-  },
-  initials: {
-    fontWeight: typography.fontWeight.semibold,
-    color: AVATAR_COLORS.text,
-  },
-  editBadge: {
-    position: 'absolute',
-    zIndex: 2,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: AVATAR_COLORS.editBadgeBackground,
-    borderColor: AVATAR_COLORS.border,
-  },
-  shape: {
-    position: 'absolute',
-    zIndex: 0,
-    resizeMode: 'contain',
-  },
-  nameText: {
-    marginTop: 12,
-    fontWeight: typography.fontWeight.bold,
-    color: AVATAR_COLORS.text,
-    textAlign: 'center',
-  },
-  emailText: {
-    marginTop: 4,
-    color: '#8E8E93',
-    textAlign: 'center',
-  },
-});
+export const DEFAULT_AVATAR_SIZE = 40;
+export const FALLBACK_INITIALS = '?';
+
+export const AVATAR_COLORS = {
+  background: '#E5E5EA',
+  text: '#1C1C1E',
+  border: '#FFFFFF',
+  editBadgeBackground: '#2C2C2C',
+  editBadgeIcon: '#FFFFFF',
+} as const;
+
+export const Wrapper = styled.View`
+  align-items: center;
+`;
+
+export const Container = styled.View<{ size: number }>`
+  position: relative;
+  width: ${({ size }) => `${size}px`};
+  height: ${({ size }) => `${size}px`};
+`;
+
+export const TopRightShape = styled.Image`
+  position: absolute;
+  width: 108px;
+  height: 109px;
+  top: -36px;
+  right: -35px;
+  z-index: 10;
+`;
+
+export const BottomLeftShape = styled.Image`
+  position: absolute;
+  width: 88px;
+  height: 89px;
+  left: -13px;
+  bottom: -13px;
+  z-index: 10;
+`;
+
+export const AvatarContent = styled.View<{ size: number, backgroundColor: string, borderColor: string }>`
+  width: ${({ size }) => `${size}px`};
+  height: ${({ size }) => `${size}px`};
+  border-radius: ${({ size }) => `${size / 2}px`};
+  background-color: ${({ backgroundColor }) => backgroundColor};
+  border-width: 1px;
+  border-color: ${({ borderColor }) => borderColor};
+  overflow: hidden;
+`;
+
+export const AvatarImage = styled.Image<{ size: number,  }>`
+  width: ${({ size }) => `${size}px`};
+  height: ${({ size }) => `${size}px`};
+`;
+
+export const AvatarInitials = styled.Text<{ size: number, textColor: string }>`
+  font-size: ${({ size }) => `${Math.max(12, Math.floor(size * 0.4))}px`};
+  color: ${({ textColor }) => textColor};
+  font-weight: ${typography.fontWeight.semibold};
+  text-align: center;
+  line-height: ${({ size }) => `${size}px`};
+`;
+
+export const EditBadge = styled.View<{ size: number }>`
+  position: absolute;
+  right: 0px;
+  bottom: 0px;
+  width: ${({ size }) => `${size}px`};
+  height: ${({ size }) => `${size}px`};
+  border-radius: ${({ size }) => `${size / 2}px`};
+  z-index: 2;
+  justify-content: center;
+  align-items: center;
+  background-color: ${AVATAR_COLORS.editBadgeBackground};
+  border-width: 1px;
+  border-color: ${AVATAR_COLORS.border};
+`;
+
+export const AvatarName = styled.Text<{ textColor: string }>`
+  margin-top: 8px;
+  font-size: 32px;
+  color: ${({ textColor }) => textColor};
+  font-weight: ${typography.fontWeight.semibold};
+`;
+
+export const AvatarEmail = styled.Text<{ textColor: string }>`
+  font-size: 16px;
+  color: ${({ textColor }) => textColor};
+  font-weight: ${typography.fontWeight.medium};
+`;
