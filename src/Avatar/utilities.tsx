@@ -1,5 +1,8 @@
 import Svg, { Path } from "react-native-svg";
 import { AVATAR_COLORS, FALLBACK_INITIALS } from "./styles";
+import { Alert } from "react-native";
+import * as ImagePicker from 'expo-image-picker';
+import { DEFAULT_EDIT_PHOTO_COPY } from "./consts";
 
 export function getAvatarInitials(name?: string | null): string {
     if (name == null || name.trim().length === 0) {
@@ -41,3 +44,57 @@ export function EditPhotoIcon({ size = 20, color = AVATAR_COLORS.editBadgeIcon }
         </Svg>
     );
 }
+
+export const pickFromGallery = async (onPhotoSelected: (imageUri: string) => void) => {
+    if (!onPhotoSelected) return;
+    try {
+        const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (status !== 'granted') {
+        Alert.alert(
+            'Permission required',
+            DEFAULT_EDIT_PHOTO_COPY.permissionLibrary,
+            [{ text: 'OK' }]
+        );
+        return;
+        }
+        const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: 'images',
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.8,
+        });
+        if (!result.canceled && result.assets[0]) {
+        onPhotoSelected(result.assets[0].uri);
+        }
+    } catch (err) {
+        console.error('[Avatar] Failed to pick image:', err);
+        Alert.alert(DEFAULT_EDIT_PHOTO_COPY.alertTitle, DEFAULT_EDIT_PHOTO_COPY.errorSelect);
+    }
+};
+
+export const takePhoto = async (onPhotoSelected: (imageUri: string) => void) => {
+    if (!onPhotoSelected) return;
+    try {
+        const { status } = await ImagePicker.requestCameraPermissionsAsync();
+        if (status !== 'granted') {
+            Alert.alert(
+                'Permission required',
+                DEFAULT_EDIT_PHOTO_COPY.permissionCamera,
+                [{ text: 'OK' }]
+            );
+            return;
+        }
+        const result = await ImagePicker.launchCameraAsync({
+            mediaTypes: 'images',
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.8,
+        });
+        if (!result.canceled && result.assets[0]) {
+            onPhotoSelected?.(result.assets[0].uri);
+        }
+    } catch (err) {
+        console.error('[Avatar] Failed to take photo:', err);
+        Alert.alert(DEFAULT_EDIT_PHOTO_COPY.alertTitle, DEFAULT_EDIT_PHOTO_COPY.errorCapture);
+    }
+};

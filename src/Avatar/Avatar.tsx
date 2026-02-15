@@ -1,3 +1,4 @@
+import { Alert, Pressable } from 'react-native';
 import {
   AVATAR_COLORS,
   DEFAULT_AVATAR_SIZE,
@@ -7,14 +8,15 @@ import {
   AvatarImage,
   AvatarInitials,
   AvatarName,
+  AvatarNameContainer,
   BottomLeftShape,
   Container,
   EditBadge,
   TopRightShape,
   Wrapper,
 } from './styles';
-import { AvatarProps, AvatarShape } from './types';
-import { getAvatarInitials, EditPhotoIcon } from './utilities';
+import { AvatarProps } from './types';
+import { getAvatarInitials, EditPhotoIcon, pickFromGallery, takePhoto } from './utilities';
 import rombShape from './Shapes/romb.png';
 
 export function Avatar({
@@ -26,13 +28,13 @@ export function Avatar({
   backgroundColor = AVATAR_COLORS.background,
   textColor = AVATAR_COLORS.text,
   shapes,
-  canEdit = false,
+  onPhotoChange,
   testID,
   accessibilityLabel,
 }: AvatarProps) {
   const initials = getAvatarInitials(name);
   const label = accessibilityLabel ?? (name ? `${name} avatar` : 'User avatar');
-  const editIconSize = 20;
+  const editBadgeSize = 20;
   const shapesMap = {
     romb: rombShape,
   };
@@ -68,17 +70,23 @@ export function Avatar({
           {initials}
         </AvatarInitials>
       )}
-      {canEdit && (
-        <EditBadge
-          size={editIconSize}
-          accessible={false}
-          importantForAccessibility="no-hide-descendants"
-        >
-          <EditPhotoIcon size={editIconSize} color={AVATAR_COLORS.editBadgeIcon} />
-        </EditBadge>
-      )}
     </AvatarContent>
   );
+
+  const handleEditPhoto = () => {
+    if (!onPhotoChange) return;
+    Alert.alert('Profile photo', 'Choose an option', [
+      {
+        text: 'Choose from gallery',
+        onPress: () => pickFromGallery(onPhotoChange),
+      },
+      {
+        text: 'Take photo',
+        onPress: () => takePhoto(onPhotoChange),
+      },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
+  };
 
   const avatarNode = (
     <Container
@@ -89,24 +97,42 @@ export function Avatar({
     >
       {shapesNode}
       {avatarContentNode}
+      {onPhotoChange && (
+        <EditBadge
+          as={Pressable}
+          onPress={handleEditPhoto}
+          size={editBadgeSize}
+          accessible={true}
+          accessibilityRole="button"
+          accessibilityLabel="Edit profile photo"
+          importantForAccessibility="no-hide-descendants"
+          testID="edit-avatar-button"
+          backgroundColor={AVATAR_COLORS.editBadgeBackground}
+          borderColor={AVATAR_COLORS.border}
+        >
+          <EditPhotoIcon size={editBadgeSize} color={AVATAR_COLORS.editBadgeIcon} />
+        </EditBadge>
+      )}
     </Container>
   );
 
-  const nameNode = name && email && (
-    <>
-      <AvatarName
-        textColor={textColor}
-        numberOfLines={1}
-      >
-        {name}
-      </AvatarName>
-      <AvatarEmail
-        textColor={textColor}
-        numberOfLines={1}
-      >
-        {email}
-      </AvatarEmail>
-    </>
+  const nameNode = (
+    <AvatarNameContainer>
+      {name && (
+        <AvatarName
+          numberOfLines={1}
+        >
+          {name}
+        </AvatarName>
+      )}
+      {email && (
+        <AvatarEmail
+          numberOfLines={1}
+        >
+          {email}
+        </AvatarEmail>
+      )}
+    </AvatarNameContainer>
   );
 
   return (

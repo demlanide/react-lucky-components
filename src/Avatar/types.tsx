@@ -21,10 +21,12 @@ export interface AvatarProps {
   backgroundColor?: string;
   /** Fallback initials text color when no image is provided. */
   textColor?: string;
+  /** Fallback secondary text color when no image is provided. */
+  secondaryTextColor?: string;
   /** Decorative shape treatment around avatar. */
   shapes?: AvatarShape;
-  /** Shows a bottom-right edit badge for profile-photo updates. */
-  canEdit?: boolean;
+  /** Called when the user taps the edit badge. Use this to open gallery/camera and then pass the selected image to your API. */
+  onPhotoChange?: (imageUri: string) => void;
   /** Forwarded to root container. */
   testID?: string;
   /** Custom accessibility label. */

@@ -63,30 +63,43 @@ export const AvatarInitials = styled.Text<{ size: number, textColor: string }>`
   line-height: ${({ size }) => `${size}px`};
 `;
 
-export const EditBadge = styled.View<{ size: number }>`
+export const EditBadge = styled.View<{ size: number, backgroundColor: string, borderColor: string }>`
+  border-radius: 100%;
+  right: 10px;
+  bottom: 10px;
+  padding: 12px;
   position: absolute;
-  right: 0px;
-  bottom: 0px;
-  width: ${({ size }) => `${size}px`};
-  height: ${({ size }) => `${size}px`};
-  border-radius: ${({ size }) => `${size / 2}px`};
   z-index: 2;
   justify-content: center;
   align-items: center;
-  background-color: ${AVATAR_COLORS.editBadgeBackground};
+  background-color: ${({ backgroundColor }) => backgroundColor};
   border-width: 1px;
-  border-color: ${AVATAR_COLORS.border};
+  border-color: ${({ borderColor }) => borderColor};
 `;
 
-export const AvatarName = styled.Text<{ textColor: string }>`
-  margin-top: 8px;
+export const AvatarNameContainer = styled.View`
+  margin-top: 16px;
+`;
+
+export const AvatarName = styled.Text`
+  overflow: hidden;
+  color: #2C2C2C;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-family: "SF Pro";
   font-size: 32px;
-  color: ${({ textColor }) => textColor};
-  font-weight: ${typography.fontWeight.semibold};
+  font-weight: 590;
+  letter-spacing: 0.16px;
+  margin-bottom: 4px;
 `;
 
-export const AvatarEmail = styled.Text<{ textColor: string }>`
+export const AvatarEmail = styled.Text`
+  overflow: hidden;
+  color: #738295;
+  text-align: center;
+  text-overflow: ellipsis;
+  font-family: "SF Pro";
   font-size: 16px;
-  color: ${({ textColor }) => textColor};
-  font-weight: ${typography.fontWeight.medium};
+  font-weight: 400;
+  letter-spacing: 0.08px;
 `;
