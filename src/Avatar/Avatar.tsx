@@ -1,8 +1,5 @@
 import { Alert, Pressable } from 'react-native';
 import {
-  AVATAR_COLORS,
-  DEFAULT_AVATAR_SIZE,
-
   AvatarContent,
   AvatarEmail,
   AvatarImage,
@@ -18,6 +15,10 @@ import {
 import { AvatarProps } from './types';
 import { getAvatarInitials, EditPhotoIcon, pickFromGallery, takePhoto } from './utilities';
 import rombShape from './Shapes/romb.png';
+import {
+  AVATAR_COLORS,
+  DEFAULT_AVATAR_SIZE
+} from './consts';
 
 export function Avatar({
   imageSource,

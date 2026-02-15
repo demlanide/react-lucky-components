@@ -1,8 +1,7 @@
 import Svg, { Path } from "react-native-svg";
-import { AVATAR_COLORS, FALLBACK_INITIALS } from "./styles";
+import { AVATAR_COLORS, DEFAULT_EDIT_PHOTO_COPY, FALLBACK_INITIALS } from "./consts";
 import { Alert } from "react-native";
 import * as ImagePicker from 'expo-image-picker';
-import { DEFAULT_EDIT_PHOTO_COPY } from "./consts";
 
 export function getAvatarInitials(name?: string | null): string {
     if (name == null || name.trim().length === 0) {
