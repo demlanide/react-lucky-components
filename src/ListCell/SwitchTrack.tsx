@@ -1,6 +1,6 @@
 import React from 'react';
 import { Animated } from 'react-native';
-import { styles } from './styles';
+import { CircleOff, Indicator, Knob, Track } from './styles';
 
 export interface SwitchTrackProps {
   /** Animated track background (interpolated color) */
@@ -9,6 +9,8 @@ export interface SwitchTrackProps {
   translateX: Animated.AnimatedInterpolation<number>;
   /** Animated indicator opacity */
   indicatorOpacity: Animated.AnimatedInterpolation<number>;
+  /** Animated circle opacity (off state) */
+  circleOpacity: Animated.AnimatedInterpolation<number>;
   /** Knob and indicator colour */
   thumbColor: string;
   disabled?: boolean;
@@ -21,29 +23,24 @@ export function SwitchTrack({
   trackBg,
   translateX,
   indicatorOpacity,
+  circleOpacity,
   thumbColor,
   disabled = false,
 }: SwitchTrackProps) {
   return (
-    <Animated.View
-      style={[
-        styles.track,
-        { backgroundColor: trackBg },
-        disabled && styles.trackDisabled,
-      ]}
+    <Track
+      $disabled={disabled}
+      style={{ backgroundColor: trackBg }}
     >
-      <Animated.View
-        style={[
-          styles.indicator,
-          { opacity: indicatorOpacity, backgroundColor: thumbColor },
-        ]}
+      <Indicator
+        style={{ opacity: indicatorOpacity, backgroundColor: thumbColor }}
       />
-      <Animated.View
-        style={[
-          styles.knob,
-          { backgroundColor: thumbColor, transform: [{ translateX }] },
-        ]}
+      <CircleOff
+        style={{ opacity: circleOpacity, borderColor: thumbColor }}
       />
-    </Animated.View>
+      <Knob
+        style={{ backgroundColor: thumbColor, transform: [{ translateX }] }}
+      />
+    </Track>
   );
 }

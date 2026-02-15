@@ -1,4 +1,5 @@
-import { StyleSheet } from 'react-native';
+import { Animated, Pressable } from 'react-native';
+import styled from 'styled-components/native';
 import {
   TRACK_HEIGHT,
   TRACK_WIDTH,
@@ -7,102 +8,119 @@ import {
   KNOB_WIDTH,
   INDICATOR_HEIGHT,
   INDICATOR_LEFT,
+  CIRCLE_SIZE,
+  CIRCLE_OFF_LEFT,
   TEXT_PRIMARY,
   TEXT_SECONDARY,
   IMG_SIZE,
 } from './constants';
 
-export const styles = StyleSheet.create({
-  /* ── Toggle ──────────────────────────────────────────────────────── */
-  track: {
-    width: TRACK_WIDTH,
-    height: TRACK_HEIGHT,
-    borderRadius: TRACK_HEIGHT / 2,
-    overflow: 'hidden',
-  },
-  knob: {
-    position: 'absolute',
-    top: TRACK_PADDING,
-    left: TRACK_PADDING,
-    width: KNOB_WIDTH,
-    height: KNOB_HEIGHT,
-    borderRadius: KNOB_HEIGHT / 2,
-  },
-  indicator: {
-    position: 'absolute',
-    left: INDICATOR_LEFT,
-    top: (TRACK_HEIGHT - INDICATOR_HEIGHT) / 2,
-    width: 1,
-    height: INDICATOR_HEIGHT,
-    borderRadius: 0.5,
-  },
-  trackDisabled: {
-    opacity: 0.5,
-  },
+/* ── Toggle ────────────────────────────────────────────────────────── */
 
-  /* ── List-cell layout ────────────────────────────────────────────── */
-  cell: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    gap: 8,
-  },
-  cellDisabled: {
-    opacity: 0.5,
-  },
-  leading: {
-    flex: 1,
-    height: IMG_SIZE,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  leadingWithImage: {
-    gap: 8,
-  },
-  imageWrapper: {
-    width: IMG_SIZE,
-    height: IMG_SIZE,
-    borderRadius: 6,
-    overflow: 'hidden',
-    borderWidth: 0.5,
-    borderColor: 'rgba(0,0,0,0.06)',
-  },
-  image: {
-    width: IMG_SIZE,
-    height: IMG_SIZE,
-    borderRadius: 6,
-  },
-  titleGroup: {
-    flexShrink: 1,
-    justifyContent: 'center',
-    paddingBottom: 2,
-  },
-  title: {
-    fontSize: 17,
-    fontWeight: '400',
-    lineHeight: 22,
-    letterSpacing: -0.43,
-    color: TEXT_PRIMARY,
-  },
-  subtitle: {
-    fontSize: 13,
-    fontWeight: '400',
-    lineHeight: 18,
-    letterSpacing: -0.08,
-    color: TEXT_SECONDARY,
-  },
+export const Track = styled(Animated.View)<{ $disabled?: boolean }>`
+  width: ${TRACK_WIDTH}px;
+  height: ${TRACK_HEIGHT}px;
+  border-radius: ${TRACK_HEIGHT / 2}px;
+  overflow: hidden;
+  opacity: ${({ $disabled }) => ($disabled ? 0.5 : 1)};
+`;
 
-  /* ── Navigation trailing (detail text + chevron) ─────────────────── */
-  trailingNavigation: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  detail: {
-    fontSize: 17,
-    fontWeight: '400',
-    lineHeight: 22,
-    letterSpacing: -0.43,
-    color: TEXT_SECONDARY,
-  },
-});
+export const Knob = styled(Animated.View)`
+  position: absolute;
+  top: ${TRACK_PADDING}px;
+  left: ${TRACK_PADDING}px;
+  width: ${KNOB_WIDTH}px;
+  height: ${KNOB_HEIGHT}px;
+  border-radius: ${KNOB_HEIGHT / 2}px;
+`;
+
+export const Indicator = styled(Animated.View)`
+  position: absolute;
+  left: ${INDICATOR_LEFT}px;
+  top: ${(TRACK_HEIGHT - INDICATOR_HEIGHT) / 2}px;
+  width: 1px;
+  height: ${INDICATOR_HEIGHT}px;
+  border-radius: 0.5px;
+`;
+
+export const CircleOff = styled(Animated.View)`
+  position: absolute;
+  left: ${CIRCLE_OFF_LEFT}px;
+  top: ${(TRACK_HEIGHT - CIRCLE_SIZE) / 2}px;
+  width: ${CIRCLE_SIZE}px;
+  height: ${CIRCLE_SIZE}px;
+  border-radius: ${CIRCLE_SIZE / 2}px;
+  border-width: 1.5px;
+  background-color: transparent;
+`;
+
+/* ── List-cell layout ──────────────────────────────────────────────── */
+
+export const CellPressable = styled(Pressable)<{ $dimmed?: boolean }>`
+  flex-direction: row;
+  align-items: center;
+  padding: 16px;
+  gap: 8px;
+  opacity: ${({ $dimmed }) => ($dimmed ? 0.5 : 1)};
+`;
+
+export const Leading = styled.View<{ $withImage?: boolean }>`
+  flex: 1;
+  height: ${IMG_SIZE}px;
+  flex-direction: row;
+  align-items: center;
+  gap: ${({ $withImage }) => ($withImage ? 8 : 0)}px;
+`;
+
+export const ImageWrapper = styled.View`
+  width: ${IMG_SIZE}px;
+  height: ${IMG_SIZE}px;
+  border-radius: 6px;
+  overflow: hidden;
+  border-width: 0.5px;
+  border-color: rgba(0, 0, 0, 0.06);
+`;
+
+export const LeadingImage = styled.Image`
+  width: ${IMG_SIZE}px;
+  height: ${IMG_SIZE}px;
+  border-radius: 6px;
+`;
+
+export const TitleGroup = styled.View`
+  flex-shrink: 1;
+  justify-content: center;
+  padding-bottom: 2px;
+`;
+
+export const TitleText = styled.Text`
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.43px;
+  color: ${TEXT_PRIMARY};
+`;
+
+export const SubtitleText = styled.Text`
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.08px;
+  color: ${TEXT_SECONDARY};
+`;
+
+/* ── Navigation trailing (detail text + chevron) ─────────────────── */
+
+export const TrailingNavigation = styled.View`
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+`;
+
+export const DetailText = styled.Text`
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.43px;
+  color: ${TEXT_SECONDARY};
+`;

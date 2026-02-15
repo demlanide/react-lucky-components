@@ -1,5 +1,5 @@
 export { ListCell } from './ListCell/ListCell';
-export type { ListCellProps } from './ListCell/ListCell';
+export type { ListCellProps } from './ListCell';
 
 export { Avatar } from './Avatar';
 export type { AvatarProps } from './Avatar';

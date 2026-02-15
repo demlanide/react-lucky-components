@@ -15,6 +15,11 @@ export const TRAVEL = TRACK_WIDTH - TRACK_PADDING * 2 - KNOB_WIDTH; // 21 px
 export const INDICATOR_HEIGHT = 10;
 export const INDICATOR_LEFT = TRACK_PADDING + (TRAVEL - 1) / 2;
 
+/* Hollow circle — centred in the non-knob area when the switch is OFF */
+export const CIRCLE_SIZE = 10;
+export const CIRCLE_OFF_LEFT =
+  TRACK_PADDING + KNOB_WIDTH + (TRAVEL - CIRCLE_SIZE) / 2;
+
 /* ── List-cell typography (Figma design variables) ────────────────── */
 export const TEXT_PRIMARY = '#2C2C2C'; // Text/Primary
 export const TEXT_SECONDARY = '#738295'; // Text/Secondary

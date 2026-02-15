@@ -37,5 +37,10 @@ export function useSwitchAnimation(
     outputRange: [0, 0, 1],
   });
 
-  return { translateX, trackBg, indicatorOpacity };
+  const circleOpacity = anim.interpolate({
+    inputRange: [0, 0.5, 1],
+    outputRange: [1, 0, 0],
+  });
+
+  return { translateX, trackBg, indicatorOpacity, circleOpacity };
 }

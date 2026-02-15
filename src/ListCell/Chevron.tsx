@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import styled from 'styled-components/native';
 import { CHEVRON_COLOR, CHEVRON_CONTAINER_SIZE, CHEVRON_STROKE_WIDTH } from './constants';
 
 export interface ChevronProps {
@@ -9,6 +10,20 @@ export interface ChevronProps {
   size?: number;
   style?: StyleProp<ViewStyle>;
 }
+
+const ChevronContainer = styled.View<{ $size: number }>`
+  width: ${({ $size }) => `${$size}px`};
+  height: ${({ $size }) => `${$size}px`};
+  align-items: center;
+  justify-content: center;
+`;
+
+const ChevronArrow = styled.View`
+  width: 8.5px;
+  height: 8.5px;
+  border-top-width: ${CHEVRON_STROKE_WIDTH}px;
+  border-right-width: ${CHEVRON_STROKE_WIDTH}px;
+`;
 
 /**
  * A simple right-pointing chevron (">") built with View borders.
@@ -20,27 +35,8 @@ export function Chevron({
   style,
 }: ChevronProps) {
   return (
-    <View
-      style={[
-        {
-          width: size,
-          height: size,
-          alignItems: 'center',
-          justifyContent: 'center',
-        },
-        style,
-      ]}
-    >
-      <View
-        style={{
-          width: 8.5,
-          height: 8.5,
-          borderTopWidth: CHEVRON_STROKE_WIDTH,
-          borderRightWidth: CHEVRON_STROKE_WIDTH,
-          borderColor: color,
-          transform: [{ rotate: '45deg' }],
-        }}
-      />
-    </View>
+    <ChevronContainer $size={size} style={style}>
+      <ChevronArrow style={{ borderColor: color, transform: [{ rotate: '45deg' }] }} />
+    </ChevronContainer>
   );
 }
