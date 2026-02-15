@@ -3,6 +3,8 @@
  * List-cell typography uses Figma design variables.
  */
 
+import { ListCellTrailing } from "./types";
+
 /* ── Toggle dimensions ─────────────────────────────────────────────── */
 export const TRACK_WIDTH = 64;
 export const TRACK_HEIGHT = 28;
@@ -31,3 +33,8 @@ export const IMG_SIZE = 44;
 export const CHEVRON_CONTAINER_SIZE = 24;
 export const CHEVRON_STROKE_WIDTH = 2;
 export const CHEVRON_COLOR = '#C7C7CC';
+
+export const DEFAULT_LIST_CELL_TRAILING: ListCellTrailing = 'switch';
+export const DEFAULT_ACTIVE_TRACK_COLOR = '#B2F549';
+export const DEFAULT_INACTIVE_TRACK_COLOR = '#738295';
+export const DEFAULT_THUMB_COLOR = '#FFFFFF';

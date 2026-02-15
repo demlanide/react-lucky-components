@@ -1,4 +1,3 @@
-import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import styled from 'styled-components/native';
 import { CHEVRON_COLOR, CHEVRON_CONTAINER_SIZE, CHEVRON_STROKE_WIDTH } from './constants';

@@ -1,5 +1,4 @@
 import type { AccessibilityState } from 'react-native';
-import type { ListCellTrailing } from './types';
 
 interface TogglePressParams {
   disabled: boolean;
@@ -16,18 +15,6 @@ interface ListCellAccessibilityParams {
   isSwitchTrailing: boolean;
   value: boolean;
   disabled: boolean;
-}
-
-export const DEFAULT_LIST_CELL_TRAILING: ListCellTrailing = 'switch';
-export const DEFAULT_ACTIVE_TRACK_COLOR = '#B2F549';
-export const DEFAULT_PRESSABLE_HIT_SLOP = 8;
-
-export function isStandaloneToggle(title?: string): boolean {
-  return !title;
-}
-
-export function isSwitchTrailing(trailing: ListCellTrailing): boolean {
-  return trailing === 'switch';
 }
 
 export function handleTogglePress({

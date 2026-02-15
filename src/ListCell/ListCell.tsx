@@ -1,7 +1,3 @@
-import {
-  Pressable,
-} from 'react-native';
-import { colors } from '../theme';
 import { Chevron } from './Chevron';
 import {
   CellPressable,
@@ -19,14 +15,14 @@ import type { ListCellProps } from './types';
 import { useSwitchAnimation } from './useSwitchAnimation';
 import {
   createListCellPressHandler,
-  DEFAULT_ACTIVE_TRACK_COLOR,
-  DEFAULT_LIST_CELL_TRAILING,
-  DEFAULT_PRESSABLE_HIT_SLOP,
   getListCellAccessibilityState,
-  handleTogglePress,
-  isStandaloneToggle,
-  isSwitchTrailing,
 } from './utilities';
+import {
+  DEFAULT_ACTIVE_TRACK_COLOR,
+  DEFAULT_INACTIVE_TRACK_COLOR,
+  DEFAULT_LIST_CELL_TRAILING,
+  DEFAULT_THUMB_COLOR
+} from './constants';
 
 /* ── Component ──────────────────────────────────────────────────────── */
 
@@ -44,8 +40,8 @@ export function ListCell({
   value = false,
   onValueChange,
   activeTrackColor = DEFAULT_ACTIVE_TRACK_COLOR,
-  inactiveTrackColor = colors.gray300,
-  thumbColor = colors.white,
+  inactiveTrackColor = DEFAULT_INACTIVE_TRACK_COLOR,
+  thumbColor = DEFAULT_THUMB_COLOR,
   // Navigation
   detail,
   onPress,
@@ -66,26 +62,9 @@ export function ListCell({
     />
   );
 
-  /* ── Standalone toggle (no title) ─────────────────────────────── */
-
-  if (isStandaloneToggle(title)) {
-    return (
-      <Pressable
-        onPress={() => handleTogglePress({ disabled, value, onValueChange })}
-        disabled={disabled}
-        testID={testID}
-        accessibilityRole="switch"
-        accessibilityState={{ checked: value, disabled }}
-        hitSlop={DEFAULT_PRESSABLE_HIT_SLOP}
-      >
-        {switchToggle}
-      </Pressable>
-    );
-  }
-
   /* ── List cell ────────────────────────────────────────────────── */
 
-  const isSwitch = isSwitchTrailing(trailing);
+  const isSwitch = trailing === 'switch';
   const handlePress = createListCellPressHandler({
     disabled,
     isSwitchTrailing: isSwitch,
@@ -144,8 +123,3 @@ export function ListCell({
     </CellPressable>
   );
 }
-
-/* ── Backward-compatible aliases ────────────────────────────────────── */
-
-/** @deprecated Use `ListCell` instead. Kept for backward compatibility. */
-export const Switch = ListCell;
