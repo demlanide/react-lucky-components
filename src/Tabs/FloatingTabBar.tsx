@@ -6,7 +6,7 @@
  */
 
 import React, { useEffect } from 'react';
-import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { BlurView } from 'expo-blur';
 import Animated, {
   useSharedValue,
@@ -15,17 +15,35 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { typography } from '../theme';
 
 import type { FloatingTabBarProps } from './types';
 import {
   TAB_WIDTH,
   ICON_SIZE,
   BLUR_INTENSITY,
-  DEFAULT_ACTIVE_COLOR,
-  DEFAULT_INACTIVE_COLOR,
 } from './constants';
-import { styles } from './styles';
+import {
+  Badge,
+  BadgeText,
+  BlurLayer,
+  GlassEdge,
+  GlassOverlay,
+  IconContainer,
+  Indicator,
+  LabelText,
+  OuterContainer,
+  Pill,
+  PillShadow,
+  SpecularHighlight,
+  TabButton,
+} from './styles';
+import {
+  formatBadgeValue,
+  getBottomPadding,
+  getTabAccessibilityLabel,
+  getTabTintColor,
+  hasBadge,
+} from './utilities';
 
 export function FloatingTabBar({
   state,
@@ -53,121 +71,90 @@ export function FloatingTabBar({
   }));
 
   // Bottom padding: use device safe-area or a minimum for devices without a home indicator
-  const bottomPadding = Math.max(insets.bottom, 12);
+  const bottomPadding = getBottomPadding(insets.bottom);
 
   return (
-    <>
-      {/* Floating pill only – no spacer; content scrolls under the tab bar (liquid glass) */}
-      <View
-        style={[
-          styles.outerContainer,
-          { paddingBottom: bottomPadding },
-          containerStyle,
-        ]}
-        pointerEvents="box-none"
-      >
-        {/* Shadow wrapper – separate from pill so overflow:hidden doesn't clip shadow */}
-        <View style={styles.pillShadow}>
-          {/* Pill container with clipped blur + glass */}
-          <View style={styles.pill}>
-            {/* Frosted-glass blur (iOS: native UIVisualEffectView, Android: fallback) */}
+    <OuterContainer
+      style={containerStyle}
+      $bottomPadding={bottomPadding}
+      pointerEvents="box-none"
+    >
+      <PillShadow>
+        <Pill>
+          <BlurLayer>
             <BlurView
               intensity={BLUR_INTENSITY}
               tint={Platform.OS === 'ios' ? 'systemChromeMaterialLight' : 'light'}
-              style={StyleSheet.absoluteFill}
+              style={{ flex: 1 }}
             />
+          </BlurLayer>
 
-            {/* Subtle tint overlay – keeps the glass from being fully clear */}
-            <View style={styles.glassOverlay} />
+          <GlassOverlay />
+          <GlassEdge />
+          <SpecularHighlight />
+          <Indicator style={indicatorStyle} />
 
-            {/* Glass edge – thin white border that catches light */}
-            <View style={styles.glassEdge} />
+          {state.routes.map((route, index) => {
+            const isFocused = state.index === index;
+            const tab = tabs[index];
+            if (!tab) return null;
 
-            {/* Specular highlight – bright line along the top rim */}
-            <View style={styles.specularHighlight} />
+            const tintColor = getTabTintColor(isFocused, activeColor, inactiveColor);
 
-            {/* Animated selection indicator */}
-            <Animated.View style={[styles.indicator, indicatorStyle]} />
+            const onPress = () => {
+              const event = navigation.emit({
+                type: 'tabPress',
+                target: route.key,
+                canPreventDefault: true,
+              });
 
-            {/* Tab buttons */}
-            {state.routes.map((route, index) => {
-              const isFocused = state.index === index;
-              const tab = tabs[index];
-              if (!tab) return null;
+              if (!isFocused && !event.defaultPrevented) {
+                navigation.navigate(route.name, route.params);
+              }
+            };
 
-              const tintColor = isFocused
-                ? activeColor ?? DEFAULT_ACTIVE_COLOR
-                : inactiveColor ?? DEFAULT_INACTIVE_COLOR;
+            const onLongPress = () => {
+              navigation.emit({
+                type: 'tabLongPress',
+                target: route.key,
+              });
+            };
 
-              const onPress = () => {
-                const event = navigation.emit({
-                  type: 'tabPress',
-                  target: route.key,
-                  canPreventDefault: true,
-                });
+            return (
+              <TabButton
+                key={route.key}
+                onPress={onPress}
+                onLongPress={onLongPress}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: isFocused }}
+                accessibilityLabel={getTabAccessibilityLabel(tab)}
+                testID={tab.testID ?? `tab-${tab.name}`}
+              >
+                {tab.icon && (
+                  <IconContainer>
+                    {tab.icon({ color: tintColor, size: ICON_SIZE, focused: isFocused })}
+                    {hasBadge(tab.badge) && (
+                      <Badge>
+                        <BadgeText>{formatBadgeValue(tab.badge)}</BadgeText>
+                      </Badge>
+                    )}
+                  </IconContainer>
+                )}
 
-                if (!isFocused && !event.defaultPrevented) {
-                  navigation.navigate(route.name, route.params);
-                }
-              };
-
-              const onLongPress = () => {
-                navigation.emit({
-                  type: 'tabLongPress',
-                  target: route.key,
-                });
-              };
-
-              return (
-                <Pressable
-                  key={route.key}
-                  onPress={onPress}
-                  onLongPress={onLongPress}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: isFocused }}
-                  accessibilityLabel={tab.accessibilityLabel || `${tab.label} tab`}
-                  testID={tab.testID || `tab-${tab.name}`}
-                  style={styles.tabButton}
-                >
-                  {/* Icon */}
-                  {tab.icon && (
-                    <View style={styles.iconContainer}>
-                      {tab.icon({ color: tintColor, size: ICON_SIZE, focused: isFocused })}
-
-                      {/* Badge */}
-                      {tab.badge != null && tab.badge > 0 && (
-                        <View style={styles.badge}>
-                          <Text style={styles.badgeText}>
-                            {tab.badge > 99 ? '99+' : String(tab.badge)}
-                          </Text>
-                        </View>
-                      )}
-                    </View>
-                  )}
-
-                  {/* Label */}
-                  {showLabels && (
-                    <Text
-                      style={[
-                        styles.label,
-                        {
-                          color: tintColor,
-                          fontWeight: isFocused
-                            ? typography.fontWeight.semibold
-                            : typography.fontWeight.medium,
-                        },
-                      ]}
-                      numberOfLines={1}
-                    >
-                      {tab.label}
-                    </Text>
-                  )}
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-      </View>
-    </>
+                {showLabels && (
+                  <LabelText
+                    $color={tintColor}
+                    $focused={isFocused}
+                    numberOfLines={1}
+                  >
+                    {tab.label}
+                  </LabelText>
+                )}
+              </TabButton>
+            );
+          })}
+        </Pill>
+      </PillShadow>
+    </OuterContainer>
   );
 }

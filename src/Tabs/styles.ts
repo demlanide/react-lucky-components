@@ -1,138 +1,142 @@
-/**
- * Tabs styles
- */
-
-import { StyleSheet, Platform } from 'react-native';
+import { Platform } from 'react-native';
+import Animated from 'react-native-reanimated';
+import styled from 'styled-components/native';
 import { colors, typography } from '../theme';
 import {
-  TAB_WIDTH,
-  PILL_RADIUS,
   LABEL_SIZE,
-  SELECTED_TAB_BACKGROUND,
   PILL_INSET,
+  PILL_RADIUS,
+  SELECTED_TAB_BACKGROUND,
+  TAB_BAR_TOP_PADDING,
+  TAB_WIDTH,
 } from './constants';
 
-export const styles = StyleSheet.create({
-  /* Absolute-positioned wrapper – floats over content so blur has something to frost */
-  outerContainer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    paddingTop: 16, // Figma: pt-[16px]
-    paddingHorizontal: 25, // Figma: px-[25px]
-  },
+export const OuterContainer = styled.View<{ $bottomPadding: number }>`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  align-items: center;
+  padding-top: ${TAB_BAR_TOP_PADDING}px;
+  padding-horizontal: 25px;
+  padding-bottom: ${({ $bottomPadding }) => `${$bottomPadding}px`};
+`;
 
-  /* Shadow layer – separate from pill so overflow:hidden doesn't clip the shadow */
-  pillShadow: {
-    borderRadius: PILL_RADIUS,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.08,
-        shadowRadius: 24,
-      },
-      android: {
-        elevation: 12,
-      },
-    }),
-  },
+export const PillShadow = styled.View(() => ({
+  borderRadius: PILL_RADIUS,
+  ...Platform.select({
+    ios: {
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.08,
+      shadowRadius: 24,
+    },
+    android: {
+      elevation: 12,
+    },
+    default: {},
+  }),
+}));
 
-  /* The pill itself – clips blur + glass layers inside */
-  pill: {
-    flexDirection: 'row',
-    borderRadius: PILL_RADIUS,
-    overflow: 'hidden',
-    padding: PILL_INSET,
-  },
+export const Pill = styled.View`
+  flex-direction: row;
+  border-radius: ${PILL_RADIUS}px;
+  overflow: hidden;
+  padding: ${PILL_INSET}px;
+`;
 
-  /*
-   * Liquid glass: very light tint so silhouettes of content show through.
-   * iOS: minimal so BlurView frost dominates; Android: semi-transparent so blur shows.
-   */
-  glassOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor:
-      Platform.OS === 'ios'
-        ? 'rgba(255, 255, 255, 0.06)'
-        : 'rgba(255, 255, 255, 0.35)',
-  },
+export const BlurLayer = styled.View`
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+`;
 
-  /* Thin white border that simulates light catching the glass edge */
-  glassEdge: {
-    ...StyleSheet.absoluteFillObject,
-    borderRadius: PILL_RADIUS,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.45)',
-  },
+export const GlassOverlay = styled.View`
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: ${Platform.OS === 'ios'
+    ? 'rgba(255, 255, 255, 0.06)'
+    : 'rgba(255, 255, 255, 0.35)'};
+`;
 
-  /* Bright hairline along the top rim – specular reflection */
-  specularHighlight: {
-    position: 'absolute',
-    top: 0,
-    left: 20,
-    right: 20,
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
-  },
+export const GlassEdge = styled.View`
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: ${PILL_RADIUS}px;
+  border-width: 1.5px;
+  border-color: rgba(255, 255, 255, 0.45);
+`;
 
-  /* Selection indicator – light inset pill (Figma: fills/vibrant tertiary) */
-  indicator: {
-    position: 'absolute',
-    top: PILL_INSET,
-    left: PILL_INSET,
-    bottom: PILL_INSET,
-    width: TAB_WIDTH,
-    backgroundColor: SELECTED_TAB_BACKGROUND,
-    borderRadius: PILL_RADIUS,
-  },
+export const SpecularHighlight = styled.View`
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.7);
+`;
 
-  /* Individual tab button – Figma: w-[72px], pt-[6] pb-[7] px-[8], gap-px */
-  tabButton: {
-    width: TAB_WIDTH,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingTop: 6,
-    paddingBottom: 7,
-    paddingHorizontal: 8,
-    gap: 1,
-  },
+export const Indicator = styled(Animated.View)`
+  position: absolute;
+  top: ${PILL_INSET}px;
+  left: ${PILL_INSET}px;
+  bottom: ${PILL_INSET}px;
+  width: ${TAB_WIDTH}px;
+  background-color: ${SELECTED_TAB_BACKGROUND};
+  border-radius: ${PILL_RADIUS}px;
+`;
 
-  /* Icon wrapper – sized to Figma's 28 px line-height icon area */
-  iconContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 28,
-    width: 28,
-  },
+export const TabButton = styled.Pressable`
+  width: ${TAB_WIDTH}px;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+  padding-bottom: 7px;
+  padding-horizontal: 8px;
+  gap: 1px;
+`;
 
-  /* Label – Figma: 10 px / 12 px line-height / -0.1 tracking */
-  label: {
-    fontSize: LABEL_SIZE,
-    lineHeight: 12,
-    textAlign: 'center',
-    letterSpacing: -0.1,
-  },
+export const IconContainer = styled.View`
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+`;
 
-  /* Notification badge */
-  badge: {
-    position: 'absolute',
-    top: -2,
-    right: -8,
-    backgroundColor: colors.error,
-    borderRadius: 7,
-    minWidth: 14,
-    height: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 3,
-  },
-  badgeText: {
-    color: colors.white,
-    fontSize: 9,
-    fontWeight: typography.fontWeight.bold,
-    textAlign: 'center',
-  },
-});
+export const LabelText = styled.Text<{ $color: string; $focused: boolean }>`
+  color: ${({ $color }) => $color};
+  font-size: ${LABEL_SIZE}px;
+  line-height: 12px;
+  text-align: center;
+  letter-spacing: -0.1px;
+  font-weight: ${({ $focused }) =>
+    $focused ? typography.fontWeight.semibold : typography.fontWeight.medium};
+`;
+
+export const Badge = styled.View`
+  position: absolute;
+  top: -2px;
+  right: -8px;
+  background-color: ${colors.error};
+  border-radius: 7px;
+  min-width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  padding-horizontal: 3px;
+`;
+
+export const BadgeText = styled.Text`
+  color: ${colors.white};
+  font-size: 9px;
+  font-weight: ${typography.fontWeight.bold};
+  text-align: center;
+`;
