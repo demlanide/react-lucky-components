@@ -3,8 +3,9 @@ import type {
   StyleProp,
   ViewStyle,
 } from 'react-native';
+import type { PickerItem } from '../Picker/types';
 
-export type ListCellTrailing = 'switch' | 'navigation';
+export type ListCellTrailing = 'switch' | 'navigation' | 'selector';
 
 export interface ListCellProps {
   /** Primary label. When provided the component renders as a full list-cell row. */
@@ -25,6 +26,7 @@ export interface ListCellProps {
    *
    * - `'switch'`     - animated toggle switch (default)
    * - `'navigation'` - optional detail text + chevron arrow
+   * - `'selector'`   - selected item label + chevron; opens Picker in modal when pressed
    *
    * When no `title` is provided the component always renders as a
    * standalone toggle regardless of this prop.
@@ -48,6 +50,17 @@ export interface ListCellProps {
   detail?: string;
   /** Called when the cell is pressed (trailing='navigation') */
   onPress?: () => void;
+
+  /** Options for the Picker (trailing='selector'); required when trailing is 'selector' */
+  items?: PickerItem[];
+  /** Currently selected value (trailing='selector') */
+  selectedValue?: string;
+  /** Called when the user selects and saves in the Picker (trailing='selector') */
+  onSelectValue?: (value: string) => void;
+  /** Header title for the Picker modal. @default title or 'Select' */
+  pickerTitle?: string;
+  /** Placeholder for the search field in the Picker modal. @default 'Search' */
+  pickerSearchPlaceholder?: string;
 }
 
 /** @deprecated Use `ListCellProps` instead. */

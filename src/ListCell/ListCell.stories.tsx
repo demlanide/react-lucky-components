@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ListCell } from './ListCell';
 
@@ -108,5 +109,31 @@ export const NavigationDisabled: Story = {
     title: 'Account management',
     disabled: true,
     onPress: () => console.log('pressed'),
+  },
+};
+
+/* ── Selector trailing (opens Picker modal) ─────────────────────────── */
+
+const CURRENCY_ITEMS = [
+  { label: 'USD · $', subtitle: 'US · Dollar', value: 'USD' },
+  { label: 'EUR · €', subtitle: 'Euro', value: 'EUR' },
+  { label: 'GBP · £', subtitle: 'UK · British Pound', value: 'GBP' },
+  { label: 'JPY · ¥', subtitle: 'Japan · Yen', value: 'JPY' },
+  { label: 'CHF · ₣', subtitle: 'Switzerland · Swiss Franc', value: 'CHF' },
+];
+
+export const SelectorWithItems: Story = {
+  render: function SelectorWithItemsStory() {
+    const [selected, setSelected] = useState('EUR');
+    return (
+      <ListCell
+        trailing="selector"
+        title="Preferred Currency"
+        items={CURRENCY_ITEMS}
+        selectedValue={selected}
+        onSelectValue={setSelected}
+        pickerTitle="Preferred Currency"
+      />
+    );
   },
 };

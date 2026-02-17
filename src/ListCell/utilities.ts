@@ -8,7 +8,9 @@ interface TogglePressParams {
 
 interface ListCellPressParams extends TogglePressParams {
   isSwitchTrailing: boolean;
+  isSelectorTrailing: boolean;
   onPress?: () => void;
+  onSelectorPress?: () => void;
 }
 
 interface ListCellAccessibilityParams {
@@ -29,14 +31,20 @@ export function handleTogglePress({
 export function createListCellPressHandler({
   disabled,
   isSwitchTrailing: isSwitch,
+  isSelectorTrailing: isSelector,
   value,
   onValueChange,
   onPress,
+  onSelectorPress,
 }: ListCellPressParams): () => void {
   return () => {
     if (disabled) return;
     if (isSwitch) {
       onValueChange?.(!value);
+      return;
+    }
+    if (isSelector) {
+      onSelectorPress?.();
       return;
     }
     onPress?.();

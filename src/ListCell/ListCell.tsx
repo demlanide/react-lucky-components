@@ -1,3 +1,5 @@
+import { useCallback, useMemo, useState } from 'react';
+import { Modal, View } from 'react-native';
 import { Chevron } from './Chevron';
 import {
   CellPressable,
@@ -21,8 +23,10 @@ import {
   DEFAULT_ACTIVE_TRACK_COLOR,
   DEFAULT_INACTIVE_TRACK_COLOR,
   DEFAULT_LIST_CELL_TRAILING,
-  DEFAULT_THUMB_COLOR
+  DEFAULT_THUMB_COLOR,
 } from './constants';
+import { Picker } from '../Picker';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /* ── Component ──────────────────────────────────────────────────────── */
 
@@ -45,6 +49,12 @@ export function ListCell({
   // Navigation
   detail,
   onPress,
+  // Selector
+  items = [],
+  selectedValue,
+  onSelectValue,
+  pickerTitle,
+  pickerSearchPlaceholder = 'Search',
 }: ListCellProps) {
   // Hook is called unconditionally (rules of hooks) - result is
   // simply ignored when trailing !== 'switch'.
@@ -65,18 +75,50 @@ export function ListCell({
   /* ── List cell ────────────────────────────────────────────────── */
 
   const isSwitch = trailing === 'switch';
+  const isSelector = trailing === 'selector';
+  const [pickerVisible, setPickerVisible] = useState(false);
+  const [draftSelectedValue, setDraftSelectedValue] = useState(selectedValue);
+
+  const selectorDetail = useMemo(() => {
+    if (!isSelector || items.length === 0) return undefined;
+    const selected = items.find((i) => i.value === selectedValue);
+    return selected?.label ?? 'Select…';
+  }, [isSelector, items, selectedValue]);
+  const displayDetail = isSelector ? detail ?? selectorDetail : detail;
+
+  const handleSelectorPress = useCallback(() => {
+    setDraftSelectedValue(selectedValue);
+    setPickerVisible(true);
+  }, [selectedValue]);
+  const handlePickerBack = useCallback(() => setPickerVisible(false), []);
+  const handlePickerValueChange = useCallback((value: string) => {
+    setDraftSelectedValue(value);
+    onSelectValue?.(value);
+  }, []);
+  const handlePickerSave = useCallback(
+    (v: string) => {
+      setPickerVisible(false);
+      onSelectValue?.(v);
+    },
+    [onSelectValue],
+  );
+
   const handlePress = createListCellPressHandler({
     disabled,
     isSwitchTrailing: isSwitch,
+    isSelectorTrailing: isSelector,
     value,
     onValueChange,
     onPress,
+    onSelectorPress: handleSelectorPress,
   });
   const accessibilityState = getListCellAccessibilityState({
     isSwitchTrailing: isSwitch,
     value,
     disabled,
   });
+
+  const insets = useSafeAreaInsets();
 
   return (
     <CellPressable
@@ -112,13 +154,35 @@ export function ListCell({
         switchToggle
       ) : (
         <TrailingNavigation>
-          {detail != null && (
+          {displayDetail != null && (
             <DetailText numberOfLines={1}>
-              {detail}
+              {displayDetail}
             </DetailText>
           )}
           <Chevron />
         </TrailingNavigation>
+      )}
+
+      {/* Picker modal (trailing='selector') */}
+      {isSelector && items.length > 0 && (
+        <Modal
+          visible={pickerVisible}
+          animationType="slide"
+          presentationStyle="fullScreen"
+          onRequestClose={handlePickerBack}
+        >
+          <View style={{ flex: 1, backgroundColor: '#FFF', paddingTop: insets.top }}>
+            <Picker
+              items={items}
+              selectedValue={draftSelectedValue}
+              onValueChange={handlePickerValueChange}
+              title={pickerTitle ?? title ?? 'Select'}
+              onBack={handlePickerBack}
+              onSave={handlePickerSave}
+              searchPlaceholder={pickerSearchPlaceholder}
+            />
+          </View>
+        </Modal>
       )}
     </CellPressable>
   );

@@ -9,4 +9,7 @@ export type { TabsProps, TabItem, TabIcon } from './Tabs';
 
 export { useFloatingTabBarScrollPadding } from './Tabs';
 
+export { Picker } from './Picker';
+export type { PickerProps, PickerItem } from './Picker';
+
 export { colors, typography } from './theme';

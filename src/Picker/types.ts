@@ -1,0 +1,35 @@
+import type { StyleProp, ViewStyle } from 'react-native';
+
+export interface PickerItem {
+  /** Primary label displayed in the row (e.g. "EUR · €") */
+  label: string;
+  /** Secondary label shown below the title (e.g. "Euro") */
+  subtitle?: string;
+  /** Unique value identifying this option */
+  value: string;
+  /** Countries associated with this option */
+  country?: string[];
+}
+
+export interface PickerProps {
+  /** List of selectable options */
+  items: PickerItem[];
+  /** Currently selected value */
+  selectedValue?: string;
+  /** Called with the new value when the user taps an item */
+  onValueChange?: (value: string) => void;
+  /** Show the search field above the list. @default true */
+  searchable?: boolean;
+  /** Placeholder for the search field. @default 'Search' */
+  searchPlaceholder?: string;
+  /** Header title. When provided with onBack, shows header with back chevron */
+  title?: string;
+  /** Called when the back chevron is pressed */
+  onBack?: () => void;
+  /** When provided, shows Save button; called with current selected value when pressed */
+  onSave?: (value: string) => void;
+  /** Style applied to the outer container */
+  style?: StyleProp<ViewStyle>;
+  /** Forwarded to the root View */
+  testID?: string;
+}
