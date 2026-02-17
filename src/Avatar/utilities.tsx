@@ -57,12 +57,12 @@ export const pickFromGallery = async (onPhotoSelected: (imageUri: string) => voi
         return;
         }
         const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: 'images',
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,
         aspect: [1, 1],
         quality: 0.8,
         });
-        if (!result.canceled && result.assets[0]) {
+        if (!result.canceled && result.assets?.[0]?.uri) {
         onPhotoSelected(result.assets[0].uri);
         }
     } catch (err) {
@@ -84,12 +84,12 @@ export const takePhoto = async (onPhotoSelected: (imageUri: string) => void) => 
             return;
         }
         const result = await ImagePicker.launchCameraAsync({
-            mediaTypes: 'images',
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
             allowsEditing: true,
             aspect: [1, 1],
             quality: 0.8,
         });
-        if (!result.canceled && result.assets[0]) {
+        if (!result.canceled && result.assets?.[0]?.uri) {
             onPhotoSelected?.(result.assets[0].uri);
         }
     } catch (err) {
