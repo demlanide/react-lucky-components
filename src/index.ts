@@ -12,4 +12,11 @@ export { useFloatingTabBarScrollPadding } from './Tabs';
 export { Picker } from './Picker';
 export type { PickerProps, PickerItem } from './Picker';
 
+export { Input } from './Input';
+export type { InputProps } from './Input';
+
+export { Select } from './Select';
+export type { SelectProps } from './Select';
+
 export { colors, typography } from './theme';
+export { fontMap } from './fonts';
