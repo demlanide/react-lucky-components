@@ -18,5 +18,8 @@ export type { InputProps } from './Input';
 export { Select } from './Select';
 export type { SelectProps } from './Select';
 
+export { DatePicker } from './DatePicker';
+export type { DatePickerProps, DatePickerMode, DatePickerValue, DateRangeValue } from './DatePicker';
+
 export { colors, typography } from './theme';
 export { fontMap } from './fonts';

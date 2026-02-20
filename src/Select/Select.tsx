@@ -108,6 +108,7 @@ export function Select({
             onSave={showSave ? handleSave : undefined}
             searchable={searchable}
             searchPlaceholder={searchPlaceholder}
+            grabber={true}
           />
         </ModalContainer>
       </Modal>

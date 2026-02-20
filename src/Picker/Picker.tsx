@@ -122,6 +122,7 @@ export function Picker({
   onSave,
   style,
   testID,
+  grabber = false,
 }: PickerProps) {
   const [query, setQuery] = useState('');
   const hasHeader = title != null && onBack != null;
@@ -272,7 +273,7 @@ export function Picker({
     <Container style={style} testID={testID} accessibilityRole="radiogroup">
       {hasHeader && (
         <TopOverlay onLayout={handleTopOverlayLayout} pointerEvents="box-none">
-          <Grabber />
+          {grabber && <Grabber />}
           {header}
           {searchField != null && (
             <SearchContainer style={{ paddingTop: CELL_PADDING_VERTICAL }}>
