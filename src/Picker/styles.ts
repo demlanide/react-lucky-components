@@ -15,10 +15,6 @@ import {
   RADIO_BORDER_COLOR,
   RADIO_ACTIVE_COLOR,
   HEADER_HEIGHT,
-  SAVE_BUTTON_BG,
-  SAVE_BUTTON_TEXT_COLOR,
-  SAVE_BUTTON_HEIGHT,
-  SAVE_BUTTON_BORDER_RADIUS,
   CELL_PADDING_HORIZONTAL,
   CELL_PADDING_VERTICAL,
 } from './constants';
@@ -83,26 +79,6 @@ export const HeaderTitle = styled.Text`
 export const EmptyView = styled.View`
   width: ${HEADER_HEIGHT}px;
   height: ${HEADER_HEIGHT}px;
-`;
-
-/* ── Save button ──────────────────────────────────────────────────── */
-
-export const SaveButton = styled(Pressable)`
-  height: ${SAVE_BUTTON_HEIGHT}px;
-  border-radius: ${SAVE_BUTTON_BORDER_RADIUS}px;
-  background-color: ${SAVE_BUTTON_BG};
-  align-items: center;
-  justify-content: center;
-  margin-horizontal: ${CELL_PADDING_HORIZONTAL}px;
-  margin-bottom: ${CELL_PADDING_HORIZONTAL}px;
-`;
-
-export const SaveButtonText = styled.Text`
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 22px;
-  letter-spacing: -0.43px;
-  color: ${SAVE_BUTTON_TEXT_COLOR};
 `;
 
 /* ── Search field ─────────────────────────────────────────────────── */

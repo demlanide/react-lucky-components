@@ -29,3 +29,11 @@ export const PrimaryDisabled: Story = {
     disabled: true,
   },
 };
+
+export const PrimaryWithLeadingIcon: Story = {
+  args: {
+    fullWidth: true,
+    iconLeft: '+',
+    children: 'Create new group',
+  },
+};

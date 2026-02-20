@@ -32,9 +32,3 @@ export const CELL_HEIGHT = 44;
 /* ── Header ───────────────────────────────────────────────────────── */
 export const HEADER_HEIGHT = 44;
 export const HEADER_CHEVRON_COLOR = '#2C2C2C';
-
-/* ── Save button ──────────────────────────────────────────────────── */
-export const SAVE_BUTTON_BG = '#2C2C2C';
-export const SAVE_BUTTON_TEXT_COLOR = '#FFFFFF';
-export const SAVE_BUTTON_HEIGHT = 50;
-export const SAVE_BUTTON_BORDER_RADIUS = 12;

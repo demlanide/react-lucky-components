@@ -5,18 +5,32 @@ import type { ButtonVariant } from './types';
 export const ButtonContainer = styled.TouchableOpacity<{
   $variant: ButtonVariant;
   $isDisabled: boolean;
+  $fullWidth: boolean;
 }>`
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  min-height: ${BUTTON_TOKENS.minHeight}px;
   padding: ${BUTTON_TOKENS.paddingVertical}px ${BUTTON_TOKENS.paddingHorizontal}px;
   border-radius: ${BUTTON_TOKENS.borderRadius}px;
-  gap: ${BUTTON_TOKENS.gap}px;
+  width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};
   overflow: hidden;
   background-color: ${({ $variant, $isDisabled }) =>
     $isDisabled
       ? BUTTON_VARIANT_COLORS[$variant].disabledBackgroundColor
       : BUTTON_VARIANT_COLORS[$variant].backgroundColor};
+`;
+
+export const ContentRow = styled.View`
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: ${BUTTON_TOKENS.gap}px;
+`;
+
+export const IconWrap = styled.View`
+  align-items: center;
+  justify-content: center;
 `;
 
 export const ButtonLabel = styled.Text<{ $variant: ButtonVariant }>`

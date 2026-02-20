@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Platform, type LayoutChangeEvent } from 'react-native';
 import { BlurView } from 'expo-blur';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { Button } from '../Button';
 import type { PickerItem, PickerProps } from './types';
 import {
   CELL_PADDING_VERTICAL,
@@ -31,8 +32,6 @@ import {
   RadioCircle,
   EmptyContainer,
   EmptyText,
-  SaveButton,
-  SaveButtonText,
   EmptyView,
   Grabber,
 } from './styles';
@@ -108,6 +107,15 @@ function PickerRow({ item, selected, onPress }: PickerRowProps) {
     </CellPressable>
   );
 }
+
+const SAVE_BUTTON_STYLE = {
+  borderRadius: 12,
+  minHeight: 50,
+  paddingVertical: 0,
+  marginHorizontal: 16,
+  marginBottom: 16,
+  alignSelf: 'stretch' as const,
+};
 
 /* ── Main component ───────────────────────────────────────────────── */
 
@@ -258,14 +266,16 @@ export function Picker({
     if (onSave == null) return null;
     const handleSave = () => onSave(selectedValue ?? '');
     return (
-      <SaveButton
+      <Button
         onPress={handleSave}
+        variant="primary"
         accessibilityLabel="Save"
         accessibilityRole="button"
         testID="picker-save-button"
+        style={SAVE_BUTTON_STYLE}
       >
-        <SaveButtonText>Save</SaveButtonText>
-      </SaveButton>
+        Save
+      </Button>
     );
   }, [onSave, selectedValue]);
 

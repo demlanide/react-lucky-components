@@ -21,6 +21,7 @@ export const BUTTON_TOKENS = {
   borderRadius: 44,
   paddingVertical: 12,
   paddingHorizontal: 16,
+  minHeight: 44,
   gap: 8,
   activeOpacity: 0.7,
   typography: {
