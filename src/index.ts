@@ -24,5 +24,8 @@ export type { DatePickerProps, DatePickerMode, DatePickerValue, DateRangeValue }
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
 
+export { ToggleSection } from './ToggleSection';
+export type { ToggleSectionProps } from './ToggleSection';
+
 export { colors, typography } from './theme';
 export { fontMap } from './fonts';

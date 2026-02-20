@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Modal, Platform, StatusBar } from 'react-native';
+import { Keyboard, Modal, Platform, StatusBar } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { Input } from '../Input/Input';
 import { Picker } from '../Picker/Picker';
@@ -44,6 +44,7 @@ export function Select({
 
   const open = useCallback(() => {
     if (disabled) return;
+    Keyboard.dismiss();
     setPendingValue(selectedValue);
     setVisible(true);
   }, [disabled, selectedValue]);

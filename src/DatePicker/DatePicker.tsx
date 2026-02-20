@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { Keyboard } from 'react-native';
 import { Input } from '../Input/Input';
 import { CalendarModal } from './CalendarModal';
 import { CalendarIcon } from './icons';
@@ -71,7 +72,9 @@ export function DatePicker({
   /* ── Handlers ───────────────────────────────────────────────────── */
 
   const open = useCallback(() => {
-    if (!disabled) setVisible(true);
+    if (disabled) return;
+    Keyboard.dismiss();
+    setVisible(true);
   }, [disabled]);
 
   const close = useCallback(() => setVisible(false), []);
