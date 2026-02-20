@@ -21,5 +21,8 @@ export type { SelectProps } from './Select';
 export { DatePicker } from './DatePicker';
 export type { DatePickerProps, DatePickerMode, DatePickerValue, DateRangeValue } from './DatePicker';
 
+export { Button } from './Button';
+export type { ButtonProps, ButtonVariant } from './Button';
+
 export { colors, typography } from './theme';
 export { fontMap } from './fonts';
