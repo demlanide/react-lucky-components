@@ -1,5 +1,5 @@
 import sbSansText from './assets/fonts/SB Sans Text.ttf';
-import sfProDisplayRegular from './assets/fonts/sf-pro-display/SFPRODISPLAYREGULAR.OTF';
+import sfProDisplayRegular from './assets/fonts/sf-pro-display/SFPRODISPLAYREGULAR.otf';
 
 export const fontMap = {
   'SB Sans Text': sbSansText,

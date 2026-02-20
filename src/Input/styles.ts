@@ -89,7 +89,7 @@ export const InputRow = styled.View`
 export const RightIconWrap = styled.View`
   position: absolute;
   right: ${INPUT_TOKENS.paddingHorizontal}px;
-  top: 45%;
+  top: 25px;
 `;
 
 export const StyledInput = styled.TextInput`

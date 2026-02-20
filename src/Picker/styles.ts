@@ -20,6 +20,7 @@ import {
   SAVE_BUTTON_HEIGHT,
   SAVE_BUTTON_BORDER_RADIUS,
   CELL_PADDING_HORIZONTAL,
+  CELL_PADDING_VERTICAL,
 } from './constants';
 
 /* ── Outer wrapper ────────────────────────────────────────────────── */
@@ -35,15 +36,28 @@ export const TopOverlay = styled.View`
   left: 0;
   right: 0;
   z-index: 10;
+  gap: 10px;
+  align-items: center;
 `;
 
 /* ── Header ───────────────────────────────────────────────────────── */
+
+export const Grabber = styled.View`
+  width: 36px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 100px;
+  background-color: #CCCCCC;
+  margin-vertical: 5px;
+`;
 
 export const HeaderRow = styled.View`
   flex-direction: row;
   align-items: center;
   height: ${HEADER_HEIGHT}px;
   padding-horizontal: ${CELL_PADDING_HORIZONTAL}px;
+  padding-vertical: 8px;
+  width: 100%;
 `;
 
 export const HeaderBackPressable = styled(Pressable)`
@@ -94,9 +108,8 @@ export const SaveButtonText = styled.Text`
 /* ── Search field ─────────────────────────────────────────────────── */
 
 export const SearchContainer = styled.View`
-  padding-horizontal: ${CELL_PADDING_HORIZONTAL}px;
-  padding-bottom: ${CELL_PADDING_HORIZONTAL}px;
   background: transparent;
+  width: 90%;
 `;
 
 export const SearchGlassShell = styled.View(() => ({

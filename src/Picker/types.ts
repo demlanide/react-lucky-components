@@ -7,8 +7,8 @@ export interface PickerItem {
   subtitle?: string;
   /** Unique value identifying this option */
   value: string;
-  /** Countries associated with this option */
-  country?: string[];
+  /** Additional properties */
+  [key: string]: unknown;
 }
 
 export interface PickerProps {

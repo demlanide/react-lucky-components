@@ -96,6 +96,7 @@ export function Select({
         animationType="slide"
         presentationStyle={'pageSheet'}
         onRequestClose={close}
+        dragIndicatorStyle={{ backgroundColor: 'black' }}
       >
         <ModalContainer style={{ paddingTop: Platform.OS === 'ios' ? 0 : (StatusBar.currentHeight ?? 0) }}>
           <Picker

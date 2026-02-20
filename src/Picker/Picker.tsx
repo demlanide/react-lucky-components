@@ -34,6 +34,7 @@ import {
   SaveButton,
   SaveButtonText,
   EmptyView,
+  Grabber,
 } from './styles';
 
 /* ── Back chevron (left-pointing) ─────────────────────────────────── */
@@ -129,12 +130,23 @@ export function Picker({
   const filteredItems = useMemo(() => {
     if (!query) return items;
     const lowerQuery = query.toLowerCase();
-    return items.filter(
-      (item) =>
-        item.label.toLowerCase().includes(lowerQuery) ||
-        (item.subtitle?.toLowerCase().includes(lowerQuery) ?? false) ||
-        (item.country?.some((country: string) => country.toLowerCase().includes(lowerQuery)) ?? false),
-    );
+    return items.filter((item) => {
+      return Object.keys(item).some((key) => {
+        const value = item[key as keyof PickerItem];
+        if (typeof value === 'string') {
+          return value.toLowerCase().includes(lowerQuery);
+        }
+        if (Array.isArray(value)) {
+          return value.some((v: unknown) => {
+            if (typeof v === 'string') {
+              return v.toLowerCase().includes(lowerQuery);
+            }
+            return false;
+          });
+        }
+        return false;
+      });
+    });
   }, [items, query]);
 
   const handleSelect = useCallback(
@@ -260,6 +272,7 @@ export function Picker({
     <Container style={style} testID={testID} accessibilityRole="radiogroup">
       {hasHeader && (
         <TopOverlay onLayout={handleTopOverlayLayout} pointerEvents="box-none">
+          <Grabber />
           {header}
           {searchField != null && (
             <SearchContainer style={{ paddingTop: CELL_PADDING_VERTICAL }}>
