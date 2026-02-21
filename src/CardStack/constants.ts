@@ -1,0 +1,32 @@
+export const CARD_STACK_TOKENS = {
+  swipeThreshold: 120,
+  swipeVelocity: 800,
+  swipeCommitDuration: 80,
+  flyDuration: 800,
+  flyDistance: 1500,
+  maxVisible: 3,
+  scaleStep: 0.05,
+  offsetStep: 8,
+  rotationPerPx: 0.08,
+  peekDeadZone: 0.08,
+  peekFadeRange: 0.1,
+  springDamping: 20,
+  springStiffness: 200,
+  cardHorizontalInset: 16,
+} as const;
+
+export const CARD_STACK_DOTS_TOKENS = {
+  dotSize: 8,
+  dotGap: 8,
+  dotColor: '#000000',
+  dotActiveOpacity: 1,
+  dotInactiveOpacity: 0.3,
+  pillVerticalPadding: 8,
+  pillHorizontalPadding: 12,
+  glassIntensity: 40,
+  glassTint: 'dark' as const,
+  glassBaseOpacity: 0.25,
+  glassRestScale: 0.92,
+  pressAnimateIn: 120,
+  pressAnimateOut: 200,
+} as const;

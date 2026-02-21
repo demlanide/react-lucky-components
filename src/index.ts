@@ -27,5 +27,12 @@ export type { ButtonProps, ButtonVariant } from './Button';
 export { ToggleSection } from './ToggleSection';
 export type { ToggleSectionProps } from './ToggleSection';
 
+export { CardStack, CardStackDots } from './CardStack';
+export type {
+  CardStackProps,
+  CardStackDotsProps,
+  CardStackDotsPosition,
+} from './CardStack';
+
 export { colors, typography } from './theme';
 export { fontMap } from './fonts';
