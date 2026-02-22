@@ -19,8 +19,6 @@ const CURRENCIES = [
   { label: 'USD · $', subtitle: 'US Dollar', value: 'USD', country: ['United States'] },
   { label: 'EUR · €', subtitle: 'Euro', value: 'EUR', country: ['Germany', 'France'] },
   { label: 'GBP · £', subtitle: 'British Pound', value: 'GBP', country: ['United Kingdom'] },
-  { label: 'JPY · ¥', subtitle: 'Japanese Yen', value: 'JPY', country: ['Japan'] },
-  { label: 'AUD · $', subtitle: 'Australian Dollar', value: 'AUD', country: ['Australia'] },
 ];
 
 const meta: Meta<typeof Select> = {
@@ -67,6 +65,7 @@ export const CurrencySelect: Story = {
         placeholder="Currency"
         sheetTitle="Currency"
         searchPlaceholder="Search by country or currency"
+        searchable={false}
       />
     );
   },

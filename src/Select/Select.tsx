@@ -1,12 +1,11 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Keyboard, Modal, Platform, StatusBar } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+
 import { Input } from '../Input/Input';
 import { Picker } from '../Picker/Picker';
 import type { SelectProps } from './types';
-import { ModalContainer, Pressable, ValueText } from './styles';
-
-const CHEVRON_COLOR = '#8E8E93';
+import { ModalContainer, Pressable } from './styles';
 
 function ChevronDown() {
   return (
@@ -97,7 +96,6 @@ export function Select({
         animationType="slide"
         presentationStyle={'pageSheet'}
         onRequestClose={close}
-        dragIndicatorStyle={{ backgroundColor: 'black' }}
       >
         <ModalContainer style={{ paddingTop: Platform.OS === 'ios' ? 0 : (StatusBar.currentHeight ?? 0) }}>
           <Picker
