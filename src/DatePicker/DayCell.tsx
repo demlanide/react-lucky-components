@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { View } from 'react-native';
 import { CALENDAR } from './constants';
 import {
+  DayRangeFill,
   DayCellInner,
   DayCellOuter,
   DayText,
@@ -34,12 +35,14 @@ export function DayCell({
     if (!isDisabled) onPress(date);
   }, [date, isDisabled, onPress]);
 
+  const hasRangeFill = isInRange && !(isRangeStart && isRangeEnd);
+
   return (
-    <DayCellOuter
-      $isInRange={isInRange && !isSelected}
-      $isRangeStart={isRangeStart}
-      $isRangeEnd={isRangeEnd}
-    >
+    <DayCellOuter>
+      {hasRangeFill ? (
+        <DayRangeFill $isRangeStart={isRangeStart} $isRangeEnd={isRangeEnd} />
+      ) : null}
+
       <DayCellInner
         onPress={handlePress}
         disabled={isDisabled}
@@ -60,7 +63,7 @@ export function DayCell({
 
 export function EmptyDayCell() {
   return (
-    <DayCellOuter $isInRange={false} $isRangeStart={false} $isRangeEnd={false}>
+    <DayCellOuter>
       <View style={{ width: CALENDAR.cellSize, height: CALENDAR.cellSize }} />
     </DayCellOuter>
   );

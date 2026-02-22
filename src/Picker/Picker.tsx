@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, Platform, type LayoutChangeEvent } from 'react-native';
+import { FlatList, Platform, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { BlurView } from 'expo-blur';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Button } from '../Button';
@@ -131,10 +131,13 @@ export function Picker({
   style,
   testID,
   grabber = false,
+  fitContent = false,
 }: PickerProps) {
   const [query, setQuery] = useState('');
   const hasHeader = title != null && onBack != null;
   const [topOverlayHeight, setTopOverlayHeight] = useState(0);
+  const [listContentHeight, setListContentHeight] = useState(0);
+  const { height: windowHeight } = useWindowDimensions();
 
   const filteredItems = useMemo(() => {
     if (!query) return items;
@@ -262,6 +265,37 @@ export function Picker({
     [hasHeader, topOverlayHeight],
   );
 
+  const maxListHeight = useMemo(() => {
+    return Math.max(160, Math.round(windowHeight * 0.55));
+  }, [windowHeight]);
+
+  const handleListContentSizeChange = useCallback((_width: number, height: number) => {
+    const nextHeight = Math.round(height);
+    setListContentHeight((prevHeight) =>
+      prevHeight === nextHeight ? prevHeight : nextHeight,
+    );
+  }, []);
+
+  const listStyle = useMemo(() => {
+    if (!fitContent) return { flex: 1 };
+
+    if (listContentHeight > 0) {
+      return { height: Math.min(listContentHeight, maxListHeight) };
+    }
+
+    return { maxHeight: maxListHeight };
+  }, [fitContent, listContentHeight, maxListHeight]);
+
+  const scrollEnabled = !fitContent || listContentHeight > maxListHeight;
+
+  const containerStyle = useMemo(
+    () => [
+      fitContent ? { flex: 0 } : { flex: 1 },
+      style,
+    ],
+    [fitContent, style],
+  );
+
   const saveButton = useMemo(() => {
     if (onSave == null) return null;
     const handleSave = () => onSave(selectedValue ?? '');
@@ -280,7 +314,7 @@ export function Picker({
   }, [onSave, selectedValue]);
 
   return (
-    <Container style={style} testID={testID} accessibilityRole="radiogroup">
+    <Container style={containerStyle} testID={testID} accessibilityRole="radiogroup">
       {hasHeader && (
         <TopOverlay onLayout={handleTopOverlayLayout} pointerEvents="box-none">
           {grabber && <Grabber />}
@@ -300,7 +334,9 @@ export function Picker({
         ListEmptyComponent={listEmpty}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={listContentContainerStyle}
-        style={{ flex: 1 }}
+        onContentSizeChange={handleListContentSizeChange}
+        scrollEnabled={scrollEnabled}
+        style={listStyle}
       />
       {saveButton}
     </Container>

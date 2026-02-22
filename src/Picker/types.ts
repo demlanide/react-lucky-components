@@ -34,4 +34,6 @@ export interface PickerProps {
   testID?: string;
   /** Show the grabber. @default false */
   grabber?: boolean;
+  /** When true, picker grows only to content height (up to a max cap). @default false */
+  fitContent?: boolean;
 }

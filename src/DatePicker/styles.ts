@@ -92,21 +92,27 @@ export const WeekRow = styled.View`
   padding-horizontal: ${CALENDAR.padding}px;
 `;
 
-export const DayCellOuter = styled.View<{
-  $isInRange: boolean;
-  $isRangeStart: boolean;
-  $isRangeEnd: boolean;
-}>`
+export const DayCellOuter = styled.View`
+  position: relative;
   flex: 1;
   height: ${CALENDAR.cellSize}px;
   align-items: center;
   justify-content: center;
-  background-color: ${({ $isInRange }) =>
-    $isInRange ? CALENDAR.colors.rangeBackground : 'transparent'};
-  border-top-left-radius: ${({ $isRangeStart }) => ($isRangeStart ? CALENDAR.cellSize / 2 : 0)}px;
-  border-bottom-left-radius: ${({ $isRangeStart }) => ($isRangeStart ? CALENDAR.cellSize / 2 : 0)}px;
-  border-top-right-radius: ${({ $isRangeEnd }) => ($isRangeEnd ? CALENDAR.cellSize / 2 : 0)}px;
-  border-bottom-right-radius: ${({ $isRangeEnd }) => ($isRangeEnd ? CALENDAR.cellSize / 2 : 0)}px;
+  background-color: transparent;
+`;
+
+export const DayRangeFill = styled.View.attrs({
+  pointerEvents: 'none' as const,
+})<{
+  $isRangeStart: boolean;
+  $isRangeEnd: boolean;
+}>`
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: ${({ $isRangeStart }) => ($isRangeStart ? '50%' : 0)};
+  right: ${({ $isRangeEnd }) => ($isRangeEnd ? '50%' : 0)};
+  background-color: ${CALENDAR.colors.rangeBackground};
 `;
 
 export const DayCellInner = styled(RNPressable)<{
