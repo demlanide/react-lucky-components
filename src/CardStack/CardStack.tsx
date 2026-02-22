@@ -27,12 +27,14 @@ export function CardStack<Item>({
   style,
   cardStyle,
 }: CardStackProps<Item>) {
+  const canCommitSwipe = data.length > 1;
   const { pan, topStyle, progress } = useSwipeGesture({
     activeIndex,
     swipeThreshold,
     swipeVelocity,
     swipeCommitDuration,
     maxVisible,
+    canCommitSwipe,
     onSwipeRelease,
     onSwiped,
   });

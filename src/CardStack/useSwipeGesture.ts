@@ -18,6 +18,7 @@ interface UseSwipeGestureOptions {
   swipeVelocity: number;
   swipeCommitDuration: number;
   maxVisible: number;
+  canCommitSwipe: boolean;
   onSwipeRelease?: () => void;
   onSwiped: () => void;
 }
@@ -28,6 +29,7 @@ export function useSwipeGesture({
   swipeVelocity,
   swipeCommitDuration,
   maxVisible,
+  canCommitSwipe,
   onSwipeRelease,
   onSwiped,
 }: UseSwipeGestureOptions) {
@@ -74,7 +76,7 @@ export function useSwipeGesture({
       const dist = Math.sqrt(e.translationX ** 2 + e.translationY ** 2);
       const vel = Math.sqrt(e.velocityX ** 2 + e.velocityY ** 2);
 
-      if (dist > swipeThreshold || vel > swipeVelocity) {
+      if (canCommitSwipe && (dist > swipeThreshold || vel > swipeVelocity)) {
         flying.value = true;
         runOnJS(onSwipeReleaseStart)();
         const angle = Math.atan2(
