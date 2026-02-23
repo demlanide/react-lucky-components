@@ -5,9 +5,25 @@ export const Pressable = styled.Pressable`
   width: 100%;
 `;
 
-export const ModalContainer = styled.View`
+export const SheetBackdrop = styled.View`
   flex: 1;
+  justify-content: flex-end;
+`;
+
+export const Overlay = styled.Pressable`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+`;
+
+export const ModalContainer = styled.View`
   background-color: ${INPUT_TOKENS.backgroundColor.default};
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  overflow: hidden;
 `;
 
 export const ValueText = styled.Text`

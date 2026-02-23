@@ -1,11 +1,11 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Keyboard, Modal, Platform, StatusBar } from 'react-native';
+import { Keyboard, Modal } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { Input } from '../Input/Input';
 import { Picker } from '../Picker/Picker';
 import type { SelectProps } from './types';
-import { ModalContainer, Pressable } from './styles';
+import { ModalContainer, Overlay, Pressable, SheetBackdrop } from './styles';
 
 function ChevronDown() {
   return (
@@ -94,22 +94,26 @@ export function Select({
       <Modal
         visible={visible}
         animationType="slide"
-        presentationStyle={'pageSheet'}
+        transparent
         onRequestClose={close}
       >
-        <ModalContainer style={{ paddingTop: Platform.OS === 'ios' ? 0 : (StatusBar.currentHeight ?? 0) }}>
-          <Picker
-            items={items}
-            selectedValue={pendingValue}
-            onValueChange={handlePickerChange}
-            title={sheetTitle ?? placeholder}
-            onBack={handleBack}
-            onSave={showSave ? handleSave : undefined}
-            searchable={searchable}
-            searchPlaceholder={searchPlaceholder}
-            grabber={true}
-          />
-        </ModalContainer>
+        <SheetBackdrop>
+          <Overlay onPress={close} />
+          <ModalContainer>
+            <Picker
+              items={items}
+              selectedValue={pendingValue}
+              onValueChange={handlePickerChange}
+              title={sheetTitle ?? placeholder}
+              onBack={handleBack}
+              onSave={showSave ? handleSave : undefined}
+              searchable={searchable}
+              searchPlaceholder={searchPlaceholder}
+              grabber={true}
+              fitContent={true}
+            />
+          </ModalContainer>
+        </SheetBackdrop>
       </Modal>
     </>
   );

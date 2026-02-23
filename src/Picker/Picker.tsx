@@ -111,7 +111,7 @@ export function Picker({
   /* ── fitContent sizing ───────────────────────────────────────── */
 
   const maxListHeight = useMemo(
-    () => Math.max(160, Math.round(windowHeight * 0.55)),
+    () => Math.max(160, Math.round(windowHeight * 0.85)),
     [windowHeight],
   );
 
@@ -122,14 +122,15 @@ export function Picker({
 
   const listStyle = useMemo(() => {
     if (!fitContent) return { flex: 1 };
-    if (listContentHeight > 0) return { height: Math.min(listContentHeight, maxListHeight) };
-    return { maxHeight: maxListHeight };
+    if (listContentHeight > 0)
+      return { height: Math.min(listContentHeight, maxListHeight), flexGrow: 0 };
+    return { maxHeight: maxListHeight, flexGrow: 0 };
   }, [fitContent, listContentHeight, maxListHeight]);
 
   const scrollEnabled = !fitContent || listContentHeight > maxListHeight;
 
   const containerStyle = useMemo(
-    () => [fitContent ? { flex: 0 } : { flex: 1 }, style],
+    () => [{ flex: fitContent ? 0 : 1 }, style],
     [fitContent, style],
   );
 

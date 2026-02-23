@@ -22,7 +22,6 @@ import {
 /* ── Outer wrapper ────────────────────────────────────────────────── */
 
 export const Container = styled.View`
-  flex: 1;
   background: transparent;
 `;
 
