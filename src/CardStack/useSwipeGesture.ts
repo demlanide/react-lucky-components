@@ -3,7 +3,6 @@ import { type PanGestureHandlerEventPayload } from 'react-native-gesture-handler
 import { Gesture } from 'react-native-gesture-handler';
 import {
   useSharedValue,
-  useAnimatedStyle,
   useDerivedValue,
   withTiming,
   withSpring,
@@ -118,14 +117,5 @@ export function useSwipeGesture({
       }
     });
 
-  const topStyle = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: tx.value },
-      { translateY: ty.value },
-      { rotate: `${tx.value * T.rotationPerPx}deg` },
-    ],
-    zIndex: maxVisible,
-  }));
-
-  return { pan, topStyle, progress };
+  return { pan, tx, ty, progress };
 }

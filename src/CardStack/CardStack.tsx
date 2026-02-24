@@ -26,7 +26,7 @@ export function CardStack<Item>({
   cardStyle,
 }: CardStackProps<Item>) {
   const canCommitSwipe = data.length > 1;
-  const { pan, topStyle, progress } = useSwipeGesture({
+  const { pan, tx, ty, progress } = useSwipeGesture({
     activeIndex,
     swipeThreshold,
     swipeVelocity,
@@ -59,7 +59,8 @@ export function CardStack<Item>({
         position={offset}
         visible={isVisible}
         pan={pan}
-        topStyle={topStyle}
+        tx={tx}
+        ty={ty}
         progress={progress}
         maxVisible={maxVisible}
         style={flatCardStyle}
