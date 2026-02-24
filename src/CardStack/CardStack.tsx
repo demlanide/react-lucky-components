@@ -1,10 +1,8 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { GestureDetector } from 'react-native-gesture-handler';
-import Animated from 'react-native-reanimated';
 import { CARD_STACK_TOKENS as T } from './constants';
 import { useSwipeGesture } from './useSwipeGesture';
-import { BehindCard } from './BehindCard';
+import { StackCard } from './StackCard';
 import { CardStackDots } from './CardStackDots';
 import type { CardStackProps } from './types';
 
@@ -41,39 +39,34 @@ export function CardStack<Item>({
 
   if (data.length === 0) return null;
 
-  const count = Math.min(maxVisible, data.length);
   const cards: React.ReactNode[] = [];
   const dotsIndex = dotsActiveIndex ?? activeIndex;
   const flatCardStyle = cardStyle
     ? StyleSheet.flatten([styles.card, cardStyle])
     : styles.card;
 
-  for (let i = count - 1; i >= 0; i--) {
-    const di = (activeIndex + i) % data.length;
+  for (let di = 0; di < data.length; di++) {
     const item = data[di];
     const key = keyExtractor(item, di);
+    const offset = (di - activeIndex + data.length) % data.length;
+    const isTop = offset === 0;
+    const isVisible = offset < maxVisible;
 
-    if (i === 0) {
-      cards.push(
-        <GestureDetector key={`top-${key}`} gesture={pan}>
-          <Animated.View style={[flatCardStyle, topStyle]}>
-            {renderCard(item, { index: di })}
-          </Animated.View>
-        </GestureDetector>
-      );
-    } else {
-      cards.push(
-        <BehindCard
-          key={`bg-${key}-${i}`}
-          position={i}
-          progress={progress}
-          maxVisible={maxVisible}
-          style={flatCardStyle}
-        >
-          {renderCard(item, { index: di })}
-        </BehindCard>
-      );
-    }
+    cards.push(
+      <StackCard
+        key={key}
+        isTop={isTop}
+        position={offset}
+        visible={isVisible}
+        pan={pan}
+        topStyle={topStyle}
+        progress={progress}
+        maxVisible={maxVisible}
+        style={flatCardStyle}
+      >
+        {renderCard(item, { index: di })}
+      </StackCard>
+    );
   }
 
   const dots = showDots && onDotPress ? (
