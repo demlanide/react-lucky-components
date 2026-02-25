@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Modal, View } from 'react-native';
 import { Chevron } from './Chevron';
+import { CheckMark } from './CheckMark';
+import { RadioButton } from './RadioButton';
+import { PickerModal } from './PickerModal';
 import {
   CellPressable,
   DetailText,
@@ -11,6 +13,8 @@ import {
   TitleGroup,
   TitleText,
   TrailingNavigation,
+  TrailingSelection,
+  TrailingText,
 } from './styles';
 import { SwitchTrack } from './SwitchTrack';
 import type { ListCellProps } from './types';
@@ -25,8 +29,6 @@ import {
   DEFAULT_LIST_CELL_TRAILING,
   DEFAULT_THUMB_COLOR,
 } from './constants';
-import { Picker } from '../Picker';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /* ── Component ──────────────────────────────────────────────────────── */
 
@@ -46,9 +48,11 @@ export function ListCell({
   activeTrackColor = DEFAULT_ACTIVE_TRACK_COLOR,
   inactiveTrackColor = DEFAULT_INACTIVE_TRACK_COLOR,
   thumbColor = DEFAULT_THUMB_COLOR,
-  // Navigation
+  // Navigation / Text
   detail,
   onPress,
+  // Radio / Checkbox
+  selected = false,
   // Selector
   items = [],
   selectedValue,
@@ -56,8 +60,6 @@ export function ListCell({
   pickerTitle,
   pickerSearchPlaceholder = 'Search',
 }: ListCellProps) {
-  // Hook is called unconditionally (rules of hooks) - result is
-  // simply ignored when trailing !== 'switch'.
   const { translateX, trackBg, indicatorOpacity, circleOpacity } =
     useSwitchAnimation(value, { activeTrackColor, inactiveTrackColor });
 
@@ -76,13 +78,18 @@ export function ListCell({
 
   const isSwitch = trailing === 'switch';
   const isSelector = trailing === 'selector';
+  const isText = trailing === 'text';
+  const isRadio = trailing === 'radio';
+  const isCheckbox = trailing === 'checkbox';
+  const isNavigation = trailing === 'navigation';
+
   const [pickerVisible, setPickerVisible] = useState(false);
   const [draftSelectedValue, setDraftSelectedValue] = useState(selectedValue);
 
   const selectorDetail = useMemo(() => {
     if (!isSelector || items.length === 0) return undefined;
-    const selected = items.find((i) => i.value === selectedValue);
-    return selected?.label ?? 'Select…';
+    const found = items.find((i) => i.value === selectedValue);
+    return found?.label ?? 'Select…';
   }, [isSelector, items, selectedValue]);
   const displayDetail = isSelector ? detail ?? selectorDetail : detail;
 
@@ -91,9 +98,9 @@ export function ListCell({
     setPickerVisible(true);
   }, [selectedValue]);
   const handlePickerBack = useCallback(() => setPickerVisible(false), []);
-  const handlePickerValueChange = useCallback((value: string) => {
-    setDraftSelectedValue(value);
-    onSelectValue?.(value);
+  const handlePickerValueChange = useCallback((v: string) => {
+    setDraftSelectedValue(v);
+    onSelectValue?.(v);
   }, []);
   const handlePickerSave = useCallback(
     (v: string) => {
@@ -114,75 +121,103 @@ export function ListCell({
   });
   const accessibilityState = getListCellAccessibilityState({
     isSwitchTrailing: isSwitch,
+    isSelectionTrailing: isRadio || isCheckbox,
+    selected,
     value,
     disabled,
   });
 
-  const insets = useSafeAreaInsets();
+  const hasTextSubtitle = typeof subtitle === 'string';
+
+  /* ── Trailing accessory ───────────────────────────────────────── */
+
+  const renderTrailing = () => {
+    if (isSwitch) return switchToggle;
+
+    if (isText) {
+      return (
+        <TrailingText>
+          {displayDetail != null && (
+            <DetailText numberOfLines={1}>{displayDetail}</DetailText>
+          )}
+        </TrailingText>
+      );
+    }
+
+    if (isRadio) {
+      return (
+        <TrailingSelection>
+          <RadioButton selected={selected} />
+        </TrailingSelection>
+      );
+    }
+
+    if (isCheckbox) {
+      return (
+        <TrailingSelection>
+          <CheckMark selected={selected} />
+        </TrailingSelection>
+      );
+    }
+
+    return (
+      <TrailingNavigation>
+        {displayDetail != null && (
+          <DetailText numberOfLines={1}>{displayDetail}</DetailText>
+        )}
+        <Chevron />
+      </TrailingNavigation>
+    );
+  };
+
+  const accessibilityRole = isSwitch
+    ? 'switch'
+    : isRadio
+      ? 'radio'
+      : isCheckbox
+        ? 'checkbox'
+        : 'button';
 
   return (
     <CellPressable
       onPress={handlePress}
       disabled={disabled}
       testID={testID}
-      accessibilityRole={isSwitch ? 'switch' : 'button'}
+      accessibilityRole={accessibilityRole}
       accessibilityState={accessibilityState}
       $dimmed={!isSwitch && disabled}
       style={style}
     >
-      {/* Leading: optional image + title / subtitle */}
       <Leading $withImage={image != null}>
         {image != null && (
           <ImageWrapper>
             <LeadingImage source={image} />
           </ImageWrapper>
         )}
-        <TitleGroup>
-          <TitleText numberOfLines={1}>
-            {title}
-          </TitleText>
-          {subtitle != null && (
-            <SubtitleText numberOfLines={2}>
-              {subtitle}
-            </SubtitleText>
-          )}
+        <TitleGroup $hasTextSubtitle={hasTextSubtitle}>
+          <TitleText numberOfLines={1}>{title}</TitleText>
+          {subtitle != null &&
+            (hasTextSubtitle ? (
+              <SubtitleText numberOfLines={2}>{subtitle}</SubtitleText>
+            ) : (
+              subtitle
+            ))}
         </TitleGroup>
       </Leading>
 
-      {/* Trailing accessory */}
-      {isSwitch ? (
-        switchToggle
-      ) : (
-        <TrailingNavigation>
-          {displayDetail != null && (
-            <DetailText numberOfLines={1}>
-              {displayDetail}
-            </DetailText>
-          )}
-          <Chevron />
-        </TrailingNavigation>
-      )}
+      {renderTrailing()}
 
-      {/* Picker modal (trailing='selector') */}
       {isSelector && items.length > 0 && (
-        <Modal
+        <PickerModal
           visible={pickerVisible}
-          animationType="slide"
-          presentationStyle="fullScreen"
-          onRequestClose={handlePickerBack}
-        >
-          <View style={{ flex: 1, backgroundColor: '#FFF', paddingTop: insets.top }}>
-            <Picker
-              items={items}
-              selectedValue={draftSelectedValue}
-              onValueChange={handlePickerValueChange}
-              title={pickerTitle ?? title ?? 'Select'}
-              onBack={handlePickerBack}
-              onSave={handlePickerSave}
-              searchPlaceholder={pickerSearchPlaceholder}
-            />
-          </View>
-        </Modal>
+          items={items}
+          selectedValue={draftSelectedValue}
+          onValueChange={handlePickerValueChange}
+          title={pickerTitle ?? title ?? 'Select'}
+          onBack={handlePickerBack}
+          onSave={handlePickerSave}
+          searchPlaceholder={pickerSearchPlaceholder}
+        />
       )}
     </CellPressable>
   );

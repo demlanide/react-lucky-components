@@ -24,6 +24,9 @@ export type { DatePickerProps, DatePickerMode, DatePickerValue, DateRangeValue }
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
 
+export { Badge } from './Badge';
+export type { BadgeProps, BadgeVariant } from './Badge';
+
 export { ToggleSection } from './ToggleSection';
 export type { ToggleSectionProps } from './ToggleSection';
 
@@ -36,6 +39,9 @@ export type {
 
 export { Icon, iconNames } from './Icon';
 export type { IconName, IconProps } from './Icon';
+
+export { Alert } from './Alert';
+export type { AlertProps } from './Alert';
 
 export { colors, typography } from './theme';
 export { fontMap } from './fonts';

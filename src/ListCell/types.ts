@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type {
   ImageSourcePropType,
   StyleProp,
@@ -5,13 +6,19 @@ import type {
 } from 'react-native';
 import type { PickerItem } from '../Picker/types';
 
-export type ListCellTrailing = 'switch' | 'navigation' | 'selector';
+export type ListCellTrailing =
+  | 'switch'
+  | 'navigation'
+  | 'selector'
+  | 'text'
+  | 'radio'
+  | 'checkbox';
 
 export interface ListCellProps {
   /** Primary label. When provided the component renders as a full list-cell row. */
   title?: string;
-  /** Secondary label shown below the title */
-  subtitle?: string;
+  /** Secondary label shown below the title. Pass a string for text or a ReactNode (e.g. Badge). */
+  subtitle?: ReactNode;
   /** Leading image (44 x 44, rounded 6 px) */
   image?: ImageSourcePropType;
   /** Style applied to the outer container in list-cell mode */
@@ -27,6 +34,9 @@ export interface ListCellProps {
    * - `'switch'`     - animated toggle switch (default)
    * - `'navigation'` - optional detail text + chevron arrow
    * - `'selector'`   - selected item label + chevron; opens Picker in modal when pressed
+   * - `'text'`       - detail text only (no chevron)
+   * - `'radio'`      - radio button
+   * - `'checkbox'`   - checkbox
    *
    * When no `title` is provided the component always renders as a
    * standalone toggle regardless of this prop.
@@ -46,10 +56,13 @@ export interface ListCellProps {
   /** Knob colour. @default colors.white */
   thumbColor?: string;
 
-  /** Detail text shown before the chevron (trailing='navigation') */
+  /** Detail text shown before the chevron (trailing='navigation' | 'text') */
   detail?: string;
-  /** Called when the cell is pressed (trailing='navigation') */
+  /** Called when the cell is pressed (trailing='navigation' | 'text' | 'radio' | 'checkbox') */
   onPress?: () => void;
+
+  /** Whether the radio/checkbox is selected (trailing='radio' | 'checkbox') */
+  selected?: boolean;
 
   /** Options for the Picker (trailing='selector'); required when trailing is 'selector' */
   items?: PickerItem[];

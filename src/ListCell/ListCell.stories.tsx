@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { View } from 'react-native';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ListCell } from './ListCell';
+import { Badge } from '../Badge';
 
 const meta: Meta<typeof ListCell> = {
   component: ListCell,
@@ -11,6 +13,8 @@ const meta: Meta<typeof ListCell> = {
 export default meta;
 
 type Story = StoryObj<typeof ListCell>;
+
+const SAMPLE_IMAGE = { uri: 'https://picsum.photos/id/237/88/88' };
 
 /* ── Standalone toggle (no title) ───────────────────────────────────── */
 
@@ -42,7 +46,7 @@ export const ToggleDisabledOn: Story = {
   },
 };
 
-/* ── Switch trailing (list cell with toggle) ───────────────────────── */
+/* ── Switch trailing ────────────────────────────────────────────────── */
 
 export const SwitchWithTitle: Story = {
   args: {
@@ -57,6 +61,25 @@ export const SwitchWithTitleAndSubtitle: Story = {
     value: true,
     title: 'Notifications',
     subtitle: 'About transactions, debt, new expenses',
+    onValueChange: (v) => console.log('value', v),
+  },
+};
+
+export const SwitchWithImage: Story = {
+  args: {
+    value: true,
+    title: 'Notifications',
+    subtitle: 'About transactions, debt, new expenses',
+    image: SAMPLE_IMAGE,
+    onValueChange: (v) => console.log('value', v),
+  },
+};
+
+export const SwitchWithImageNoSubtitle: Story = {
+  args: {
+    value: true,
+    title: 'Notifications',
+    image: SAMPLE_IMAGE,
     onValueChange: (v) => console.log('value', v),
   },
 };
@@ -93,6 +116,37 @@ export const NavigationWithShortDetail: Story = {
   },
 };
 
+export const NavigationWithSubtitle: Story = {
+  args: {
+    trailing: 'navigation',
+    title: 'Preferred Currency',
+    subtitle: 'Used for conversions',
+    detail: '£ · GBR',
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const NavigationWithImage: Story = {
+  args: {
+    trailing: 'navigation',
+    title: 'Preferred Currency',
+    subtitle: 'Used for conversions',
+    detail: '£ · GBR',
+    image: SAMPLE_IMAGE,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const NavigationWithImageNoSubtitle: Story = {
+  args: {
+    trailing: 'navigation',
+    title: 'Preferred Currency',
+    detail: '£ · GBR',
+    image: SAMPLE_IMAGE,
+    onPress: () => console.log('pressed'),
+  },
+};
+
 /* ── Navigation trailing (chevron only) ─────────────────────────────── */
 
 export const NavigationChevronOnly: Story = {
@@ -103,11 +157,183 @@ export const NavigationChevronOnly: Story = {
   },
 };
 
+export const NavigationChevronOnlyWithImage: Story = {
+  args: {
+    trailing: 'navigation',
+    title: 'Policies and terms',
+    image: SAMPLE_IMAGE,
+    onPress: () => console.log('pressed'),
+  },
+};
+
 export const NavigationDisabled: Story = {
   args: {
     trailing: 'navigation',
     title: 'Account management',
     disabled: true,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+/* ── Text trailing (detail only, no chevron) ─────────────────────────── */
+
+export const TextWithDetail: Story = {
+  args: {
+    trailing: 'text',
+    title: 'Balance',
+    detail: '$1,234.56',
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const TextWithSubtitle: Story = {
+  args: {
+    trailing: 'text',
+    title: 'Balance',
+    subtitle: 'Available funds',
+    detail: '$1,234.56',
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const TextWithImage: Story = {
+  args: {
+    trailing: 'text',
+    title: 'Balance',
+    subtitle: 'Available funds',
+    detail: '$1,234.56',
+    image: SAMPLE_IMAGE,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const TextWithImageNoSubtitle: Story = {
+  args: {
+    trailing: 'text',
+    title: 'Balance',
+    detail: '$1,234.56',
+    image: SAMPLE_IMAGE,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+/* ── Radio trailing ─────────────────────────────────────────────────── */
+
+export const RadioUnselected: Story = {
+  args: {
+    trailing: 'radio',
+    title: 'Option A',
+    subtitle: 'Description for option A',
+    selected: false,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const RadioSelected: Story = {
+  args: {
+    trailing: 'radio',
+    title: 'Option B',
+    subtitle: 'Description for option B',
+    selected: true,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const RadioInteractive: Story = {
+  render: function RadioInteractiveStory() {
+    const [value, setValue] = useState('a');
+    return (
+      <View>
+        <ListCell
+          trailing="radio"
+          title="Option A"
+          subtitle="First option"
+          selected={value === 'a'}
+          onPress={() => setValue('a')}
+        />
+        <ListCell
+          trailing="radio"
+          title="Option B"
+          subtitle="Second option"
+          selected={value === 'b'}
+          onPress={() => setValue('b')}
+        />
+        <ListCell
+          trailing="radio"
+          title="Option C"
+          subtitle="Third option"
+          selected={value === 'c'}
+          onPress={() => setValue('c')}
+        />
+      </View>
+    );
+  },
+};
+
+/* ── Checkbox trailing ──────────────────────────────────────────────── */
+
+export const CheckboxUnchecked: Story = {
+  args: {
+    trailing: 'checkbox',
+    title: 'Accept terms',
+    subtitle: 'You agree to our privacy policy',
+    selected: false,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const CheckboxChecked: Story = {
+  args: {
+    trailing: 'checkbox',
+    title: 'Accept terms',
+    subtitle: 'You agree to our privacy policy',
+    selected: true,
+    onPress: () => console.log('pressed'),
+  },
+};
+
+export const CheckboxInteractive: Story = {
+  render: function CheckboxInteractiveStory() {
+    const [checks, setChecks] = useState({ a: true, b: false, c: false });
+    const toggle = (key: keyof typeof checks) =>
+      setChecks((prev) => ({ ...prev, [key]: !prev[key] }));
+    return (
+      <View>
+        <ListCell
+          trailing="checkbox"
+          title="Email notifications"
+          subtitle="Receive email updates"
+          selected={checks.a}
+          onPress={() => toggle('a')}
+        />
+        <ListCell
+          trailing="checkbox"
+          title="Push notifications"
+          subtitle="Receive push alerts"
+          selected={checks.b}
+          onPress={() => toggle('b')}
+        />
+        <ListCell
+          trailing="checkbox"
+          title="SMS notifications"
+          subtitle="Receive text messages"
+          selected={checks.c}
+          onPress={() => toggle('c')}
+        />
+      </View>
+    );
+  },
+};
+
+/* ── Badge as subtitle ──────────────────────────────────────────────── */
+
+export const NavigationWithBadgeSubtitle: Story = {
+  args: {
+    trailing: 'navigation',
+    title: 'Subscription',
+    subtitle: <Badge>Premium</Badge>,
+    detail: 'Detail',
+    image: SAMPLE_IMAGE,
     onPress: () => console.log('pressed'),
   },
 };

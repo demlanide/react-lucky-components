@@ -15,6 +15,8 @@ interface ListCellPressParams extends TogglePressParams {
 
 interface ListCellAccessibilityParams {
   isSwitchTrailing: boolean;
+  isSelectionTrailing?: boolean;
+  selected?: boolean;
   value: boolean;
   disabled: boolean;
 }
@@ -53,11 +55,16 @@ export function createListCellPressHandler({
 
 export function getListCellAccessibilityState({
   isSwitchTrailing: isSwitch,
+  isSelectionTrailing,
+  selected,
   value,
   disabled,
 }: ListCellAccessibilityParams): AccessibilityState {
   if (isSwitch) {
     return { checked: value, disabled };
+  }
+  if (isSelectionTrailing) {
+    return { checked: selected, disabled };
   }
   return { disabled };
 }

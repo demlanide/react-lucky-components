@@ -87,10 +87,10 @@ export const LeadingImage = styled.Image`
   border-radius: 6px;
 `;
 
-export const TitleGroup = styled.View`
+export const TitleGroup = styled.View<{ $hasTextSubtitle?: boolean }>`
   flex-shrink: 1;
   justify-content: center;
-  padding-bottom: 2px;
+  padding-bottom: ${({ $hasTextSubtitle }) => ($hasTextSubtitle ? 2 : 0)}px;
 `;
 
 export const TitleText = styled.Text`
@@ -122,5 +122,19 @@ export const DetailText = styled.Text`
   font-weight: 400;
   line-height: 22px;
   letter-spacing: -0.43px;
-  color: ${TEXT_SECONDARY};
+  color: ${TEXT_PRIMARY};
+`;
+
+/* ── Text-only trailing (detail text, no chevron) ────────────────── */
+
+export const TrailingText = styled.View`
+  flex-direction: row;
+  align-items: center;
+`;
+
+/* ── Selection trailing (radio / checkbox) ────────────────────────── */
+
+export const TrailingSelection = styled.View`
+  flex-direction: row;
+  align-items: center;
 `;
