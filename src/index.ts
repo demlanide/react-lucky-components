@@ -34,5 +34,8 @@ export type {
   CardStackDotsPosition,
 } from './CardStack';
 
+export { Icon, iconNames } from './Icon';
+export type { IconName, IconProps } from './Icon';
+
 export { colors, typography } from './theme';
 export { fontMap } from './fonts';
