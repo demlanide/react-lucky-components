@@ -1,0 +1,33 @@
+export const ALERT_TOKENS = {
+  borderRadius: 24,
+  padding: 20,
+  titleDescriptionGap: 2,
+  backgroundColor: '#E1EEFF',
+  shadowColor: '#FFFFFF',
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 1,
+  shadowRadius: 20,
+  elevation: 4,
+  emoji: {
+    fontSize: 58,
+    lineHeight: 70,
+    rotation: '16.92deg',
+    topOffset: -27,
+    rightOffset: -12,
+  },
+  titleTypography: {
+    fontFamily: 'SF Pro Display Medium',
+    fontSize: 16,
+    fontWeight: '500' as const,
+    lineHeight: 21,
+    letterSpacing: -0.31,
+  },
+  descriptionTypography: {
+    fontFamily: 'SF Pro Display Regular',
+    fontSize: 16,
+    fontWeight: '400' as const,
+    lineHeight: 21,
+    letterSpacing: -0.31,
+  },
+  textColor: '#262626',
+} as const;
