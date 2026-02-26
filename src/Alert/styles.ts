@@ -19,6 +19,7 @@ export const AlertCard = styled.View`
 
 export const ContentContainer = styled.View`
   flex: 1;
+  height: fit-content;
   gap: ${ALERT_TOKENS.titleDescriptionGap}px;
 `;
 

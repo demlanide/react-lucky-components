@@ -8,6 +8,7 @@ export const colors = {
   white: '#FFFFFF',
   error: '#FF3B30',
   gray300: '#D1D1D6',
+  gray400: '#738295',
 } as const;
 
 export const typography = {
