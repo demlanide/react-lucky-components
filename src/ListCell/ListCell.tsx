@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
-import { Chevron } from './Chevron';
+import { ReactNode, useCallback, useMemo, useState } from 'react';
+
 import { CheckMark } from './CheckMark';
 import { RadioButton } from './RadioButton';
 import { PickerModal } from './PickerModal';
@@ -29,6 +29,7 @@ import {
   DEFAULT_LIST_CELL_TRAILING,
   DEFAULT_THUMB_COLOR,
 } from './constants';
+import { colors, Icon } from '..';
 
 /* ── Component ──────────────────────────────────────────────────────── */
 
@@ -36,6 +37,7 @@ export function ListCell({
   // Common
   title,
   subtitle,
+  leading,
   image,
   style,
   disabled = false,
@@ -165,7 +167,7 @@ export function ListCell({
         {displayDetail != null && (
           <DetailText numberOfLines={1}>{displayDetail}</DetailText>
         )}
-        <Chevron />
+        <Icon name="chevron-right" size={24} color={colors.gray400} />
       </TrailingNavigation>
     );
   };
@@ -188,12 +190,13 @@ export function ListCell({
       $dimmed={!isSwitch && disabled}
       style={style}
     >
-      <Leading $withImage={image != null}>
-        {image != null && (
+      <Leading $withLeading={!!leading || !!image}>
+        {image && (
           <ImageWrapper>
             <LeadingImage source={image} />
           </ImageWrapper>
         )}
+        {leading && (leading as ReactNode)}
         <TitleGroup $hasTextSubtitle={hasTextSubtitle}>
           <TitleText numberOfLines={1}>{title}</TitleText>
           {subtitle != null &&

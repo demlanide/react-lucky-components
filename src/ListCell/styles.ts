@@ -14,6 +14,7 @@ import {
   TEXT_SECONDARY,
   IMG_SIZE,
 } from './constants';
+import { colors } from '../theme';
 
 /* ── Toggle ────────────────────────────────────────────────────────── */
 
@@ -64,12 +65,12 @@ export const CellPressable = styled(Pressable)<{ $dimmed?: boolean }>`
   opacity: ${({ $dimmed }) => ($dimmed ? 0.5 : 1)};
 `;
 
-export const Leading = styled.View<{ $withImage?: boolean }>`
+export const Leading = styled.View<{ $withLeading?: boolean }>`
   flex: 1;
   height: ${IMG_SIZE}px;
   flex-direction: row;
   align-items: center;
-  gap: ${({ $withImage }) => ($withImage ? 8 : 0)}px;
+  gap: ${({ $withLeading }) => ($withLeading ? 16 : 0)}px;
 `;
 
 export const ImageWrapper = styled.View`
@@ -79,6 +80,7 @@ export const ImageWrapper = styled.View`
   overflow: hidden;
   border-width: 0.5px;
   border-color: rgba(0, 0, 0, 0.06);
+  background-color: #F2F2F2;
 `;
 
 export const LeadingImage = styled.Image`

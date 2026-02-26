@@ -19,6 +19,8 @@ export interface ListCellProps {
   title?: string;
   /** Secondary label shown below the title. Pass a string for text or a ReactNode (e.g. Badge). */
   subtitle?: ReactNode;
+  /** Leading content. Can be a ReactNode or an ImageSourcePropType. */
+  leading?: ReactNode | ImageSourcePropType;
   /** Leading image (44 x 44, rounded 6 px) */
   image?: ImageSourcePropType;
   /** Style applied to the outer container in list-cell mode */
