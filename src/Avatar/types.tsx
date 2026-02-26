@@ -31,4 +31,6 @@ export interface AvatarProps {
   testID?: string;
   /** Custom accessibility label. */
   accessibilityLabel?: string;
+  /** Whether to hide the name and email details. */
+  noDetails?: boolean;
 }

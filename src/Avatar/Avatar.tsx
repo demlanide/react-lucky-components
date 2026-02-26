@@ -28,6 +28,7 @@ export function Avatar({
   style,
   backgroundColor = AVATAR_COLORS.background,
   textColor = AVATAR_COLORS.text,
+  noDetails = false,
   shapes,
   onPhotoChange,
   testID,
@@ -139,7 +140,7 @@ export function Avatar({
   return (
     <Wrapper style={style}>
       {avatarNode}
-      {nameNode}
+      {!noDetails && nameNode}
     </Wrapper>
   );
 }
