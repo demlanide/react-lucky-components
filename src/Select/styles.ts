@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import styled from 'styled-components/native';
 import { INPUT_TOKENS } from '../Input/constants';
 
@@ -24,6 +25,11 @@ export const ModalContainer = styled.View`
   border-top-left-radius: 16px;
   border-top-right-radius: 16px;
   overflow: hidden;
+`;
+
+export const KeyboardInsetFill = styled.View`
+  width: 100%;
+  background-color: ${Platform.OS === 'ios' ? '#D1D2D8' : INPUT_TOKENS.backgroundColor.default};
 `;
 
 export const ValueText = styled.Text`

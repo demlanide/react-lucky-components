@@ -36,4 +36,6 @@ export interface PickerProps {
   grabber?: boolean;
   /** When true, picker grows only to content height (up to a max cap). @default false */
   fitContent?: boolean;
+  /** Keyboard inset passed by the parent (used for fit-content sheets). @default 0 */
+  keyboardInset?: number;
 }

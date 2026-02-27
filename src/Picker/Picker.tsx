@@ -38,6 +38,7 @@ export function Picker({
   testID,
   grabber = false,
   fitContent = false,
+  keyboardInset = 0,
 }: PickerProps) {
   const [query, setQuery] = useState('');
   const hasHeader = title != null && onBack != null;
@@ -110,9 +111,18 @@ export function Picker({
 
   /* ── fitContent sizing ───────────────────────────────────────── */
 
+  const clampedKeyboardInset = useMemo(
+    () => Math.max(0, Math.round(keyboardInset)),
+    [keyboardInset],
+  );
+
   const maxListHeight = useMemo(
-    () => Math.max(160, Math.round(windowHeight * 0.85)),
-    [windowHeight],
+    () =>
+      Math.max(
+        160,
+        Math.round(windowHeight * 0.85) - (fitContent ? clampedKeyboardInset : 0),
+      ),
+    [windowHeight, fitContent, clampedKeyboardInset],
   );
 
   const handleListContentSizeChange = useCallback((_width: number, height: number) => {

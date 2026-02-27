@@ -1,11 +1,17 @@
-import { useCallback, useMemo, useState } from 'react';
-import { Keyboard, Modal } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Keyboard, Modal, Platform, type KeyboardEvent } from 'react-native';
 
 import { Input } from '../Input/Input';
 import { Icon } from '../Icon';
 import { Picker } from '../Picker/Picker';
 import type { SelectProps } from './types';
-import { ModalContainer, Overlay, Pressable, SheetBackdrop } from './styles';
+import {
+  KeyboardInsetFill,
+  ModalContainer,
+  Overlay,
+  Pressable,
+  SheetBackdrop,
+} from './styles';
 
 export function Select({
   items,
@@ -26,6 +32,7 @@ export function Select({
 }: SelectProps) {
   const [visible, setVisible] = useState(false);
   const [pendingValue, setPendingValue] = useState(selectedValue);
+  const [keyboardInset, setKeyboardInset] = useState(0);
 
   const selectedLabel = useMemo(() => {
     if (selectedValue == null) return '';
@@ -42,6 +49,7 @@ export function Select({
 
   const close = useCallback(() => {
     setVisible(false);
+    setKeyboardInset(0);
   }, []);
 
   const handlePickerChange = useCallback((value: string) => {
@@ -58,7 +66,31 @@ export function Select({
 
   const handleBack = useCallback(() => {
     setVisible(false);
+    setKeyboardInset(0);
   }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+
+    const handleShow = (event: KeyboardEvent) => {
+      setKeyboardInset(Math.round(event.endCoordinates.height));
+    };
+
+    const handleHide = () => {
+      setKeyboardInset(0);
+    };
+
+    const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+
+    const showSubscription = Keyboard.addListener(showEvent, handleShow);
+    const hideSubscription = Keyboard.addListener(hideEvent, handleHide);
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, [visible]);
 
   return (
     <>
@@ -103,8 +135,10 @@ export function Select({
               searchPlaceholder={searchPlaceholder}
               grabber={true}
               fitContent={true}
+              keyboardInset={keyboardInset}
             />
           </ModalContainer>
+          <KeyboardInsetFill style={{ height: keyboardInset }} />
         </SheetBackdrop>
       </Modal>
     </>
