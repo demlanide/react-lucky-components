@@ -76,6 +76,8 @@ export interface ListCellProps {
   pickerTitle?: string;
   /** Placeholder for the search field in the Picker modal. @default 'Search' */
   pickerSearchPlaceholder?: string;
+
+  variant?: 'classic';
 }
 
 /** @deprecated Use `ListCellProps` instead. */

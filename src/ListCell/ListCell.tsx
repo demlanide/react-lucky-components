@@ -29,7 +29,16 @@ import {
   DEFAULT_LIST_CELL_TRAILING,
   DEFAULT_THUMB_COLOR,
 } from './constants';
-import { colors, Icon } from '..';
+import { colors } from '../theme';
+import { Icon } from '../Icon';
+
+const CLASSIC_VARIANT_STYLE = {
+  backgroundColor: colors.white,
+  borderRadius: 24,
+  padding: 16,
+  marginBottom: 8,
+  marginHorizontal: 16,
+} as const;
 
 /* ── Component ──────────────────────────────────────────────────────── */
 
@@ -61,6 +70,7 @@ export function ListCell({
   onSelectValue,
   pickerTitle,
   pickerSearchPlaceholder = 'Search',
+  variant,
 }: ListCellProps) {
   const { translateX, trackBg, indicatorOpacity, circleOpacity } =
     useSwitchAnimation(value, { activeTrackColor, inactiveTrackColor });
@@ -75,6 +85,8 @@ export function ListCell({
       disabled={disabled}
     />
   );
+
+  const cellStyle = variant === 'classic' ? [style, CLASSIC_VARIANT_STYLE] : style;
 
   /* ── List cell ────────────────────────────────────────────────── */
 
@@ -188,7 +200,7 @@ export function ListCell({
       accessibilityRole={accessibilityRole}
       accessibilityState={accessibilityState}
       $dimmed={!isSwitch && disabled}
-      style={style}
+      style={cellStyle}
     >
       <Leading $withLeading={!!leading || !!image}>
         {image && (
