@@ -32,4 +32,6 @@ export interface SelectProps {
   inputWrapperStyle?: StyleProp<ViewStyle>;
   /** Forwarded to the root View */
   testID?: string;
+  /** Close the modal when the value changes */
+  closeModalOnValueChange?: boolean;
 }

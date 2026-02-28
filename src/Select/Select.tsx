@@ -29,6 +29,7 @@ export function Select({
   containerStyle,
   inputWrapperStyle,
   testID,
+  closeModalOnValueChange = false,
 }: SelectProps) {
   const [visible, setVisible] = useState(false);
   const [pendingValue, setPendingValue] = useState(selectedValue);
@@ -54,14 +55,15 @@ export function Select({
 
   const handlePickerChange = useCallback((value: string) => {
     setPendingValue(value);
+    onValueChange?.(value);
+    if (closeModalOnValueChange) {
+      setVisible(false);
+    }
   }, []);
 
   const handleSave = useCallback(
-    (value: string) => {
-      onValueChange?.(value);
-      setVisible(false);
-    },
-    [onValueChange],
+    () => setVisible(false),
+    [],
   );
 
   const handleBack = useCallback(() => {
