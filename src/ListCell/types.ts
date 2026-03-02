@@ -6,13 +6,15 @@ import type {
 } from 'react-native';
 import type { PickerItem } from '../Picker/types';
 
-export type ListCellTrailing =
+export type ListCellTrailingPreset =
   | 'switch'
   | 'navigation'
   | 'selector'
   | 'text'
   | 'radio'
   | 'checkbox';
+
+export type ListCellTrailing = ListCellTrailingPreset | ReactNode;
 
 export interface ListCellProps {
   /** Primary label. When provided the component renders as a full list-cell row. */
@@ -39,6 +41,7 @@ export interface ListCellProps {
    * - `'text'`       - detail text only (no chevron)
    * - `'radio'`      - radio button
    * - `'checkbox'`   - checkbox
+   * - `ReactNode`    - custom trailing element rendered as-is
    *
    * When no `title` is provided the component always renders as a
    * standalone toggle regardless of this prop.
@@ -60,7 +63,7 @@ export interface ListCellProps {
 
   /** Detail text shown before the chevron (trailing='navigation' | 'text') */
   detail?: string;
-  /** Called when the cell is pressed (trailing='navigation' | 'text' | 'radio' | 'checkbox') */
+  /** Called when the cell is pressed (all non-switch/non-selector trailing modes, including custom trailing nodes) */
   onPress?: () => void;
 
   /** Whether the radio/checkbox is selected (trailing='radio' | 'checkbox') */

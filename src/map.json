@@ -1,0 +1,231 @@
+{
+  "name": "src",
+  "path": "react-lucky-components/src",
+  "description": "Primary source code for this package/app.",
+  "generatedAt": "2026-03-02T00:41:04.006Z",
+  "scope": {
+    "recursive": true,
+    "excludedDirectories": [
+      "node_modules",
+      "Pods",
+      "dist",
+      "storybook-static",
+      "build",
+      "coverage",
+      ".git",
+      ".next",
+      ".expo",
+      ".turbo",
+      ".gradle",
+      "DerivedData"
+    ]
+  },
+  "entries": [
+    {
+      "name": "__mocks__",
+      "path": "react-lucky-components/src/__mocks__",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 2,
+      "recursiveMapping": true,
+      "description": "Mock/stub implementations used in tests."
+    },
+    {
+      "name": "Alert",
+      "path": "react-lucky-components/src/Alert",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 7,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "assets",
+      "path": "react-lucky-components/src/assets",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 2,
+      "recursiveMapping": true,
+      "description": "Static assets such as images, fonts, and other media."
+    },
+    {
+      "name": "Avatar",
+      "path": "react-lucky-components/src/Avatar",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 9,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Badge",
+      "path": "react-lucky-components/src/Badge",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 7,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Banner",
+      "path": "react-lucky-components/src/Banner",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 1,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Button",
+      "path": "react-lucky-components/src/Button",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 7,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "CardStack",
+      "path": "react-lucky-components/src/CardStack",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 9,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "DatePicker",
+      "path": "react-lucky-components/src/DatePicker",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 11,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "DimmedScrollView",
+      "path": "react-lucky-components/src/DimmedScrollView",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 6,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "FadingEdge",
+      "path": "react-lucky-components/src/FadingEdge",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 4,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Icon",
+      "path": "react-lucky-components/src/Icon",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 8,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Input",
+      "path": "react-lucky-components/src/Input",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 7,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "ListCell",
+      "path": "react-lucky-components/src/ListCell",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 14,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Picker",
+      "path": "react-lucky-components/src/Picker",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 12,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Select",
+      "path": "react-lucky-components/src/Select",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 6,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "Tabs",
+      "path": "react-lucky-components/src/Tabs",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 12,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "ToggleSection",
+      "path": "react-lucky-components/src/ToggleSection",
+      "type": "directory",
+      "lastModified": "2026-03-02T00:40:38.000Z",
+      "itemCount": 6,
+      "recursiveMapping": true,
+      "description": "Folder containing related project files for this area."
+    },
+    {
+      "name": "assets.d.ts",
+      "path": "react-lucky-components/src/assets.d.ts",
+      "type": "file",
+      "lastModified": "2026-02-19T20:12:25.320Z",
+      "extension": ".ts",
+      "sizeBytes": 441,
+      "description": "TypeScript module containing logic, types, or configuration."
+    },
+    {
+      "name": "fonts.ts",
+      "path": "react-lucky-components/src/fonts.ts",
+      "type": "file",
+      "lastModified": "2026-02-25T01:19:28.500Z",
+      "extension": ".ts",
+      "sizeBytes": 398,
+      "description": "TypeScript module containing logic, types, or configuration."
+    },
+    {
+      "name": "index.ts",
+      "path": "react-lucky-components/src/index.ts",
+      "type": "file",
+      "lastModified": "2026-03-01T22:55:45.795Z",
+      "extension": ".ts",
+      "sizeBytes": 1696,
+      "description": "TypeScript module containing logic, types, or configuration."
+    },
+    {
+      "name": "map.json",
+      "path": "react-lucky-components/src/map.json",
+      "type": "file",
+      "extension": ".json",
+      "generated": true,
+      "description": "Directory map generated by Codex for this folder."
+    },
+    {
+      "name": "theme.ts",
+      "path": "react-lucky-components/src/theme.ts",
+      "type": "file",
+      "lastModified": "2026-02-25T21:00:31.728Z",
+      "extension": ".ts",
+      "sizeBytes": 438,
+      "description": "TypeScript module containing logic, types, or configuration."
+    }
+  ]
+}

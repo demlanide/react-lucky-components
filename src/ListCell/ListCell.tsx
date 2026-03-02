@@ -17,7 +17,7 @@ import {
   TrailingText,
 } from './styles';
 import { SwitchTrack } from './SwitchTrack';
-import type { ListCellProps } from './types';
+import type { ListCellProps, ListCellTrailingPreset } from './types';
 import { useSwitchAnimation } from './useSwitchAnimation';
 import {
   createListCellPressHandler,
@@ -39,6 +39,17 @@ const CLASSIC_VARIANT_STYLE = {
   marginBottom: 8,
   marginHorizontal: 16,
 } as const;
+
+function isTrailingPreset(value: ListCellProps['trailing']): value is ListCellTrailingPreset {
+  return (
+    value === 'switch' ||
+    value === 'navigation' ||
+    value === 'selector' ||
+    value === 'text' ||
+    value === 'radio' ||
+    value === 'checkbox'
+  );
+}
 
 /* ── Component ──────────────────────────────────────────────────────── */
 
@@ -90,12 +101,13 @@ export function ListCell({
 
   /* ── List cell ────────────────────────────────────────────────── */
 
-  const isSwitch = trailing === 'switch';
-  const isSelector = trailing === 'selector';
-  const isText = trailing === 'text';
-  const isRadio = trailing === 'radio';
-  const isCheckbox = trailing === 'checkbox';
-  const isNavigation = trailing === 'navigation';
+  const trailingPreset = isTrailingPreset(trailing) ? trailing : undefined;
+
+  const isSwitch = trailingPreset === 'switch';
+  const isSelector = trailingPreset === 'selector';
+  const isText = trailingPreset === 'text';
+  const isRadio = trailingPreset === 'radio';
+  const isCheckbox = trailingPreset === 'checkbox';
 
   const [pickerVisible, setPickerVisible] = useState(false);
   const [draftSelectedValue, setDraftSelectedValue] = useState(selectedValue);
@@ -146,6 +158,8 @@ export function ListCell({
   /* ── Trailing accessory ───────────────────────────────────────── */
 
   const renderTrailing = () => {
+    if (!trailingPreset) return trailing as ReactNode;
+
     if (isSwitch) return switchToggle;
 
     if (isText) {

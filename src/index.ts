@@ -21,6 +21,12 @@ export type { SelectProps } from './Select';
 export { DatePicker } from './DatePicker';
 export type { DatePickerProps, DatePickerMode, DatePickerValue, DateRangeValue } from './DatePicker';
 
+export { DimmedScrollView } from './DimmedScrollView';
+export type { DimmedScrollViewProps } from './DimmedScrollView';
+
+export { FadingEdge } from './FadingEdge';
+export type { FadingEdgeProps } from './FadingEdge';
+
 export { Button } from './Button';
 export type { ButtonProps, ButtonVariant } from './Button';
 

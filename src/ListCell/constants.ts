@@ -3,7 +3,7 @@
  * List-cell typography uses Figma design variables.
  */
 
-import { ListCellTrailing } from "./types";
+import type { ListCellTrailingPreset } from './types';
 
 /* ── Toggle dimensions ─────────────────────────────────────────────── */
 export const TRACK_WIDTH = 64;
@@ -40,7 +40,7 @@ export const RADIO_INNER_SIZE = 21; // 87.5% of 24
 export const CHECKBOX_INNER_SIZE = 20; // ~83.3% of 24
 export const BRAND_GREEN = '#B2F549';
 
-export const DEFAULT_LIST_CELL_TRAILING: ListCellTrailing = 'switch';
+export const DEFAULT_LIST_CELL_TRAILING: ListCellTrailingPreset = 'switch';
 export const DEFAULT_ACTIVE_TRACK_COLOR = '#B2F549';
 export const DEFAULT_INACTIVE_TRACK_COLOR = '#738295';
 export const DEFAULT_THUMB_COLOR = '#FFFFFF';
