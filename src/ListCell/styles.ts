@@ -14,7 +14,6 @@ import {
   TEXT_SECONDARY,
   IMG_SIZE,
 } from './constants';
-import { colors } from '../theme';
 
 /* ── Toggle ────────────────────────────────────────────────────────── */
 
@@ -70,7 +69,7 @@ export const Leading = styled.View<{ $withLeading?: boolean }>`
   height: ${IMG_SIZE}px;
   flex-direction: row;
   align-items: center;
-  gap: ${({ $withLeading }) => ($withLeading ? 16 : 0)}px;
+  gap: ${({ $withLeading }) => ($withLeading ? 8 : 0)}px;
 `;
 
 export const ImageWrapper = styled.View`
@@ -109,6 +108,7 @@ export const SubtitleText = styled.Text`
   line-height: 18px;
   letter-spacing: -0.08px;
   color: ${TEXT_SECONDARY};
+  margin-top: 4px;
 `;
 
 /* ── Navigation trailing (detail text + chevron) ─────────────────── */

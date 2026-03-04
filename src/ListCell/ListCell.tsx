@@ -97,7 +97,7 @@ export function ListCell({
     />
   );
 
-  const cellStyle = variant === 'classic' ? [style, CLASSIC_VARIANT_STYLE] : style;
+  const cellStyle = variant === 'classic' ? [CLASSIC_VARIANT_STYLE, style] : style;
 
   /* ── List cell ────────────────────────────────────────────────── */
 
