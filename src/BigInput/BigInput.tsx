@@ -1,0 +1,151 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Keyboard, Modal } from 'react-native';
+import { Icon } from '../Icon';
+import { Picker } from '../Picker/Picker';
+import { BIG_INPUT_TOKENS } from './constants';
+import {
+  Container,
+  DetailPickerContainer,
+  DetailPickerOverlay,
+  DetailPickerSheetBackdrop,
+  DetailText,
+  DetailTrigger,
+  Title,
+  Underline,
+  ValueInput,
+  ValueRow,
+} from './styles';
+import type { BigInputProps } from './types';
+
+export function BigInput({
+  title = 'Enter amount',
+  isNumeral = true,
+  value,
+  defaultValue,
+  editable = true,
+  detail,
+  detailChangeList = [],
+  onDetailChange,
+  detailPickerTitle = 'Select detail',
+  onChangeText,
+  placeholderTextColor = BIG_INPUT_TOKENS.inputPlaceholderColor,
+  containerStyle,
+  inputStyle,
+  underlineStyle,
+  ...textInputProps
+}: BigInputProps) {
+  const [detailPickerVisible, setDetailPickerVisible] = useState(false);
+  const [uncontrolledDetail, setUncontrolledDetail] = useState(detail ?? '');
+
+  const isValueControlled = value !== undefined;
+  const isDetailControlled = detail !== undefined;
+  const currentDetail = isDetailControlled ? (detail ?? '') : uncontrolledDetail;
+  const hasDetailOptions = detailChangeList.length > 0;
+
+  useEffect(() => {
+    if (isDetailControlled || currentDetail.length > 0 || detailChangeList.length === 0) return;
+    setUncontrolledDetail(detailChangeList[0]?.value ?? '');
+  }, [currentDetail.length, detailChangeList, isDetailControlled]);
+
+  const matchedDetailOption = useMemo(() => {
+    if (!hasDetailOptions || currentDetail.length === 0) return undefined;
+    return detailChangeList.find(
+      (item) => item.value === currentDetail || item.label === currentDetail,
+    );
+  }, [currentDetail, detailChangeList, hasDetailOptions]);
+
+  const detailLabel = matchedDetailOption?.label ?? currentDetail;
+  const selectedDetailValue = matchedDetailOption?.value ?? detailChangeList[0]?.value;
+
+  const handleChangeText = useCallback(
+    (text: string) => {
+      onChangeText?.(text);
+    },
+    [onChangeText],
+  );
+
+  const openDetailPicker = useCallback(() => {
+    if (!hasDetailOptions || !editable) return;
+    Keyboard.dismiss();
+    setDetailPickerVisible(true);
+  }, [editable, hasDetailOptions]);
+
+  const closeDetailPicker = useCallback(() => {
+    setDetailPickerVisible(false);
+  }, []);
+
+  const handleDetailValueChange = useCallback(
+    (nextValue: string) => {
+      if (!isDetailControlled) setUncontrolledDetail(nextValue);
+      onDetailChange?.(nextValue);
+      setDetailPickerVisible(false);
+    },
+    [isDetailControlled, onDetailChange],
+  );
+
+  return (
+    <>
+      <Container style={containerStyle}>
+        {title.length > 0 && <Title>{title}</Title>}
+        <ValueRow>
+          <ValueInput
+            {...textInputProps}
+            value={isValueControlled ? value : undefined}
+            defaultValue={isValueControlled ? undefined : defaultValue}
+            editable={editable}
+            onChangeText={handleChangeText}
+            keyboardType={isNumeral ? (textInputProps.keyboardType ?? 'decimal-pad') : textInputProps.keyboardType}
+            placeholder={textInputProps.placeholder ?? '0'}
+            placeholderTextColor={placeholderTextColor}
+            style={[inputStyle]}
+          />
+
+          {detailLabel.length > 0 && (
+            <DetailTrigger
+              onPress={openDetailPicker}
+              disabled={!hasDetailOptions || !editable}
+              accessibilityRole={hasDetailOptions ? 'button' : undefined}
+              accessibilityState={{ disabled: !hasDetailOptions || !editable }}
+              $disabled={!hasDetailOptions || !editable}
+            >
+              <DetailText>{detailLabel}</DetailText>
+              {hasDetailOptions && (
+                <Icon
+                  name="chevron-solid-down"
+                  size={BIG_INPUT_TOKENS.detailIconSize}
+                  color={BIG_INPUT_TOKENS.detailIconColor}
+                />
+              )}
+            </DetailTrigger>
+          )}
+        </ValueRow>
+        <Underline style={underlineStyle} />
+      </Container>
+
+      {hasDetailOptions && (
+        <Modal
+          visible={detailPickerVisible}
+          animationType="slide"
+          transparent
+          onRequestClose={closeDetailPicker}
+        >
+          <DetailPickerSheetBackdrop>
+            <DetailPickerOverlay onPress={closeDetailPicker} />
+            <DetailPickerContainer>
+              <Picker
+                items={detailChangeList}
+                selectedValue={selectedDetailValue}
+                onValueChange={handleDetailValueChange}
+                title={detailPickerTitle}
+                onBack={closeDetailPicker}
+                searchable={detailChangeList.length > 8}
+                grabber
+                fitContent
+              />
+            </DetailPickerContainer>
+          </DetailPickerSheetBackdrop>
+        </Modal>
+      )}
+    </>
+  );
+}

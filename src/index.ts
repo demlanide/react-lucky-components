@@ -15,6 +15,9 @@ export type { PickerProps, PickerItem } from './Picker';
 export { Input } from './Input';
 export type { InputProps } from './Input';
 
+export { BigInput } from './BigInput';
+export type { BigInputProps } from './BigInput';
+
 export { Select } from './Select';
 export type { SelectProps } from './Select';
 
@@ -45,6 +48,9 @@ export type {
 
 export { Icon, iconNames } from './Icon';
 export type { IconName, IconProps } from './Icon';
+
+export { SegmentedTabs } from './SegmentedTabs';
+export type { SegmentedTabsProps, SegmentedTab } from './SegmentedTabs';
 
 export { Alert } from './Alert';
 export type { AlertProps } from './Alert';
