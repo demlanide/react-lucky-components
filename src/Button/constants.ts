@@ -15,6 +15,11 @@ export const BUTTON_VARIANT_COLORS: Record<
     disabledBackgroundColor: '#8A8A8E',
     textColor: '#FFFFFF',
   },
+  secondary: {
+    backgroundColor: '#FFFFFF',
+    disabledBackgroundColor: '#8A8A8E',
+    textColor: '#2C2C2C',
+  },
 };
 
 export const BUTTON_TOKENS = {

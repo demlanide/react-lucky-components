@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, TextStyle, TouchableOpacityProps, ViewStyle } from 'react-native';
 
-export type ButtonVariant = 'primary';
+export type ButtonVariant = 'primary' | 'secondary';
 
 export interface ButtonProps extends Omit<TouchableOpacityProps, 'children' | 'style'> {
   /** Button content */

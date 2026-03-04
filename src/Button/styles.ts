@@ -34,7 +34,7 @@ export const IconWrap = styled.View`
 `;
 
 export const ButtonLabel = styled.Text<{ $variant: ButtonVariant }>`
-  font-family: ${BUTTON_TOKENS.typography.fontFamily};
+  font-family: 'SF Pro';
   font-size: ${BUTTON_TOKENS.typography.fontSize}px;
   font-weight: ${BUTTON_TOKENS.typography.fontWeight};
   line-height: ${BUTTON_TOKENS.typography.lineHeight}px;
