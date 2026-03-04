@@ -91,6 +91,24 @@ export const chevronDownIcon: IconRenderer = ({
   </Svg>
 );
 
+export const chevronSolidDownIcon: IconRenderer = ({
+  width,
+  height,
+  color,
+  strokeWidth,
+  ...svgProps
+}) => (
+  <Svg width={width} height={height} viewBox="0 0 24 24" fill="none" {...svgProps}>
+    <Path
+      d="M18 9.5L12 15.5L6 9.5H18Z"
+      fill={color}
+      stroke={color}
+      strokeWidth={strokeWidth ?? 2}
+      strokeLinejoin="round"
+    />
+  </Svg>
+);
+
 export const openIcon: IconRenderer = ({
   width,
   height,

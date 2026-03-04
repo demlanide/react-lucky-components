@@ -2,6 +2,7 @@ import type { IconName, IconRenderer } from './types';
 import {
   chevronDownIcon,
   chevronLeftIcon,
+  chevronSolidDownIcon,
   chevronUpIcon,
   chevronRightIcon,
   closeIcon,
@@ -53,6 +54,7 @@ export const ICON_REGISTRY: Record<IconName, IconRenderer> = {
   'chevron-up': chevronUpIcon,
   'chevron-right': chevronRightIcon,
   'chevron-down': chevronDownIcon,
+  'chevron-solid-down': chevronSolidDownIcon,
   link: linkIcon,
   location: locationIcon,
   'location-pin': locationPinIcon,

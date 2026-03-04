@@ -18,6 +18,7 @@ export const iconNames = [
   'chevron-up',
   'chevron-right',
   'chevron-down',
+  'chevron-solid-down',
   'link',
   'location',
   'location-pin',
