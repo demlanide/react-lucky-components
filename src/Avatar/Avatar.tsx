@@ -34,7 +34,6 @@ export function Avatar({
   testID,
   accessibilityLabel,
 }: AvatarProps) {
-  const initials = getAvatarInitials(name);
   const label = accessibilityLabel ?? (name ? `${name} avatar` : 'User avatar');
   const editBadgeSize = 20;
   const shapesMap = {
@@ -69,7 +68,7 @@ export function Avatar({
           size={size}
           textColor={textColor}
         >
-          {initials}
+          {getAvatarInitials(name)}
         </AvatarInitials>
       )}
     </AvatarContent>

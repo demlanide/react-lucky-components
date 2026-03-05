@@ -19,7 +19,7 @@ import type { BigInputProps } from './types';
 
 export function BigInput({
   title = 'Enter amount',
-  isNumeral = true,
+  isNumeral = false,
   value,
   defaultValue,
   editable = true,
@@ -54,7 +54,7 @@ export function BigInput({
     );
   }, [currentDetail, detailChangeList, hasDetailOptions]);
 
-  const detailLabel = matchedDetailOption?.label ?? currentDetail;
+  const detailLabel = matchedDetailOption?.value ?? currentDetail;
   const selectedDetailValue = matchedDetailOption?.value ?? detailChangeList[0]?.value;
 
   const handleChangeText = useCallback(
@@ -95,7 +95,7 @@ export function BigInput({
             editable={editable}
             onChangeText={handleChangeText}
             keyboardType={isNumeral ? (textInputProps.keyboardType ?? 'decimal-pad') : textInputProps.keyboardType}
-            placeholder={textInputProps.placeholder ?? '0'}
+            placeholder={textInputProps.placeholder ?? ''}
             placeholderTextColor={placeholderTextColor}
             style={[inputStyle]}
           />

@@ -17,7 +17,7 @@ export function Badge({
     <BadgeContainer $variant={variant} $hasIcons={hasIcons} style={style}>
       {iconLeft != null && <IconWrap>{iconLeft}</IconWrap>}
       {isTextLabel ? (
-        <BadgeLabel $variant={variant} style={textStyle}>
+        <BadgeLabel $variant={variant} style={textStyle} numberOfLines={1}>
           {children}
         </BadgeLabel>
       ) : (

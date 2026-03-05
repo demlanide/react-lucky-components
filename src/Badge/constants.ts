@@ -10,12 +10,20 @@ export const BADGE_VARIANT_COLORS: Record<
   }
 > = {
   primary: {
-    backgroundColor: '#B2F549',
-    textColor: '#2C2C2C',
+    backgroundColor: '#1692FF',
+    textColor: '#FFFFFF',
   },
   invers: {
     backgroundColor: '#FFFFFF',
     textColor: '#2C2C2C',
+  },
+  positive: {
+    backgroundColor: '#B2F549',
+    textColor: '#2C2C2C',
+  },
+  negative: {
+    backgroundColor: '#FF3B30',
+    textColor: '#FFFFFF',
   },
 };
 
@@ -26,7 +34,7 @@ export const BADGE_TOKENS = {
   gap: 8,
   iconSize: 24,
   typography: {
-    fontFamily: 'SF Pro Display Regular',
+    fontFamily: 'SF Pro',
     fontSize: 13,
     fontWeight: '500' as const,
     lineHeight: 16,

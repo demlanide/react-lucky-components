@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, type NativeSyntheticEvent, type TextInputFocusEventData } from 'react-native';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { Animated, TextInput, type NativeSyntheticEvent, type TextInputFocusEventData } from 'react-native';
 import {
   AnimatedPlaceholderWrap,
   Container,
@@ -21,7 +21,7 @@ const ANIM_DURATION = 180;
 const EMPTY_Y = (INPUT_TOKENS.wrapperHeight - INPUT_TOKENS.input.lineHeight) / 2;
 const FLOAT_Y = INPUT_TOKENS.wrapperPaddingTop;
 
-export function Input({
+export const Input = forwardRef<TextInput, InputProps>(function Input({
   placeholder,
   required = false,
   value,
@@ -38,7 +38,7 @@ export function Input({
   inputWrapperStyle,
   inputStyle,
   ...textInputProps
-}: InputProps) {
+}: InputProps, ref) {
   const [isFocused, setIsFocused] = useState(false);
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? '');
   const isControlled = value !== undefined;
@@ -47,6 +47,11 @@ export function Input({
   const hasPlaceholder = placeholder != null && placeholder.length > 0;
   const hasValue = currentValue.toString().trim().length > 0;
   const shouldFloat = hasValue || isFocused;
+
+  const nativeInputRef = useRef<any>(null);
+  useImperativeHandle(ref, () => nativeInputRef.current as TextInput, []);
+  // styled-components omits `ref` from its generated prop types; cast once here
+  const NativeInput = StyledInput as unknown as React.ComponentType<any>;
 
   const anim = useRef(new Animated.Value(shouldFloat ? 1 : 0)).current;
 
@@ -128,7 +133,8 @@ export function Input({
           </AnimatedPlaceholderWrap>
         )}
         <InputRow>
-          <StyledInput
+          <NativeInput
+            ref={nativeInputRef}
             {...textInputProps}
             value={isControlled ? value : undefined}
             defaultValue={isControlled ? undefined : defaultValue}
@@ -147,4 +153,4 @@ export function Input({
       )}
     </Container>
   );
-}
+});

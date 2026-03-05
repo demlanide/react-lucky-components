@@ -23,3 +23,23 @@ export const BottomDimOverlay = styled.View.attrs({ pointerEvents: 'none' })<{
   bottom: 0;
   height: ${({ $height }) => `${$height}px`};
 `;
+
+export const LeftDimOverlay = styled.View.attrs({ pointerEvents: 'none' })<{
+  $width: number;
+}>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: ${({ $width }) => `${$width}px`};
+`;
+
+export const RightDimOverlay = styled.View.attrs({ pointerEvents: 'none' })<{
+  $width: number;
+}>`
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: ${({ $width }) => `${$width}px`};
+`;

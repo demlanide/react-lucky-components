@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
-export type BadgeVariant = 'primary' | 'invers';
+export type BadgeVariant = 'primary' | 'invers' | 'positive' | 'negative';
 
 export interface BadgeProps {
   /** Badge text or custom content */
