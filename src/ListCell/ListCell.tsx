@@ -47,7 +47,8 @@ function isTrailingPreset(value: ListCellProps['trailing']): value is ListCellTr
     value === 'selector' ||
     value === 'text' ||
     value === 'radio' ||
-    value === 'checkbox'
+    value === 'checkbox' ||
+    value === 'none'
   );
 }
 
@@ -158,6 +159,7 @@ export function ListCell({
   /* ── Trailing accessory ───────────────────────────────────────── */
 
   const renderTrailing = () => {
+    if (trailing === 'none') return null;
     if (!trailingPreset) return trailing as ReactNode;
 
     if (isSwitch) return switchToggle;

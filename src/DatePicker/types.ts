@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 export type DatePickerMode = 'single' | 'range';
@@ -36,4 +37,6 @@ export interface DatePickerProps {
   inputWrapperStyle?: StyleProp<ViewStyle>;
   /** Forwarded to the root pressable. */
   testID?: string;
+  /** Custom trigger element. When provided, replaces the default input field. Receives the formatted display label and the open handler. */
+  renderTrigger?: (label: string, onPress: () => void) => ReactNode;
 }

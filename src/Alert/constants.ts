@@ -16,14 +16,14 @@ export const ALERT_TOKENS = {
     rightOffset: -12,
   },
   titleTypography: {
-    fontFamily: 'SF Pro Display Medium',
+    fontFamily: 'SF Pro',
     fontSize: 16,
     fontWeight: '500' as const,
     lineHeight: 21,
     letterSpacing: -0.31,
   },
   descriptionTypography: {
-    fontFamily: 'SF Pro Display Regular',
+    fontFamily: 'SF Pro',
     fontSize: 16,
     fontWeight: '400' as const,
     lineHeight: 21,

@@ -21,6 +21,7 @@ export function DatePicker({
   containerStyle,
   inputWrapperStyle,
   testID,
+  renderTrigger,
 }: DatePickerProps) {
   const [visible, setVisible] = useState(false);
   const today = useMemo(() => new Date(), []);
@@ -95,27 +96,29 @@ export function DatePicker({
 
   return (
     <>
-      <Pressable
-        onPress={open}
-        disabled={disabled}
-        accessibilityRole="button"
-        accessibilityState={{ disabled }}
-        testID={testID}
-      >
-        <Input
-          value={displayValue}
-          placeholder={placeholder}
-          required={required}
-          helperText={helperText}
-          errorText={errorText}
-          editable={false}
+      {renderTrigger ? renderTrigger(displayValue, open) : (
+        <Pressable
+          onPress={open}
           disabled={disabled}
-          rightIcon={<CalendarIcon />}
-          containerStyle={containerStyle}
-          inputWrapperStyle={inputWrapperStyle}
-          pointerEvents="none"
-        />
-      </Pressable>
+          accessibilityRole="button"
+          accessibilityState={{ disabled }}
+          testID={testID}
+        >
+          <Input
+            value={displayValue}
+            placeholder={placeholder}
+            required={required}
+            helperText={helperText}
+            errorText={errorText}
+            editable={false}
+            disabled={disabled}
+            rightIcon={<CalendarIcon />}
+            containerStyle={containerStyle}
+            inputWrapperStyle={inputWrapperStyle}
+            pointerEvents="none"
+          />
+        </Pressable>
+      )}
 
       <CalendarModal
         visible={visible}

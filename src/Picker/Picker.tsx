@@ -64,7 +64,7 @@ export function Picker({
     [selectedValue, handleSelect],
   );
 
-  const keyExtractor = useCallback((item: PickerItem) => item.value, []);
+  const keyExtractor = useCallback((item: PickerItem) => item.value + '_' + Math.random().toString(36).substring(2, 15), []);
 
   /* ── Search field (shared between header overlay & list header) ── */
 
