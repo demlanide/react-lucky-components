@@ -3,6 +3,7 @@ export const ALERT_TOKENS = {
   padding: 20,
   titleDescriptionGap: 2,
   backgroundColor: '#E1EEFF',
+  backgroundColorError: '#FFE2D5',
   shadowColor: '#FFFFFF',
   shadowOffset: { width: 0, height: 4 },
   shadowOpacity: 1,

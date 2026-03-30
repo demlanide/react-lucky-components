@@ -1,3 +1,4 @@
+import { Image } from 'react-native';
 import { ALERT_TOKENS } from './constants';
 import {
   AlertCard,
@@ -6,6 +7,7 @@ import {
   DescriptionText,
   EmojiContainer,
   EmojiText,
+  ImageContainer,
   TitleText,
 } from './styles';
 import type { AlertProps } from './types';
@@ -14,15 +16,19 @@ export function Alert({
   title,
   description,
   emoji,
+  image,
   style,
   titleStyle,
   descriptionStyle,
+  type = 'info',
 }: AlertProps) {
   return (
     <AlertWrapper style={style}>
-      <AlertCard>
+      <AlertCard type={type}>
         <ContentContainer>
-          <TitleText style={titleStyle}>{title}</TitleText>
+          {title != null && (
+            <TitleText style={titleStyle}>{title}</TitleText>
+          )}
           {description != null && (
             <DescriptionText style={descriptionStyle}>
               {description}
@@ -36,6 +42,11 @@ export function Alert({
         >
           <EmojiText>{emoji}</EmojiText>
         </EmojiContainer>
+      )}
+      {image != null && (
+        <ImageContainer>
+          <Image source={image} style={{ width: 85, height: 85 }} />
+        </ImageContainer>
       )}
     </AlertWrapper>
   );

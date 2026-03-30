@@ -5,8 +5,8 @@ export const AlertWrapper = styled.View`
   position: relative;
 `;
 
-export const AlertCard = styled.View`
-  background-color: ${ALERT_TOKENS.backgroundColor};
+export const AlertCard = styled.View<{ type: 'info' | 'error' }>`
+  background-color: ${({ type }) => type === 'info' ? ALERT_TOKENS.backgroundColor : ALERT_TOKENS.backgroundColorError};
   border-radius: ${ALERT_TOKENS.borderRadius}px;
   padding: ${ALERT_TOKENS.padding}px;
   shadow-color: ${ALERT_TOKENS.shadowColor};
@@ -48,4 +48,10 @@ export const EmojiContainer = styled.View`
 export const EmojiText = styled.Text`
   font-size: ${ALERT_TOKENS.emoji.fontSize}px;
   line-height: ${ALERT_TOKENS.emoji.lineHeight}px;
+`;
+
+export const ImageContainer = styled.View`
+  position: absolute;
+  top: -45px;
+  right: ${ALERT_TOKENS.emoji.rightOffset}px;
 `;

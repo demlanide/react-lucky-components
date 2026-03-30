@@ -19,6 +19,8 @@ export const ButtonContainer = styled.TouchableOpacity<{
     $isDisabled
       ? BUTTON_VARIANT_COLORS[$variant].disabledBackgroundColor
       : BUTTON_VARIANT_COLORS[$variant].backgroundColor};
+  opacity: ${({ $variant, $isDisabled }) =>
+    $variant === 'secondary' && $isDisabled ? 0.55 : 1};
 `;
 
 export const ContentRow = styled.View`
