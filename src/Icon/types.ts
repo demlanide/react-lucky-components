@@ -36,6 +36,9 @@ export const iconNames = [
   'stop-filled',
   'calendar',
   'gear',
+  'restore',
+  'enter',
+  'lock',
 ] as const;
 
 export type IconName = (typeof iconNames)[number];

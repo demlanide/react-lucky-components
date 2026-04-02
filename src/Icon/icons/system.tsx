@@ -437,3 +437,47 @@ export const editPhotoIcon: IconRenderer = ({ width, height, color, ...svgProps 
     />
   </Svg>
 );
+
+export const enterIcon: IconRenderer = ({
+  width,
+  height,
+  color,
+  strokeWidth,
+  ...svgProps
+}) => (
+  <Svg width={width} height={height} viewBox="0 0 24 24" fill="none" {...svgProps}>
+    <Path
+      d="M10 12H20M20 12L17 9M20 12L17 15"
+      stroke={color}
+      strokeWidth={strokeWidth ?? 1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <Path
+      d="M4 12C4 9.87827 4.84285 7.84344 6.34315 6.34315C7.84344 4.84285 9.87827 4 12 4M12 20C10.8006 20.0007 9.61651 19.7314 8.53542 19.2121C7.45434 18.6928 6.50404 17.9367 5.755 17"
+      stroke={color}
+      strokeWidth={strokeWidth ?? 1.5}
+      strokeLinecap="round"
+    />
+  </Svg>
+);
+
+export const restoreIcon: IconRenderer = ({ width, height, color, ...svgProps }) => (
+  <Svg width={width} height={height} viewBox="0 0 16 16" fill="none" {...svgProps}>
+    <Path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M8 16C3.91775 16 0.549667 12.9424 0.0609582 8.99237L1.82517 8.77183C2.20529 11.8441 4.82492 14.2222 8 14.2222C11.4365 14.2222 14.2222 11.4365 14.2222 8C14.2222 4.56354 11.4365 1.77779 8 1.77779C5.88554 1.77779 4.01746 2.83246 2.89304 4.44446H6.22221V6.22221H0V0H1.77779V2.97125C3.24442 1.15883 5.48688 0 8 0C12.4183 0 16 3.58171 16 8C16 12.4183 12.4183 16 8 16Z"
+      fill={color}
+    />
+  </Svg>
+);
+
+export const lockIcon: IconRenderer = ({ width, height, color, ...svgProps }) => (
+  <Svg width={width} height={height} viewBox="0 0 24 24" fill="none" {...svgProps}>
+    <Path
+      d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 17C10.9 17 10 16.1 10 15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15C14 16.1 13.1 17 12 17ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9C13.71 2.9 15.1 4.29 15.1 6V8Z"
+      fill={color}
+    />
+  </Svg>
+);

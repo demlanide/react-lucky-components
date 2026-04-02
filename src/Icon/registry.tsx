@@ -33,6 +33,9 @@ import {
   sendFillIcon,
   settingsIcon,
   stopFilledIcon,
+  restoreIcon,
+  enterIcon,
+  lockIcon,
 } from './icons/system';
 import { tabAccountIcon, tabActivityIcon, tabFriendsIcon, tabGroupIcon } from './icons/tabs';
 
@@ -72,4 +75,7 @@ export const ICON_REGISTRY: Record<IconName, IconRenderer> = {
   'stop-filled': stopFilledIcon,
   calendar: calendarIcon,
   gear: gearIcon,
+  restore: restoreIcon,
+  enter: enterIcon,
+  lock: lockIcon,
 };

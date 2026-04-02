@@ -80,12 +80,14 @@ export const ImageWrapper = styled.View`
   border-width: 0.5px;
   border-color: rgba(0, 0, 0, 0.06);
   background-color: #F2F2F2;
+  padding: 4px;
 `;
 
 export const LeadingImage = styled.Image`
-  width: ${IMG_SIZE}px;
-  height: ${IMG_SIZE}px;
-  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  resize-mode: contain;
 `;
 
 export const TitleGroup = styled.View<{ $hasTextSubtitle?: boolean }>`

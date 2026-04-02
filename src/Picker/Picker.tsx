@@ -64,7 +64,7 @@ export function Picker({
     [selectedValue, handleSelect],
   );
 
-  const keyExtractor = useCallback((item: PickerItem) => item.value + '_' + Math.random().toString(36).substring(2, 15), []);
+  const keyExtractor = useCallback((item: PickerItem) => item.value, []);
 
   /* ── Search field (shared between header overlay & list header) ── */
 
@@ -186,7 +186,7 @@ export function Picker({
         ListEmptyComponent={listEmpty}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={listContentContainerStyle}
-        onContentSizeChange={handleListContentSizeChange}
+        onContentSizeChange={fitContent ? handleListContentSizeChange : undefined}
         scrollEnabled={scrollEnabled}
         style={listStyle}
       />
