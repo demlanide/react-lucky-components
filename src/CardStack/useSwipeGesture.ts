@@ -117,5 +117,32 @@ export function useSwipeGesture({
       }
     });
 
-  return { pan, tx, ty, progress };
+  const triggerSwipe = useCallback(() => {
+    if (flying.value) return;
+    flying.value = true;
+    onSwipeReleaseStart();
+
+    const targetX = T.flyDistance;
+    tx.value = withTiming(targetX, {
+      duration: T.flyDuration,
+      easing: Easing.out(Easing.cubic),
+    });
+    ty.value = withTiming(0, {
+      duration: T.flyDuration,
+      easing: Easing.out(Easing.cubic),
+    });
+    swipeCommitProgress.value = 0;
+    swipeCommitProgress.value = withTiming(
+      1,
+      {
+        duration: Math.max(0, Math.min(swipeCommitDuration, T.flyDuration)),
+        easing: Easing.linear,
+      },
+      (finished) => {
+        if (finished) runOnJS(onSwipeEnd)();
+      }
+    );
+  }, [onSwipeEnd, onSwipeReleaseStart, swipeCommitDuration]);
+
+  return { pan, tx, ty, progress, triggerSwipe };
 }

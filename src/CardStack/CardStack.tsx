@@ -1,32 +1,35 @@
-import React from 'react';
+import React, { useImperativeHandle, forwardRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { CARD_STACK_TOKENS as T } from './constants';
 import { useSwipeGesture } from './useSwipeGesture';
 import { StackCard } from './StackCard';
 import { CardStackDots } from './CardStackDots';
-import type { CardStackProps } from './types';
+import type { CardStackProps, CardStackRef } from './types';
 
-export function CardStack<Item>({
-  data,
-  activeIndex,
-  onSwipeRelease,
-  onSwiped,
-  showDots = false,
-  dotsActiveIndex,
-  dotsPosition = 'bottom',
-  onDotPress,
-  dotsStyle,
-  renderCard,
-  keyExtractor,
-  maxVisible = T.maxVisible,
-  swipeThreshold = T.swipeThreshold,
-  swipeVelocity = T.swipeVelocity,
-  swipeCommitDuration = T.swipeCommitDuration,
-  style,
-  cardStyle,
-}: CardStackProps<Item>) {
+function CardStackInner<Item>(
+  {
+    data,
+    activeIndex,
+    onSwipeRelease,
+    onSwiped,
+    showDots = false,
+    dotsActiveIndex,
+    dotsPosition = 'bottom',
+    onDotPress,
+    dotsStyle,
+    renderCard,
+    keyExtractor,
+    maxVisible = T.maxVisible,
+    swipeThreshold = T.swipeThreshold,
+    swipeVelocity = T.swipeVelocity,
+    swipeCommitDuration = T.swipeCommitDuration,
+    style,
+    cardStyle,
+  }: CardStackProps<Item>,
+  ref: React.Ref<CardStackRef>
+) {
   const canCommitSwipe = data.length > 1;
-  const { pan, tx, ty, progress } = useSwipeGesture({
+  const { pan, tx, ty, progress, triggerSwipe } = useSwipeGesture({
     activeIndex,
     swipeThreshold,
     swipeVelocity,
@@ -36,6 +39,8 @@ export function CardStack<Item>({
     onSwipeRelease,
     onSwiped,
   });
+
+  useImperativeHandle(ref, () => ({ swipe: triggerSwipe }), [triggerSwipe]);
 
   if (data.length === 0) return null;
 
@@ -106,6 +111,10 @@ export function CardStack<Item>({
     </View>
   );
 }
+
+export const CardStack = forwardRef(CardStackInner) as <Item>(
+  props: CardStackProps<Item> & { ref?: React.Ref<CardStackRef> }
+) => React.ReactElement | null;
 
 const styles = StyleSheet.create({
   stack: {

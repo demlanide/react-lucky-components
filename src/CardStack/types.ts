@@ -23,6 +23,11 @@ export interface CardStackProps<T> {
   cardStyle?: StyleProp<ViewStyle>;
 }
 
+export interface CardStackRef {
+  /** Programmatically swipe the top card away (flies right). */
+  swipe: () => void;
+}
+
 export interface CardStackDotsProps {
   count: number;
   activeIndex: number;

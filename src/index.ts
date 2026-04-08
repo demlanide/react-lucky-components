@@ -42,6 +42,7 @@ export type { ToggleSectionProps } from './ToggleSection';
 export { CardStack, CardStackDots } from './CardStack';
 export type {
   CardStackProps,
+  CardStackRef,
   CardStackDotsProps,
   CardStackDotsPosition,
 } from './CardStack';
