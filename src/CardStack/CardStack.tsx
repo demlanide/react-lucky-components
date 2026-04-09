@@ -29,7 +29,7 @@ function CardStackInner<Item>(
   ref: React.Ref<CardStackRef>
 ) {
   const canCommitSwipe = data.length > 1;
-  const { pan, tx, ty, progress, triggerSwipe } = useSwipeGesture({
+  const { pan, tx, ty, progress, triggerSwipe, resetSwipe } = useSwipeGesture({
     activeIndex,
     swipeThreshold,
     swipeVelocity,
@@ -40,7 +40,7 @@ function CardStackInner<Item>(
     onSwiped,
   });
 
-  useImperativeHandle(ref, () => ({ swipe: triggerSwipe }), [triggerSwipe]);
+  useImperativeHandle(ref, () => ({ swipe: triggerSwipe, reset: resetSwipe }), [triggerSwipe, resetSwipe]);
 
   if (data.length === 0) return null;
 

@@ -41,7 +41,8 @@ import {
   formatBadgeValue,
   getBottomPadding,
   getTabAccessibilityLabel,
-  getTabTintColor,
+  getTabIconColor,
+  getTabLabelColor,
   hasBadge,
 } from './utilities';
 
@@ -99,7 +100,8 @@ export function FloatingTabBar({
             const tab = tabs[index];
             if (!tab) return null;
 
-            const tintColor = getTabTintColor(isFocused, activeColor, inactiveColor);
+            const iconColor = getTabIconColor(isFocused, activeColor, inactiveColor);
+            const labelColor = getTabLabelColor(isFocused, activeColor, inactiveColor);
 
             const onPress = () => {
               const event = navigation.emit({
@@ -132,7 +134,7 @@ export function FloatingTabBar({
               >
                 {tab.icon && (
                   <IconContainer>
-                    {tab.icon({ color: tintColor, size: ICON_SIZE, focused: isFocused })}
+                    {tab.icon({ color: iconColor, size: ICON_SIZE, focused: isFocused })}
                     {hasBadge(tab.badge) && (
                       <Badge>
                         <BadgeText>{formatBadgeValue(tab.badge)}</BadgeText>
@@ -143,7 +145,7 @@ export function FloatingTabBar({
 
                 {showLabels && (
                   <LabelText
-                    $color={tintColor}
+                    $color={labelColor}
                     $focused={isFocused}
                     numberOfLines={1}
                   >

@@ -20,7 +20,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import type { TabsProps } from './types';
-import { DEFAULT_ACTIVE_COLOR, DEFAULT_INACTIVE_COLOR } from './constants';
+import { DEFAULT_ACTIVE_COLOR } from './constants';
 import { FloatingTabBar } from './FloatingTabBar';
 
 const Tab = createBottomTabNavigator();
@@ -30,7 +30,7 @@ export function Tabs({
   initialTab,
   tabBarStyle,
   activeTintColor = DEFAULT_ACTIVE_COLOR,
-  inactiveTintColor = DEFAULT_INACTIVE_COLOR,
+  inactiveTintColor,
   showLabels = true,
   screenOptions,
   testID,

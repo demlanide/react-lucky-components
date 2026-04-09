@@ -13,8 +13,11 @@ export const PILL_RADIUS = 100;
 /** Active tab tint – Figma: --accents/blue #08f → mapped to app primary */
 export const DEFAULT_ACTIVE_COLOR = colors.primary; // #007AFF
 
-/** Inactive tab tint – Figma: --labels---vibrant---controls/primary #404040 */
-export const DEFAULT_INACTIVE_COLOR = '#404040';
+/** Inactive tab icon tint – Figma: #cbcbcb */
+export const DEFAULT_INACTIVE_ICON_COLOR = '#CBCBCB';
+
+/** Inactive tab label tint – Figma: --text/disable #8a8a8e */
+export const DEFAULT_INACTIVE_LABEL_COLOR = '#8A8A8E';
 
 /** Selected tab background – Figma: --fills---vibrant/tertiary #ededed */
 export const SELECTED_TAB_BACKGROUND = '#EDEDED';

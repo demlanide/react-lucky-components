@@ -26,6 +26,8 @@ export interface CardStackProps<T> {
 export interface CardStackRef {
   /** Programmatically swipe the top card away (flies right). */
   swipe: () => void;
+  /** Reset animation state (tx, ty, flying). Use after removing a card without changing activeIndex. */
+  reset: () => void;
 }
 
 export interface CardStackDotsProps {

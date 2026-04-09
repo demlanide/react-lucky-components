@@ -12,6 +12,7 @@ export const CARD_STACK_TOKENS = {
   peekFadeRange: 0.1,
   springDamping: 20,
   springStiffness: 200,
+  programmaticSwipeDuration: 1500,
   cardHorizontalInset: 16,
 } as const;
 

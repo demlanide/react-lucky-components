@@ -1,7 +1,7 @@
 {
   "name": "@demlanide/react-lucky-components",
   "url": "https://github.com/demlanide/react-lucky-components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Styled React Native components: Switch, Tabs (floating glass tab bar), and tab icons",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -66,7 +66,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/react-native-components.git"
+    "url": "git+https://github.com/demlanide/react-lucky-components.git"
   },
   "dependencies": {
     "@babel/plugin-proposal-export-namespace-from": "^7.18.9",
