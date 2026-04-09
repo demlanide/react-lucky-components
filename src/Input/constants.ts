@@ -56,11 +56,11 @@ export const INPUT_TOKENS = {
   },
 
   // Layout
-  containerGap: 0,
+  containerGap: 4,
   wrapperHeight: 56,
   wrapperPaddingTop: 8,
   inputPaddingTop: 26,
   paddingHorizontal: 16,
-  paddingVertical: 6,
+  paddingVertical: 8,
   disabledOpacity: 0.7,
 } as const;

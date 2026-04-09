@@ -31,7 +31,7 @@ export const TopOverlay = styled.View`
   left: 0;
   right: 0;
   z-index: 10;
-  gap: 10px;
+  gap: 4px;
   align-items: center;
 `;
 
@@ -84,7 +84,8 @@ export const EmptyView = styled.View`
 
 export const SearchContainer = styled.View`
   background: transparent;
-  width: 90%;
+  width: 100%;
+  padding-horizontal: ${CELL_PADDING_HORIZONTAL}px;
 `;
 
 export const SearchGlassShell = styled.View(() => ({

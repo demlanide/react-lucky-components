@@ -35,7 +35,7 @@ export const PILL_INSET = 4;
 export const BLUR_INTENSITY = 56;
 
 /** Total height of the pill including the capsule inset */
-export const PILL_HEIGHT = PILL_INSET + 6 + 28 + 1 + 12 + 7 + PILL_INSET; // 62
+export const PILL_HEIGHT = PILL_INSET + 8 + 28 + 4 + 12 + 8 + PILL_INSET; // 68
 
 /** Vertical padding above the pill in the tab bar container – Figma: pt-[16px] */
 export const TAB_BAR_TOP_PADDING = 16;

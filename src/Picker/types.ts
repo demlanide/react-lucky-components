@@ -38,4 +38,6 @@ export interface PickerProps {
   fitContent?: boolean;
   /** Keyboard inset passed by the parent (used for fit-content sheets). @default 0 */
   keyboardInset?: number;
+  /** Maximum allowed picker height including header, list and save button. */
+  maxHeight?: number;
 }

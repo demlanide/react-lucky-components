@@ -75,7 +75,7 @@ export const Leading = styled.View<{ $withLeading?: boolean }>`
 export const ImageWrapper = styled.View`
   width: ${IMG_SIZE}px;
   height: ${IMG_SIZE}px;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   border-width: 0.5px;
   border-color: rgba(0, 0, 0, 0.06);
@@ -93,7 +93,7 @@ export const LeadingImage = styled.Image`
 export const TitleGroup = styled.View<{ $hasTextSubtitle?: boolean }>`
   flex-shrink: 1;
   justify-content: center;
-  padding-bottom: ${({ $hasTextSubtitle }) => ($hasTextSubtitle ? 2 : 0)}px;
+  padding-bottom: 0px;
 `;
 
 export const TitleText = styled.Text`

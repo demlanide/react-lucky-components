@@ -1,7 +1,9 @@
 export const ALERT_TOKENS = {
   borderRadius: 24,
-  padding: 20,
-  titleDescriptionGap: 2,
+  padding: 16,
+  titleDescriptionGap: 4,
+  contentPaddingRightWithEmoji: 20,
+  contentPaddingRightWithImage: 32,
   backgroundColor: '#E1EEFF',
   backgroundColorError: '#FFE2D5',
   shadowColor: '#FFFFFF',

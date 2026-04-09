@@ -17,8 +17,13 @@ export const AlertCard = styled.View<{ type: 'info' | 'error' }>`
   overflow: visible;
 `;
 
-export const ContentContainer = styled.View`
+export const ContentContainer = styled.View<{ $trailingDecoration: 'none' | 'emoji' | 'image' }>`
   gap: ${ALERT_TOKENS.titleDescriptionGap}px;
+  padding-right: ${({ $trailingDecoration }) => {
+    if ($trailingDecoration === 'image') return `${ALERT_TOKENS.contentPaddingRightWithImage}px`;
+    if ($trailingDecoration === 'emoji') return `${ALERT_TOKENS.contentPaddingRightWithEmoji}px`;
+    return '0px';
+  }};
 `;
 
 export const TitleText = styled.Text`

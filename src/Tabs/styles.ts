@@ -18,7 +18,7 @@ export const OuterContainer = styled.View<{ $bottomPadding: number }>`
   right: 0;
   align-items: center;
   padding-top: ${TAB_BAR_TOP_PADDING}px;
-  padding-horizontal: 25px;
+  padding-horizontal: 16px;
   padding-bottom: ${({ $bottomPadding }) => `${$bottomPadding}px`};
 `;
 
@@ -98,10 +98,10 @@ export const TabButton = styled.Pressable`
   width: ${TAB_WIDTH}px;
   align-items: center;
   justify-content: center;
-  padding-top: 6px;
-  padding-bottom: 7px;
+  padding-top: 8px;
+  padding-bottom: 8px;
   padding-horizontal: 8px;
-  gap: 1px;
+  gap: 4px;
 `;
 
 export const IconContainer = styled.View`

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Modal } from 'react-native';
 import { Icon } from '../Icon';
 import { Picker } from '../Picker/Picker';
@@ -36,6 +36,8 @@ export function BigInput({
 }: BigInputProps) {
   const [detailPickerVisible, setDetailPickerVisible] = useState(false);
   const [uncontrolledDetail, setUncontrolledDetail] = useState(detail ?? '');
+  const [draftValue, setDraftValue] = useState(() => value ?? defaultValue ?? '');
+  const lastControlledValueRef = useRef(value);
 
   const isValueControlled = value !== undefined;
   const isDetailControlled = detail !== undefined;
@@ -46,6 +48,13 @@ export function BigInput({
     if (isDetailControlled || currentDetail.length > 0 || detailChangeList.length === 0) return;
     setUncontrolledDetail(detailChangeList[0]?.value ?? '');
   }, [currentDetail.length, detailChangeList, isDetailControlled]);
+
+  useEffect(() => {
+    if (!isValueControlled) return;
+    if (lastControlledValueRef.current === value) return;
+    lastControlledValueRef.current = value;
+    setDraftValue(value ?? '');
+  }, [isValueControlled, value]);
 
   const matchedDetailOption = useMemo(() => {
     if (!hasDetailOptions || currentDetail.length === 0) return undefined;
@@ -59,9 +68,19 @@ export function BigInput({
 
   const handleChangeText = useCallback(
     (text: string) => {
-      onChangeText?.(text);
+      setDraftValue(text);
+      if (!onChangeText) return;
+
+      if (isValueControlled) {
+        startTransition(() => {
+          onChangeText(text);
+        });
+        return;
+      }
+
+      onChangeText(text);
     },
-    [onChangeText],
+    [isValueControlled, onChangeText],
   );
 
   const openDetailPicker = useCallback(() => {
@@ -90,13 +109,14 @@ export function BigInput({
         <ValueRow>
           <ValueInput
             {...textInputProps}
-            value={isValueControlled ? value : undefined}
+            value={isValueControlled ? draftValue : undefined}
             defaultValue={isValueControlled ? undefined : defaultValue}
             editable={editable}
             onChangeText={handleChangeText}
             keyboardType={isNumeral ? (textInputProps.keyboardType ?? 'decimal-pad') : textInputProps.keyboardType}
             placeholder={textInputProps.placeholder ?? ''}
             placeholderTextColor={placeholderTextColor}
+            $isNumeral={isNumeral}
             style={[inputStyle]}
           />
 

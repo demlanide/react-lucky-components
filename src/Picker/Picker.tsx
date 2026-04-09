@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../Button';
 import type { PickerItem, PickerProps } from './types';
-import { CELL_PADDING_VERTICAL } from './constants';
 import { useFilteredItems } from './useFilteredItems';
 import { PickerRow } from './PickerRow';
 import { PickerHeader } from './PickerHeader';
@@ -16,14 +16,20 @@ import {
   Grabber,
 } from './styles';
 
-const SAVE_BUTTON_STYLE = {
-  borderRadius: 12,
-  minHeight: 50,
-  paddingVertical: 0,
-  marginHorizontal: 16,
-  marginBottom: 16,
-  alignSelf: 'stretch' as const,
+const SEARCH_LIST_HEADER_STYLE = {
+  paddingTop: 16,
+  paddingBottom: 16,
 };
+
+const SEARCH_OVERLAY_STYLE = {
+  paddingTop: 12,
+  paddingBottom: 16,
+};
+
+const MIN_PICKER_HEIGHT = 240;
+const MIN_LIST_HEIGHT = 160;
+const SAVE_BUTTON_MIN_HEIGHT = 52;
+const SAVE_BUTTON_MARGIN_BOTTOM = 16;
 
 export function Picker({
   items,
@@ -39,12 +45,14 @@ export function Picker({
   grabber = false,
   fitContent = false,
   keyboardInset = 0,
+  maxHeight,
 }: PickerProps) {
   const [query, setQuery] = useState('');
   const hasHeader = title != null && onBack != null;
   const [topOverlayHeight, setTopOverlayHeight] = useState(0);
   const [listContentHeight, setListContentHeight] = useState(0);
   const { height: windowHeight } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
 
   const filteredItems = useFilteredItems(items, query);
 
@@ -81,7 +89,7 @@ export function Picker({
 
   const listHeader = useMemo(() => {
     if (!searchable || hasHeader || searchField == null) return null;
-    return <SearchContainer>{searchField}</SearchContainer>;
+    return <SearchContainer style={SEARCH_LIST_HEADER_STYLE}>{searchField}</SearchContainer>;
   }, [searchable, hasHeader, searchField]);
 
   const listEmpty = useMemo(
@@ -116,13 +124,28 @@ export function Picker({
     [keyboardInset],
   );
 
+  const maxPickerHeight = useMemo(
+    () => Math.max(MIN_PICKER_HEIGHT, Math.round(maxHeight ?? windowHeight * 0.85)),
+    [maxHeight, windowHeight],
+  );
+
+  const saveButtonHeight = useMemo(
+    () =>
+      onSave == null
+        ? 0
+        : SAVE_BUTTON_MIN_HEIGHT + SAVE_BUTTON_MARGIN_BOTTOM + insets.bottom,
+    [insets.bottom, onSave],
+  );
+
   const maxListHeight = useMemo(
     () =>
       Math.max(
-        160,
-        Math.round(windowHeight * 0.85) - (fitContent ? clampedKeyboardInset : 0),
+        MIN_LIST_HEIGHT,
+        maxPickerHeight -
+          (fitContent ? clampedKeyboardInset : 0) -
+          saveButtonHeight,
       ),
-    [windowHeight, fitContent, clampedKeyboardInset],
+    [maxPickerHeight, fitContent, clampedKeyboardInset, saveButtonHeight],
   );
 
   const handleListContentSizeChange = useCallback((_width: number, height: number) => {
@@ -140,8 +163,8 @@ export function Picker({
   const scrollEnabled = !fitContent || listContentHeight > maxListHeight;
 
   const containerStyle = useMemo(
-    () => [{ flex: fitContent ? 0 : 1 }, style],
-    [fitContent, style],
+    () => [{ flex: fitContent ? 0 : 1, maxHeight: maxPickerHeight }, style],
+    [fitContent, maxPickerHeight, style],
   );
 
   /* ── Save button ─────────────────────────────────────────────── */
@@ -149,6 +172,14 @@ export function Picker({
   const saveButton = useMemo(() => {
     if (onSave == null) return null;
     const handleSave = () => onSave(selectedValue ?? '');
+    const saveButtonStyle = {
+      borderRadius: 12,
+      minHeight: SAVE_BUTTON_MIN_HEIGHT,
+      paddingVertical: 0,
+      marginHorizontal: 16,
+      marginBottom: insets.bottom + SAVE_BUTTON_MARGIN_BOTTOM,
+      alignSelf: 'stretch' as const,
+    };
     return (
       <Button
         onPress={handleSave}
@@ -156,12 +187,12 @@ export function Picker({
         accessibilityLabel="Save"
         accessibilityRole="button"
         testID="picker-save-button"
-        style={SAVE_BUTTON_STYLE}
+        style={saveButtonStyle}
       >
         Save
       </Button>
     );
-  }, [onSave, selectedValue]);
+  }, [insets.bottom, onSave, selectedValue]);
 
   /* ── Render ──────────────────────────────────────────────────── */
 
@@ -172,7 +203,7 @@ export function Picker({
           {grabber && <Grabber />}
           <PickerHeader title={title!} onBack={onBack!} />
           {searchField != null && (
-            <SearchContainer style={{ paddingTop: CELL_PADDING_VERTICAL }}>
+            <SearchContainer style={SEARCH_OVERLAY_STYLE}>
               {searchField}
             </SearchContainer>
           )}

@@ -1,5 +1,15 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Keyboard, Modal, Platform, type KeyboardEvent } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Animated,
+  Easing,
+  Keyboard,
+  Modal,
+  Platform,
+  StyleSheet,
+  type KeyboardEvent,
+  useWindowDimensions,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Input } from '../Input/Input';
 import { Icon } from '../Icon';
@@ -12,6 +22,11 @@ import {
   Pressable,
   SheetBackdrop,
 } from './styles';
+
+const BACKDROP_FADE_IN_DURATION = 120;
+const BACKDROP_FADE_OUT_DURATION = 140;
+const SHEET_SLIDE_OUT_DURATION = 220;
+const SHEET_TOP_CLEARANCE = 16;
 
 export function Select({
   items,
@@ -32,8 +47,20 @@ export function Select({
   closeModalOnValueChange = false,
 }: SelectProps) {
   const [visible, setVisible] = useState(false);
+  const [isModalMounted, setIsModalMounted] = useState(false);
   const [pendingValue, setPendingValue] = useState(selectedValue);
   const [keyboardInset, setKeyboardInset] = useState(0);
+  const insets = useSafeAreaInsets();
+  const { height: windowHeight } = useWindowDimensions();
+  const backdropOpacity = useRef(new Animated.Value(0)).current;
+  const sheetTranslateY = useRef(new Animated.Value(windowHeight)).current;
+  const activeAnimationRef = useRef<Animated.CompositeAnimation | null>(null);
+  const animationFrameRef = useRef<number | null>(null);
+  const visibleRef = useRef(visible);
+
+  useEffect(() => {
+    visibleRef.current = visible;
+  }, [visible]);
 
   const selectedLabel = useMemo(() => {
     if (selectedValue == null) return '';
@@ -41,38 +68,136 @@ export function Select({
     return item?.label ?? '';
   }, [items, selectedValue]);
 
+  const maxSheetHeight = useMemo(
+    () => Math.max(320, windowHeight - insets.top - SHEET_TOP_CLEARANCE),
+    [insets.top, windowHeight],
+  );
+
+  const stopActiveAnimation = useCallback(() => {
+    activeAnimationRef.current?.stop();
+    activeAnimationRef.current = null;
+
+    if (animationFrameRef.current != null) {
+      cancelAnimationFrame(animationFrameRef.current);
+      animationFrameRef.current = null;
+    }
+  }, []);
+
+  const resetModalState = useCallback(() => {
+    stopActiveAnimation();
+    setIsModalMounted(false);
+    setKeyboardInset(0);
+    backdropOpacity.setValue(0);
+    sheetTranslateY.setValue(windowHeight);
+  }, [backdropOpacity, sheetTranslateY, stopActiveAnimation, windowHeight]);
+
   const open = useCallback(() => {
     if (disabled) return;
     Keyboard.dismiss();
     setPendingValue(selectedValue);
+    backdropOpacity.setValue(0);
+    sheetTranslateY.setValue(windowHeight);
+    setIsModalMounted(true);
     setVisible(true);
-  }, [disabled, selectedValue]);
+  }, [backdropOpacity, disabled, selectedValue, sheetTranslateY, windowHeight]);
 
   const close = useCallback(() => {
     setVisible(false);
-    setKeyboardInset(0);
   }, []);
 
   const handlePickerChange = useCallback((value: string) => {
     setPendingValue(value);
     onValueChange?.(value);
     if (closeModalOnValueChange) {
-      setVisible(false);
+      close();
     }
-  }, []);
+  }, [close, closeModalOnValueChange, onValueChange]);
 
   const handleSave = useCallback(
-    () => setVisible(false),
-    [],
+    () => close(),
+    [close],
   );
 
   const handleBack = useCallback(() => {
-    setVisible(false);
-    setKeyboardInset(0);
-  }, []);
+    close();
+  }, [close]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (visible) return;
+    if (isModalMounted) return;
+
+    sheetTranslateY.setValue(windowHeight);
+  }, [isModalMounted, sheetTranslateY, visible, windowHeight]);
+
+  useEffect(() => {
+    if (!isModalMounted) return;
+
+    stopActiveAnimation();
+
+    if (visible) {
+      animationFrameRef.current = requestAnimationFrame(() => {
+        activeAnimationRef.current = Animated.sequence([
+          Animated.timing(backdropOpacity, {
+            toValue: 1,
+            duration: BACKDROP_FADE_IN_DURATION,
+            easing: Easing.out(Easing.quad),
+            useNativeDriver: true,
+          }),
+          Animated.spring(sheetTranslateY, {
+            toValue: 0,
+            damping: 24,
+            mass: 0.9,
+            stiffness: 240,
+            useNativeDriver: true,
+          }),
+        ]);
+
+        activeAnimationRef.current.start(({ finished }) => {
+          if (finished) {
+            activeAnimationRef.current = null;
+          }
+        });
+
+        animationFrameRef.current = null;
+      });
+    } else {
+      activeAnimationRef.current = Animated.sequence([
+        Animated.timing(sheetTranslateY, {
+          toValue: windowHeight,
+          duration: SHEET_SLIDE_OUT_DURATION,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(backdropOpacity, {
+          toValue: 0,
+          duration: BACKDROP_FADE_OUT_DURATION,
+          easing: Easing.out(Easing.quad),
+          useNativeDriver: true,
+        }),
+      ]);
+
+      activeAnimationRef.current.start(({ finished }) => {
+        activeAnimationRef.current = null;
+
+        if (finished && !visibleRef.current) {
+          resetModalState();
+        }
+      });
+    }
+
+    return stopActiveAnimation;
+  }, [
+    backdropOpacity,
+    isModalMounted,
+    resetModalState,
+    sheetTranslateY,
+    stopActiveAnimation,
+    visible,
+    windowHeight,
+  ]);
+
+  useEffect(() => {
+    if (!isModalMounted) return;
 
     const handleShow = (event: KeyboardEvent) => {
       setKeyboardInset(Math.round(event.endCoordinates.height));
@@ -92,7 +217,9 @@ export function Select({
       showSubscription.remove();
       hideSubscription.remove();
     };
-  }, [visible]);
+  }, [isModalMounted]);
+
+  useEffect(() => stopActiveAnimation, [stopActiveAnimation]);
 
   return (
     <>
@@ -118,31 +245,43 @@ export function Select({
       </Pressable>
 
       <Modal
-        visible={visible}
-        animationType="slide"
+        visible={isModalMounted}
+        animationType="none"
         transparent
         onRequestClose={close}
       >
         <SheetBackdrop>
-          <Overlay onPress={close} />
-          <ModalContainer>
-            <Picker
-              items={items}
-              selectedValue={pendingValue}
-              onValueChange={handlePickerChange}
-              title={sheetTitle ?? placeholder}
-              onBack={handleBack}
-              onSave={showSave ? handleSave : undefined}
-              searchable={searchable}
-              searchPlaceholder={searchPlaceholder}
-              grabber={true}
-              fitContent={true}
-              keyboardInset={keyboardInset}
-            />
-          </ModalContainer>
-          <KeyboardInsetFill style={{ height: keyboardInset }} />
+          <Animated.View style={[styles.overlayContainer, { opacity: backdropOpacity }]}>
+            <Overlay onPress={close} />
+          </Animated.View>
+
+          <Animated.View style={{ transform: [{ translateY: sheetTranslateY }] }}>
+            <ModalContainer style={{ maxHeight: maxSheetHeight }}>
+              <Picker
+                items={items}
+                selectedValue={pendingValue}
+                onValueChange={handlePickerChange}
+                title={sheetTitle ?? placeholder}
+                onBack={handleBack}
+                onSave={showSave ? handleSave : undefined}
+                searchable={searchable}
+                searchPlaceholder={searchPlaceholder}
+                grabber={true}
+                fitContent={true}
+                keyboardInset={keyboardInset}
+                maxHeight={maxSheetHeight}
+              />
+            </ModalContainer>
+            <KeyboardInsetFill style={{ height: keyboardInset }} />
+          </Animated.View>
         </SheetBackdrop>
       </Modal>
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  overlayContainer: {
+    ...StyleSheet.absoluteFillObject,
+  },
+});

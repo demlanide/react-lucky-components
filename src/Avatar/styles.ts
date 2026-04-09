@@ -37,6 +37,8 @@ export const AvatarContent = styled.View<{ size: number, backgroundColor: string
   border-width: 1px;
   border-color: ${({ borderColor }) => borderColor};
   overflow: hidden;
+  align-items: center;
+  justify-content: center;
 `;
 
 export const AvatarImage = styled.Image<{ size: number,  }>`
@@ -49,14 +51,16 @@ export const AvatarInitials = styled.Text<{ size: number, textColor: string }>`
   color: ${({ textColor }) => textColor};
   font-weight: ${typography.fontWeight.semibold};
   text-align: center;
-  line-height: ${({ size }) => `${size}px`};
+  line-height: ${({ size }) => `${Math.max(12, Math.floor(size * 0.48))}px`};
+  include-font-padding: false;
 `;
 
 export const EditBadge = styled.View<{ size: number, backgroundColor: string, borderColor: string }>`
-  border-radius: 100%;
-  right: 10px;
-  bottom: 10px;
-  padding: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  right: 8px;
+  bottom: 8px;
   position: absolute;
   z-index: 2;
   justify-content: center;

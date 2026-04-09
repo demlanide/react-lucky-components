@@ -32,5 +32,5 @@ export const BIG_INPUT_TOKENS = {
 
   inputPlaceholderColor: '#8E8E93',
   topPadding: 8,
-  bottomPadding: 10,
+  bottomPadding: 8,
 } as const;

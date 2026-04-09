@@ -22,10 +22,12 @@ export function Alert({
   descriptionStyle,
   type = 'info',
 }: AlertProps) {
+  const trailingDecoration = image != null ? 'image' : emoji != null ? 'emoji' : 'none';
+
   return (
     <AlertWrapper style={style}>
       <AlertCard type={type}>
-        <ContentContainer>
+        <ContentContainer $trailingDecoration={trailingDecoration}>
           {title != null && (
             <TitleText style={titleStyle}>{title}</TitleText>
           )}

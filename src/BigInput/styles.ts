@@ -27,10 +27,10 @@ export const ValueRow = styled.View`
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 `;
 
-export const ValueInput = styled.TextInput`
+export const ValueInput = styled.TextInput<{ $isNumeral: boolean }>`
   font-family: 'SF Pro';
   font-size: 34px;
   font-weight: 700;
@@ -38,7 +38,9 @@ export const ValueInput = styled.TextInput`
   letter-spacing: 0.4;
   color: #2C2C2C;
   text-align: right;
-  padding-right: 10px;
+  min-width: ${({ $isNumeral }) => ($isNumeral ? `${BIG_INPUT_TOKENS.minInputWidth}px` : '0px')};
+  max-width: ${({ $isNumeral }) => ($isNumeral ? `${BIG_INPUT_TOKENS.maxInputWidth}px` : '100%')};
+  padding-right: 8px;
   padding-vertical: 0;
   margin: 0;
 `;
@@ -61,7 +63,7 @@ export const DetailText = styled.Text`
 `;
 
 export const Underline = styled.View`
-  margin-top: 10px;
+  margin-top: 8px;
   width: 84%;
   height: ${BIG_INPUT_TOKENS.underlineHeight}px;
   border-radius: ${BIG_INPUT_TOKENS.underlineHeight}px;
