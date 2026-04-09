@@ -80,7 +80,7 @@ export interface TabsProps {
 export interface FloatingTabBarProps extends BottomTabBarProps {
   tabs: TabItem[];
   activeColor: string;
-  inactiveColor: string;
+  inactiveColor?: string;
   showLabels: boolean;
   containerStyle?: ViewStyle;
 }
