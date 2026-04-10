@@ -38,7 +38,7 @@ export const TopOverlay = styled.View`
 /* ── Header ───────────────────────────────────────────────────────── */
 
 export const Grabber = styled.View`
-  width: 36px;
+  width: 64px;
   height: 5px;
   flex-shrink: 0;
   border-radius: 100px;

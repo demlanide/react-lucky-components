@@ -25,7 +25,7 @@ export const ModalContainer = styled.View`
 `;
 
 export const Grabber = styled.View`
-  width: 36px;
+  width: 64px;
   height: 5px;
   border-radius: 100px;
   background-color: #cccccc;

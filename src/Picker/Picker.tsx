@@ -128,6 +128,7 @@ export function Picker({
     () => Math.max(MIN_PICKER_HEIGHT, Math.round(maxHeight ?? windowHeight * 0.85)),
     [maxHeight, windowHeight],
   );
+  const shouldCapPickerHeight = fitContent || maxHeight != null;
 
   const saveButtonHeight = useMemo(
     () =>
@@ -163,8 +164,14 @@ export function Picker({
   const scrollEnabled = !fitContent || listContentHeight > maxListHeight;
 
   const containerStyle = useMemo(
-    () => [{ flex: fitContent ? 0 : 1, maxHeight: maxPickerHeight }, style],
-    [fitContent, maxPickerHeight, style],
+    () => [
+      {
+        flex: fitContent ? 0 : 1,
+        ...(shouldCapPickerHeight ? { maxHeight: maxPickerHeight } : null),
+      },
+      style,
+    ],
+    [fitContent, maxPickerHeight, shouldCapPickerHeight, style],
   );
 
   /* ── Save button ─────────────────────────────────────────────── */
