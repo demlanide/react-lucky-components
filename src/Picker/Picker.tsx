@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { FlatList, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../Button';
+import { FadingEdge } from '../FadingEdge';
 import type { PickerItem, PickerProps } from './types';
 import { useFilteredItems } from './useFilteredItems';
 import { PickerRow } from './PickerRow';
@@ -29,7 +30,10 @@ const SEARCH_OVERLAY_STYLE = {
 const MIN_PICKER_HEIGHT = 240;
 const MIN_LIST_HEIGHT = 160;
 const SAVE_BUTTON_MIN_HEIGHT = 52;
+const SAVE_BUTTON_MARGIN_TOP = 16;
 const SAVE_BUTTON_MARGIN_BOTTOM = 16;
+const SAVE_BUTTON_KEYBOARD_MARGIN_BOTTOM = 8;
+const TOP_OVERLAY_FADE_HEIGHT = 28;
 
 export function Picker({
   items,
@@ -112,16 +116,18 @@ export function Picker({
     if (!hasHeader) setTopOverlayHeight(0);
   }, [hasHeader]);
 
-  const listContentContainerStyle = useMemo(
-    () => ({ paddingTop: hasHeader ? topOverlayHeight : 0 }),
-    [hasHeader, topOverlayHeight],
-  );
-
   /* ── fitContent sizing ───────────────────────────────────────── */
 
   const clampedKeyboardInset = useMemo(
     () => Math.max(0, Math.round(keyboardInset)),
     [keyboardInset],
+  );
+  const saveButtonMarginBottom = useMemo(
+    () =>
+      !fitContent && clampedKeyboardInset > 0
+        ? clampedKeyboardInset + SAVE_BUTTON_KEYBOARD_MARGIN_BOTTOM
+        : insets.bottom + SAVE_BUTTON_MARGIN_BOTTOM,
+    [clampedKeyboardInset, fitContent, insets.bottom],
   );
 
   const maxPickerHeight = useMemo(
@@ -134,8 +140,21 @@ export function Picker({
     () =>
       onSave == null
         ? 0
-        : SAVE_BUTTON_MIN_HEIGHT + SAVE_BUTTON_MARGIN_BOTTOM + insets.bottom,
-    [insets.bottom, onSave],
+        : SAVE_BUTTON_MARGIN_TOP +
+          SAVE_BUTTON_MIN_HEIGHT +
+          saveButtonMarginBottom,
+    [onSave, saveButtonMarginBottom],
+  );
+  const listBottomPadding = useMemo(
+    () => (onSave == null ? 0 : saveButtonHeight),
+    [onSave, saveButtonHeight],
+  );
+  const listContentContainerStyle = useMemo(
+    () => ({
+      paddingTop: hasHeader ? topOverlayHeight : 0,
+      paddingBottom: listBottomPadding,
+    }),
+    [hasHeader, listBottomPadding, topOverlayHeight],
   );
 
   const maxListHeight = useMemo(
@@ -184,7 +203,8 @@ export function Picker({
       minHeight: SAVE_BUTTON_MIN_HEIGHT,
       paddingVertical: 0,
       marginHorizontal: 16,
-      marginBottom: insets.bottom + SAVE_BUTTON_MARGIN_BOTTOM,
+      marginTop: SAVE_BUTTON_MARGIN_TOP,
+      marginBottom: saveButtonMarginBottom,
       alignSelf: 'stretch' as const,
     };
     return (
@@ -199,7 +219,7 @@ export function Picker({
         Save
       </Button>
     );
-  }, [insets.bottom, onSave, selectedValue]);
+  }, [onSave, saveButtonMarginBottom, selectedValue]);
 
   /* ── Render ──────────────────────────────────────────────────── */
 
@@ -214,6 +234,13 @@ export function Picker({
               {searchField}
             </SearchContainer>
           )}
+          <FadingEdge
+            position="top"
+            color="#FFFFFF"
+            opacity={1}
+            height={TOP_OVERLAY_FADE_HEIGHT}
+            style={{ top: topOverlayHeight }}
+          />
         </TopOverlay>
       )}
       <FlatList
@@ -228,7 +255,19 @@ export function Picker({
         scrollEnabled={scrollEnabled}
         style={listStyle}
       />
-      {saveButton}
+      {saveButton != null && (
+        <View
+          pointerEvents="box-none"
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+          }}
+        >
+          {saveButton}
+        </View>
+      )}
     </Container>
   );
 }

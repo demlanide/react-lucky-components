@@ -39,6 +39,7 @@ export const AnimatedPlaceholderWrap = styled(Animated.View)`
   left: ${INPUT_TOKENS.paddingHorizontal}px;
   right: ${INPUT_TOKENS.paddingHorizontal}px;
   top: 0;
+  overflow: visible;
 `;
 
 /** Inline placeholder text (input font size) — visible when empty */
@@ -49,6 +50,8 @@ export const PlaceholderText = styled.Text`
   line-height: ${INPUT_TOKENS.input.lineHeight}px;
   letter-spacing: ${INPUT_TOKENS.input.letterSpacing}px;
   color: ${INPUT_TOKENS.input.placeholderColor};
+  flex-shrink: 1;
+  padding-right: 2px;
 `;
 
 export const RequiredAsterisk = styled.Text`
@@ -69,6 +72,8 @@ export const FloatingPlaceholderText = styled.Text`
   line-height: ${INPUT_TOKENS.floatingPlaceholder.lineHeight}px;
   letter-spacing: ${INPUT_TOKENS.floatingPlaceholder.letterBigSpacing}px;
   color: ${INPUT_TOKENS.floatingPlaceholder.color};
+  flex-shrink: 1;
+  padding-right: 2px;
 `;
 
 export const FloatingRequiredAsterisk = styled.Text`

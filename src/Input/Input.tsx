@@ -20,6 +20,13 @@ const ANIM_DURATION = 180;
 
 const EMPTY_Y = (INPUT_TOKENS.wrapperHeight - INPUT_TOKENS.input.lineHeight) / 2;
 const FLOAT_Y = INPUT_TOKENS.wrapperPaddingTop;
+const PLACEHOLDER_ROW_STYLE = {
+  flexDirection: 'row' as const,
+  alignItems: 'center' as const,
+  alignSelf: 'flex-start' as const,
+  maxWidth: '100%' as const,
+  paddingRight: 4,
+};
 
 export const Input = forwardRef<TextInput, InputProps>(function Input({
   placeholder,
@@ -122,11 +129,11 @@ export const Input = forwardRef<TextInput, InputProps>(function Input({
             style={{ transform: [{ translateY }] }}
             pointerEvents="none"
           >
-            <Animated.View style={{ flexDirection: 'row', position: 'absolute', opacity: emptyOpacity }}>
+            <Animated.View style={[PLACEHOLDER_ROW_STYLE, { position: 'absolute', opacity: emptyOpacity }]}>
               <PlaceholderText>{placeholder}</PlaceholderText>
               {required && <RequiredAsterisk>*</RequiredAsterisk>}
             </Animated.View>
-            <Animated.View style={{ flexDirection: 'row', opacity: floatOpacity }}>
+            <Animated.View style={[PLACEHOLDER_ROW_STYLE, { opacity: floatOpacity }]}>
               <FloatingPlaceholderText>{placeholder}</FloatingPlaceholderText>
               {required && <FloatingRequiredAsterisk>*</FloatingRequiredAsterisk>}
             </Animated.View>

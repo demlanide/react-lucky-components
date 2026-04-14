@@ -1,4 +1,11 @@
-import { Modal, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import {
+  Keyboard,
+  Modal,
+  Platform,
+  View,
+  type KeyboardEvent,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Picker } from '../Picker';
 import type { PickerItem } from '../Picker/types';
@@ -25,6 +32,28 @@ export function PickerModal({
   searchPlaceholder,
 }: PickerModalProps) {
   const insets = useSafeAreaInsets();
+  const [keyboardInset, setKeyboardInset] = useState(0);
+
+  useEffect(() => {
+    const handleShow = (event: KeyboardEvent) => {
+      setKeyboardInset(Math.max(0, Math.round(event.endCoordinates.height)));
+    };
+
+    const handleHide = () => {
+      setKeyboardInset(0);
+    };
+
+    const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+
+    const showSubscription = Keyboard.addListener(showEvent, handleShow);
+    const hideSubscription = Keyboard.addListener(hideEvent, handleHide);
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
 
   return (
     <Modal
@@ -42,6 +71,7 @@ export function PickerModal({
           onBack={onBack}
           onSave={onSave}
           searchPlaceholder={searchPlaceholder}
+          keyboardInset={keyboardInset}
         />
       </View>
     </Modal>
