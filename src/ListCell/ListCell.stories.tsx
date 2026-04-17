@@ -50,6 +50,7 @@ export const ToggleDisabledOn: Story = {
 
 export const SwitchWithTitle: Story = {
   args: {
+    trailing: 'switch',
     value: false,
     title: 'Notifications',
     onValueChange: (v) => console.log('value', v),
@@ -58,6 +59,7 @@ export const SwitchWithTitle: Story = {
 
 export const SwitchWithTitleAndSubtitle: Story = {
   args: {
+    trailing: 'switch',
     value: true,
     title: 'Notifications',
     subtitle: 'About transactions, debt, new expenses',
@@ -67,6 +69,7 @@ export const SwitchWithTitleAndSubtitle: Story = {
 
 export const SwitchWithImage: Story = {
   args: {
+    trailing: 'switch',
     value: true,
     title: 'Notifications',
     subtitle: 'About transactions, debt, new expenses',
@@ -77,6 +80,7 @@ export const SwitchWithImage: Story = {
 
 export const SwitchWithImageNoSubtitle: Story = {
   args: {
+    trailing: 'switch',
     value: true,
     title: 'Notifications',
     image: SAMPLE_IMAGE,
@@ -86,6 +90,7 @@ export const SwitchWithImageNoSubtitle: Story = {
 
 export const SwitchCustomColors: Story = {
   args: {
+    trailing: 'switch',
     value: true,
     title: 'Dark mode',
     subtitle: 'Use system or manual setting',

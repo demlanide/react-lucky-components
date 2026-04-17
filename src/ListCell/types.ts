@@ -12,7 +12,8 @@ export type ListCellTrailingPreset =
   | 'selector'
   | 'text'
   | 'radio'
-  | 'checkbox';
+  | 'checkbox'
+  | 'none';
 
 export type ListCellTrailing = ListCellTrailingPreset | ReactNode;
 
@@ -41,12 +42,14 @@ export interface ListCellProps {
    * - `'text'`       - detail text only (no chevron)
    * - `'radio'`      - radio button
    * - `'checkbox'`   - checkbox
+   * - `'none'`       - no trailing accessory
    * - `ReactNode`    - custom trailing element rendered as-is
    *
-   * When no `title` is provided the component always renders as a
-   * standalone toggle regardless of this prop.
+   * Defaults to `'none'` when `title` is provided.
+   * When no `title` is provided the component renders as a standalone
+   * toggle with `'switch'` trailing by default.
    *
-   * @default 'switch'
+   * @default 'none' for titled cells, 'switch' for standalone toggle cells
    */
   trailing?: ListCellTrailing;
 

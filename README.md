@@ -36,8 +36,9 @@ import { ListCell } from '@demlanide/react-lucky-components';
 // Standalone toggle (no title)
 <ListCell value={on} onValueChange={setOn} />
 
-// List cell with switch trailing (default)
+// List cell with explicit switch trailing
 <ListCell
+  trailing="switch"
   value={notifications}
   onValueChange={setNotifications}
   title="Notifications"

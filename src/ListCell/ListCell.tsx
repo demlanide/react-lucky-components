@@ -27,6 +27,7 @@ import {
   DEFAULT_ACTIVE_TRACK_COLOR,
   DEFAULT_INACTIVE_TRACK_COLOR,
   DEFAULT_LIST_CELL_TRAILING,
+  DEFAULT_STANDALONE_LIST_CELL_TRAILING,
   DEFAULT_THUMB_COLOR,
 } from './constants';
 import { colors } from '../theme';
@@ -64,7 +65,7 @@ export function ListCell({
   disabled = false,
   testID,
   // Trailing
-  trailing = DEFAULT_LIST_CELL_TRAILING,
+  trailing,
   // Switch
   value = false,
   onValueChange,
@@ -102,7 +103,14 @@ export function ListCell({
 
   /* ── List cell ────────────────────────────────────────────────── */
 
-  const trailingPreset = isTrailingPreset(trailing) ? trailing : undefined;
+  const resolvedTrailing =
+    title == null
+      ? DEFAULT_STANDALONE_LIST_CELL_TRAILING
+      : trailing ?? DEFAULT_LIST_CELL_TRAILING;
+
+  const trailingPreset = isTrailingPreset(resolvedTrailing)
+    ? resolvedTrailing
+    : undefined;
 
   const isSwitch = trailingPreset === 'switch';
   const isSelector = trailingPreset === 'selector';
@@ -159,8 +167,8 @@ export function ListCell({
   /* ── Trailing accessory ───────────────────────────────────────── */
 
   const renderTrailing = () => {
-    if (trailing === 'none') return null;
-    if (!trailingPreset) return trailing as ReactNode;
+    if (resolvedTrailing === 'none') return null;
+    if (!trailingPreset) return resolvedTrailing as ReactNode;
 
     if (isSwitch) return switchToggle;
 
