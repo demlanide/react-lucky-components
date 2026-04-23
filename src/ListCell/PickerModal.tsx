@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   Keyboard,
   Modal,
@@ -19,6 +19,7 @@ export interface PickerModalProps {
   onBack: () => void;
   onSave: (value: string) => void;
   searchPlaceholder: string;
+  background?: ReactNode;
 }
 
 export function PickerModal({
@@ -30,6 +31,7 @@ export function PickerModal({
   onBack,
   onSave,
   searchPlaceholder,
+  background,
 }: PickerModalProps) {
   const insets = useSafeAreaInsets();
   const [keyboardInset, setKeyboardInset] = useState(0);
@@ -63,6 +65,7 @@ export function PickerModal({
       onRequestClose={onBack}
     >
       <View style={{ flex: 1, backgroundColor: '#FFF', paddingTop: insets.top }}>
+        {background}
         <Picker
           items={items}
           selectedValue={selectedValue}

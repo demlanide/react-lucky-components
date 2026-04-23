@@ -234,13 +234,6 @@ export function Picker({
               {searchField}
             </SearchContainer>
           )}
-          <FadingEdge
-            position="top"
-            color="#FFFFFF"
-            opacity={1}
-            height={TOP_OVERLAY_FADE_HEIGHT}
-            style={{ top: topOverlayHeight }}
-          />
         </TopOverlay>
       )}
       <FlatList

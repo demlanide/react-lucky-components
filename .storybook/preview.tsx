@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/react';
 import type { ReactNode } from 'react';
 import { useFonts } from 'expo-font';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontMap } from '../src/fonts';
 
 type FontLoaderProps = {
@@ -21,7 +22,9 @@ const preview: Preview = {
   decorators: [
     (Story) => (
       <FontLoader>
-        <Story />
+        <SafeAreaProvider>
+          <Story />
+        </SafeAreaProvider>
       </FontLoader>
     ),
   ],

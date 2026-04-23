@@ -3,10 +3,10 @@ import styled from 'styled-components/native';
 import {
   TEXT_PRIMARY,
   TEXT_SECONDARY,
-  SEARCH_BG,
   SEARCH_PLACEHOLDER_COLOR,
   SEARCH_BORDER_RADIUS,
-  SEARCH_PADDING,
+  SEARCH_PADDING_VERTICAL,
+  SEARCH_PADDING_HORIZONTAL,
   CELL_GAP,
   CELL_HEIGHT,
   RADIO_SIZE,
@@ -33,7 +33,6 @@ export const TopOverlay = styled.View`
   z-index: 10;
   gap: 4px;
   align-items: center;
-  background-color: #FFFFFF;
 `;
 
 /* ── Header ───────────────────────────────────────────────────────── */
@@ -83,12 +82,6 @@ export const EmptyView = styled.View`
 
 /* ── Search field ─────────────────────────────────────────────────── */
 
-export const SearchContainer = styled.View`
-  background: transparent;
-  width: 100%;
-  padding-horizontal: ${CELL_PADDING_HORIZONTAL}px;
-`;
-
 export const SearchGlassShell = styled.View(() => ({
   position: 'relative',
   overflow: 'hidden',
@@ -96,13 +89,11 @@ export const SearchGlassShell = styled.View(() => ({
   ...Platform.select({
     ios: {
       shadowColor: '#000',
-      shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 0.08,
-      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.06,
+      shadowRadius: 8,
     },
-    android: {
-      elevation: 3,
-    },
+    android: { elevation: 2 },
     default: {},
   }),
 }));
@@ -121,38 +112,24 @@ export const SearchGlassOverlay = styled.View`
   right: 0;
   bottom: 0;
   left: 0;
-  background-color: ${Platform.OS === 'ios'
-    ? 'rgba(255, 255, 255, 0.06)'
-    : 'rgba(255, 255, 255, 0.35)'};
+  background-color: rgba(0, 0, 0, 0.04);
 `;
 
-export const SearchGlassEdge = styled.View`
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border-radius: ${SEARCH_BORDER_RADIUS}px;
-  border-width: 1px;
-  border-color: rgba(255, 255, 255, 0.5);
+export const SearchContainer = styled.View`
+  background: transparent;
+  width: 100%;
+  padding-horizontal: ${CELL_PADDING_HORIZONTAL}px;
 `;
 
-export const SearchGlassHighlight = styled.View`
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.72);
-`;
 
 export const SearchFieldRow = styled.View`
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  background-color: ${SEARCH_BG};
+  background-color: transparent;
   border-radius: ${SEARCH_BORDER_RADIUS}px;
-  padding: ${SEARCH_PADDING}px;
+  padding-vertical: ${SEARCH_PADDING_VERTICAL}px;
+  padding-horizontal: ${SEARCH_PADDING_HORIZONTAL}px;
 `;
 
 export const SearchInput = styled.TextInput.attrs({

@@ -34,7 +34,7 @@ export const AvatarContent = styled.View<{ size: number, backgroundColor: string
   height: ${({ size }) => `${size}px`};
   border-radius: ${({ size }) => `${size / 2}px`};
   background-color: ${({ backgroundColor }) => backgroundColor};
-  border-width: 1px;
+  border-width: 4px;
   border-color: ${({ borderColor }) => borderColor};
   overflow: hidden;
   align-items: center;
@@ -66,8 +66,6 @@ export const EditBadge = styled.View<{ size: number, backgroundColor: string, bo
   justify-content: center;
   align-items: center;
   background-color: ${({ backgroundColor }) => backgroundColor};
-  border-width: 1px;
-  border-color: ${({ borderColor }) => borderColor};
 `;
 
 export const AvatarNameContainer = styled.View`
@@ -81,7 +79,7 @@ export const AvatarName = styled.Text`
   text-align: center;
   font-family: "SF Pro";
   font-size: 32px;
-  font-weight: 590;
+  font-weight: 600;
   letter-spacing: 0.16px;
   margin-bottom: 4px;
 `;

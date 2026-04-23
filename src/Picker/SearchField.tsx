@@ -1,15 +1,7 @@
 import { Platform } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { SearchIcon } from './icons';
-import {
-  SearchGlassShell,
-  SearchBlurLayer,
-  SearchGlassOverlay,
-  SearchGlassEdge,
-  SearchGlassHighlight,
-  SearchFieldRow,
-  SearchInput,
-} from './styles';
+import { SearchGlassShell, SearchBlurLayer, SearchGlassOverlay, SearchFieldRow, SearchInput } from './styles';
 
 interface SearchFieldProps {
   value: string;
@@ -26,14 +18,12 @@ export function SearchField({
     <SearchGlassShell>
       <SearchBlurLayer pointerEvents="none">
         <BlurView
-          intensity={20}
+          intensity={18}
           tint={Platform.OS === 'ios' ? 'systemChromeMaterialLight' : 'light'}
           style={{ flex: 1 }}
         />
       </SearchBlurLayer>
       <SearchGlassOverlay pointerEvents="none" />
-      <SearchGlassEdge pointerEvents="none" />
-      <SearchGlassHighlight pointerEvents="none" />
       <SearchFieldRow>
         <SearchIcon />
         <SearchInput

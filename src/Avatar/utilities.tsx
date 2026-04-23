@@ -17,7 +17,7 @@ export function getAvatarInitials(name?: string | null): string {
     }
 
 export function EditPhotoIcon({ size = 20, color = AVATAR_COLORS.editBadgeIcon }: { size?: number; color?: string }) {
-    return <Icon name="edit-photo" size={size} color={color} />;
+    return <Icon name="photo" size={size} color={color} />;
 }
 
 export const pickFromGallery = async (onPhotoSelected: (imageUri: string) => void) => {

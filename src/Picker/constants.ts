@@ -8,12 +8,12 @@ export const TEXT_PRIMARY = '#2C2C2C';
 export const TEXT_SECONDARY = '#738295';
 
 /* ── Search field ─────────────────────────────────────────────────── */
-export const SEARCH_BG = 'rgba(120, 120, 128, 0.16)';
-export const SEARCH_PLACEHOLDER_COLOR = '#727272';
-export const SEARCH_ICON_COLOR = '#727272';
+export const SEARCH_BG = '#eff4f7';
+export const SEARCH_PLACEHOLDER_COLOR = '#738295';
+export const SEARCH_ICON_COLOR = '#738295';
 export const SEARCH_BORDER_RADIUS = 100;
-export const SEARCH_PADDING = 11;
-export const SEARCH_GLASS_BLUR_INTENSITY = 52;
+export const SEARCH_PADDING_VERTICAL = 12;
+export const SEARCH_PADDING_HORIZONTAL = 16;
 
 /* ── Radio button ─────────────────────────────────────────────────── */
 /* From Figma DS node 92:1721; outer ring + inner dot */

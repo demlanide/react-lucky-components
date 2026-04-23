@@ -82,6 +82,8 @@ export interface ListCellProps {
   pickerTitle?: string;
   /** Placeholder for the search field in the Picker modal. @default 'Search' */
   pickerSearchPlaceholder?: string;
+  /** Rendered behind the Picker inside the modal (e.g. a decorative background element) */
+  pickerBackground?: ReactNode;
 
   variant?: 'classic';
 }
