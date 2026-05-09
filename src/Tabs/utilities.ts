@@ -32,10 +32,8 @@ export function getTabAccessibilityLabel(tab: TabItem): string {
   return tab.accessibilityLabel ?? `${tab.label} tab`;
 }
 
-export function hasBadge(badge?: number | null): badge is number {
-  return badge != null && badge > 0;
-}
-
-export function formatBadgeValue(badge: number): string {
-  return badge > 99 ? '99+' : String(badge);
+export function hasBadge(badge?: number | boolean): boolean {
+  if (badge == null) return false;
+  if (typeof badge === 'boolean') return badge;
+  return badge > 0;
 }

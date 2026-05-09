@@ -84,6 +84,8 @@ export interface ListCellProps {
   pickerSearchPlaceholder?: string;
   /** Rendered behind the Picker inside the modal (e.g. a decorative background element) */
   pickerBackground?: ReactNode;
+  /** Fade element rendered right below the picker header (e.g. LinearGradient). */
+  pickerTopFade?: ReactNode;
 
   variant?: 'classic';
 }

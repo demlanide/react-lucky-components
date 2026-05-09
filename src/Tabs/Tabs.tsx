@@ -59,7 +59,10 @@ export function Tabs({
           key={tab.name}
           name={tab.name}
           component={tab.component}
-          options={tab.options}
+          options={{
+            ...(tab.options ?? {}),
+            tabBarBadge: tab.badge,
+          }}
         />
       ))}
     </Tab.Navigator>

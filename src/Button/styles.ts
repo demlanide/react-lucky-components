@@ -7,12 +7,13 @@ export const ButtonContainer = styled.TouchableOpacity<{
   $isDisabled: boolean;
   $fullWidth: boolean;
 }>`
-  flex-direction: row;
   justify-content: center;
   align-items: center;
   min-height: ${BUTTON_TOKENS.minHeight}px;
-  padding: ${BUTTON_TOKENS.paddingVertical}px ${BUTTON_TOKENS.paddingHorizontal}px;
+  padding: ${BUTTON_TOKENS.padding}px;
   border-radius: ${BUTTON_TOKENS.borderRadius}px;
+  display: flex;
+  align-self: stretch;
   width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};
   overflow: hidden;
   background-color: ${({ $variant, $isDisabled }) =>
@@ -42,4 +43,5 @@ export const ButtonLabel = styled.Text<{ $variant: ButtonVariant }>`
   line-height: ${BUTTON_TOKENS.typography.lineHeight}px;
   letter-spacing: ${BUTTON_TOKENS.typography.letterSpacing}px;
   color: ${({ $variant }) => BUTTON_VARIANT_COLORS[$variant].textColor};
+  text-align: center;
 `;

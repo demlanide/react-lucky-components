@@ -39,6 +39,7 @@ export const iconNames = [
   'restore',
   'enter',
   'lock',
+  'reorder',
 ] as const;
 
 export type IconName = (typeof iconNames)[number];

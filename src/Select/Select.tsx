@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Input } from '../Input/Input';
 import { Icon } from '../Icon';
 import { Picker } from '../Picker/Picker';
+import { INPUT_TOKENS } from '../Input/constants';
 import type { SelectProps } from './types';
 import {
   KeyboardInsetFill,
@@ -270,6 +271,7 @@ export function Select({
                 fitContent={true}
                 keyboardInset={keyboardInset}
                 maxHeight={maxSheetHeight}
+                headerBackgroundColor={INPUT_TOKENS.backgroundColor.default}
               />
             </ModalContainer>
             <KeyboardInsetFill style={{ height: keyboardInset }} />

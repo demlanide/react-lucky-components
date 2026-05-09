@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import type { StyleProp, TextStyle, TouchableOpacityProps, ViewStyle } from 'react-native';
 
-export type ButtonVariant = 'primary' | 'secondary';
+export type ButtonVariant = 'primary' | 'secondary' | 'muted';
 
 export interface ButtonProps extends Omit<TouchableOpacityProps, 'children' | 'style'> {
   /** Button content */
   children: ReactNode;
-  /** Visual style variant. Currently only `primary` is supported. */
+  /** Visual style variant. */
   variant?: ButtonVariant;
   /** Full width button container */
   fullWidth?: boolean;

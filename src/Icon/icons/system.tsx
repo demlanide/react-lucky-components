@@ -473,6 +473,17 @@ export const restoreIcon: IconRenderer = ({ width, height, color, ...svgProps })
   </Svg>
 );
 
+export const reorderIcon: IconRenderer = ({ width, height, color, strokeWidth, ...svgProps }) => (
+  <Svg width={width} height={height} viewBox="0 0 24 24" fill="none" {...svgProps}>
+    <Path
+      d="M4 6H20M4 12H20M4 18H20"
+      stroke={color}
+      strokeWidth={strokeWidth ?? 1.5}
+      strokeLinecap="round"
+    />
+  </Svg>
+);
+
 export const lockIcon: IconRenderer = ({ width, height, color, ...svgProps }) => (
   <Svg width={width} height={height} viewBox="0 0 24 24" fill="none" {...svgProps}>
     <Path

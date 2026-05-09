@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { useCallback, useEffect, useMemo, useState, cloneElement, isValidElement } from 'react';
+import { FlatList, StyleSheet, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import Svg, { Defs, LinearGradient as SvgLinearGradient, Rect, Stop } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../Button';
 import { FadingEdge } from '../FadingEdge';
@@ -50,10 +51,14 @@ export function Picker({
   fitContent = false,
   keyboardInset = 0,
   maxHeight,
+  topFade,
+  background,
+  headerBackgroundColor,
 }: PickerProps) {
   const [query, setQuery] = useState('');
   const hasHeader = title != null && onBack != null;
   const [topOverlayHeight, setTopOverlayHeight] = useState(0);
+  const [searchBarHeight, setSearchBarHeight] = useState(0);
   const [listContentHeight, setListContentHeight] = useState(0);
   const { height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -78,7 +83,7 @@ export function Picker({
 
   const keyExtractor = useCallback((item: PickerItem) => item.value, []);
 
-  /* ── Search field (shared between header overlay & list header) ── */
+  /* ── Search field ── */
 
   const searchField = useMemo(() => {
     if (!searchable) return null;
@@ -91,10 +96,7 @@ export function Picker({
     );
   }, [searchable, searchPlaceholder, query]);
 
-  const listHeader = useMemo(() => {
-    if (!searchable || hasHeader || searchField == null) return null;
-    return <SearchContainer style={SEARCH_LIST_HEADER_STYLE}>{searchField}</SearchContainer>;
-  }, [searchable, hasHeader, searchField]);
+  const listHeader = null;
 
   const listEmpty = useMemo(
     () => (
@@ -151,10 +153,10 @@ export function Picker({
   );
   const listContentContainerStyle = useMemo(
     () => ({
-      paddingTop: hasHeader ? topOverlayHeight : 0,
+      paddingTop: hasHeader ? topOverlayHeight + searchBarHeight : 0,
       paddingBottom: listBottomPadding,
     }),
-    [hasHeader, listBottomPadding, topOverlayHeight],
+    [hasHeader, listBottomPadding, topOverlayHeight, searchBarHeight],
   );
 
   const maxListHeight = useMemo(
@@ -226,15 +228,69 @@ export function Picker({
   return (
     <Container style={containerStyle} testID={testID} accessibilityRole="radiogroup">
       {hasHeader && (
-        <TopOverlay onLayout={handleTopOverlayLayout} pointerEvents="box-none">
+        <TopOverlay
+          onLayout={handleTopOverlayLayout}
+          pointerEvents="box-none"
+          style={headerBackgroundColor ? { backgroundColor: headerBackgroundColor } : undefined}
+        >
+          {background != null && (
+            <View
+              style={{ position: 'absolute', top: -insets.top, left: 0, right: 0, bottom: 0 }}
+              pointerEvents="none"
+            >
+              {background}
+            </View>
+          )}
           {grabber && <Grabber />}
           <PickerHeader title={title!} onBack={onBack!} />
-          {searchField != null && (
-            <SearchContainer style={SEARCH_OVERLAY_STYLE}>
-              {searchField}
-            </SearchContainer>
-          )}
         </TopOverlay>
+      )}
+      {hasHeader && searchField != null && topOverlayHeight > 0 && (
+        <View
+          style={{
+            position: 'absolute',
+            top: topOverlayHeight,
+            left: 0,
+            right: 0,
+            zIndex: 8,
+          }}
+          onLayout={(e) => {
+            const h = Math.round(e.nativeEvent.layout.height);
+            setSearchBarHeight((prev) => (prev === h ? prev : h));
+          }}
+        >
+          <SearchContainer style={SEARCH_OVERLAY_STYLE}>
+            {searchField}
+          </SearchContainer>
+        </View>
+      )}
+      {hasHeader && topFade == null && headerBackgroundColor != null && topOverlayHeight > 0 && (
+        <View
+          pointerEvents="none"
+          style={{ position: 'absolute', top: topOverlayHeight, left: 0, right: 0, height: 24, zIndex: 9 }}
+        >
+          <Svg width="100%" height="100%">
+            <Defs>
+              <SvgLinearGradient id="picker-header-fade" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0%" stopColor={headerBackgroundColor} stopOpacity={1} />
+                <Stop offset="100%" stopColor={headerBackgroundColor} stopOpacity={0} />
+              </SvgLinearGradient>
+            </Defs>
+            <Rect x="0" y="0" width="100%" height="100%" fill="url(#picker-header-fade)" />
+          </Svg>
+        </View>
+      )}
+      {hasHeader && topFade != null && topOverlayHeight > 0 && (
+        <View
+          pointerEvents="none"
+          style={{ position: 'absolute', top: topOverlayHeight, left: 0, right: 0, zIndex: 9 }}
+        >
+          {isValidElement(topFade)
+            ? cloneElement(topFade as React.ReactElement<{ screenOffsetY?: number }>, {
+                screenOffsetY: insets.top + topOverlayHeight,
+              })
+            : topFade}
+        </View>
       )}
       <FlatList
         data={filteredItems}

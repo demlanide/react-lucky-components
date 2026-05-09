@@ -1,4 +1,4 @@
-import { Animated, Pressable } from 'react-native';
+import { Animated, TouchableOpacity } from 'react-native';
 import styled from 'styled-components/native';
 import {
   TRACK_HEIGHT,
@@ -56,7 +56,7 @@ export const CircleOff = styled(Animated.View)`
 
 /* ── List-cell layout ──────────────────────────────────────────────── */
 
-export const CellPressable = styled(Pressable)<{ $dimmed?: boolean }>`
+export const CellPressable = styled(TouchableOpacity)<{ $dimmed?: boolean }>`
   flex-direction: row;
   align-items: center;
   padding: 16px;
@@ -107,10 +107,10 @@ export const TitleText = styled.Text`
 export const SubtitleText = styled.Text`
   font-size: 13px;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 120%;
   letter-spacing: -0.08px;
   color: ${TEXT_SECONDARY};
-  margin-top: 4px;
+  margin-top: 2px;
 `;
 
 /* ── Navigation trailing (detail text + chevron) ─────────────────── */

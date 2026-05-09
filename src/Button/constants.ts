@@ -20,20 +20,24 @@ export const BUTTON_VARIANT_COLORS: Record<
     disabledBackgroundColor: '#8A8A8E',
     textColor: '#2C2C2C',
   },
+  muted: {
+    backgroundColor: '#E9EFF4',
+    disabledBackgroundColor: '#8A8A8E',
+    textColor: '#2C2C2C',
+  },
 };
 
 export const BUTTON_TOKENS = {
   borderRadius: 44,
-  paddingVertical: 12,
-  paddingHorizontal: 16,
+  padding: 12,
   minHeight: 44,
   gap: 8,
   activeOpacity: 0.7,
   typography: {
     fontFamily: 'SF Pro Display Regular',
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: '600' as const,
-    lineHeight: 22,
-    letterSpacing: -0.43,
+    lineHeight: 20,
+    letterSpacing: -0.23,
   },
 } as const;

@@ -84,6 +84,7 @@ export function ListCell({
   pickerTitle,
   pickerSearchPlaceholder = 'Search',
   pickerBackground,
+  pickerTopFade,
   variant,
 }: ListCellProps) {
   const { translateX, trackBg, indicatorOpacity, circleOpacity } =
@@ -258,6 +259,7 @@ export function ListCell({
           onSave={handlePickerSave}
           searchPlaceholder={pickerSearchPlaceholder}
           background={pickerBackground}
+          topFade={pickerTopFade}
         />
       )}
     </CellPressable>

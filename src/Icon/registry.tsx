@@ -36,6 +36,7 @@ import {
   restoreIcon,
   enterIcon,
   lockIcon,
+  reorderIcon,
 } from './icons/system';
 import { tabAccountIcon, tabActivityIcon, tabFriendsIcon, tabGroupIcon } from './icons/tabs';
 
@@ -78,4 +79,5 @@ export const ICON_REGISTRY: Record<IconName, IconRenderer> = {
   restore: restoreIcon,
   enter: enterIcon,
   lock: lockIcon,
+  reorder: reorderIcon,
 };

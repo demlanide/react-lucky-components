@@ -34,7 +34,7 @@ export const AvatarContent = styled.View<{ size: number, backgroundColor: string
   height: ${({ size }) => `${size}px`};
   border-radius: ${({ size }) => `${size / 2}px`};
   background-color: ${({ backgroundColor }) => backgroundColor};
-  border-width: 4px;
+  border-width: ${({ size }) => size > 50 ? `4px` : '0px'};
   border-color: ${({ borderColor }) => borderColor};
   overflow: hidden;
   align-items: center;

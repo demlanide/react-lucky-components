@@ -36,7 +36,7 @@ export interface TabItem {
    */
   icon?: (props: TabIcon) => React.ReactNode;
 
-  /** Badge count shown on the tab (e.g. unread notification count) */
+  /** Badge count to show on the tab. Pass a positive number to show, undefined/0 to hide. */
   badge?: number;
 
   /** Per-tab navigation options override */

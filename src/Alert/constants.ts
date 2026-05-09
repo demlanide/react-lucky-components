@@ -21,7 +21,7 @@ export const ALERT_TOKENS = {
   titleTypography: {
     fontFamily: 'SF Pro',
     fontSize: 16,
-    fontWeight: '500' as const,
+    fontWeight: '600' as const,
     lineHeight: 21,
     letterSpacing: -0.31,
   },

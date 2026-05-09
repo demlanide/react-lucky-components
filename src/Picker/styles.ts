@@ -33,6 +33,7 @@ export const TopOverlay = styled.View`
   z-index: 10;
   gap: 4px;
   align-items: center;
+  overflow: hidden;
 `;
 
 /* ── Header ───────────────────────────────────────────────────────── */

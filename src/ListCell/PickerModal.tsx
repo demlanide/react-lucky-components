@@ -20,6 +20,7 @@ export interface PickerModalProps {
   onSave: (value: string) => void;
   searchPlaceholder: string;
   background?: ReactNode;
+  topFade?: ReactNode;
 }
 
 export function PickerModal({
@@ -32,6 +33,7 @@ export function PickerModal({
   onSave,
   searchPlaceholder,
   background,
+  topFade,
 }: PickerModalProps) {
   const insets = useSafeAreaInsets();
   const [keyboardInset, setKeyboardInset] = useState(0);
@@ -75,6 +77,8 @@ export function PickerModal({
           onSave={onSave}
           searchPlaceholder={searchPlaceholder}
           keyboardInset={keyboardInset}
+          topFade={topFade}
+          background={background}
         />
       </View>
     </Modal>

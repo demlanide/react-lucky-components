@@ -30,6 +30,13 @@ export const PrimaryDisabled: Story = {
   },
 };
 
+export const Muted: Story = {
+  args: {
+    variant: 'muted',
+    children: 'Clear',
+  },
+};
+
 export const PrimaryWithLeadingIcon: Story = {
   args: {
     fullWidth: true,

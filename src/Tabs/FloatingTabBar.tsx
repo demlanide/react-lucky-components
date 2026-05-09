@@ -24,7 +24,6 @@ import {
 } from './constants';
 import {
   Badge,
-  BadgeText,
   BlurLayer,
   GlassEdge,
   GlassOverlay,
@@ -38,7 +37,6 @@ import {
   TabButton,
 } from './styles';
 import {
-  formatBadgeValue,
   getBottomPadding,
   getTabAccessibilityLabel,
   getTabIconColor,
@@ -49,6 +47,7 @@ import {
 export function FloatingTabBar({
   state,
   navigation,
+  descriptors,
   tabs,
   activeColor,
   inactiveColor,
@@ -135,11 +134,7 @@ export function FloatingTabBar({
                 {tab.icon && (
                   <IconContainer>
                     {tab.icon({ color: iconColor, size: ICON_SIZE, focused: isFocused })}
-                    {hasBadge(tab.badge) && (
-                      <Badge>
-                        <BadgeText>{formatBadgeValue(tab.badge)}</BadgeText>
-                      </Badge>
-                    )}
+                    {hasBadge((descriptors[route.key]?.options.tabBarBadge as number | undefined) ?? tab.badge) && <Badge />}
                   </IconContainer>
                 )}
 

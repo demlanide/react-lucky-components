@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 export interface PickerItem {
@@ -40,4 +41,13 @@ export interface PickerProps {
   keyboardInset?: number;
   /** Maximum allowed picker height including header, list and save button. */
   maxHeight?: number;
+  /** Element rendered as a fade strip right below the header (e.g. LinearGradient). */
+  topFade?: ReactNode;
+  /** Rendered behind the header content (clipped to header area) to give it an opaque decorative background. */
+  background?: ReactNode;
+  /**
+   * Background colour for the TopOverlay (title + search area).
+   * When provided and no `topFade` is given, a matching gradient fade is rendered below the title.
+   */
+  headerBackgroundColor?: string;
 }

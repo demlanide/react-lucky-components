@@ -39,6 +39,7 @@ export const ICON_DEFAULT_SIZES: Record<IconName, { width: number; height: numbe
   restore: { width: 16, height: 16 },
   enter: { width: 24, height: 24 },
   lock: { width: 24, height: 24 },
+  reorder: { width: 24, height: 24 },
 };
 
 export const ICON_DEFAULT_COLORS: Record<IconName, string> = {
@@ -80,4 +81,5 @@ export const ICON_DEFAULT_COLORS: Record<IconName, string> = {
   restore: '#738295',
   enter: '#738295',
   lock: '#738295',
+  reorder: '#2C2C2C',
 };
