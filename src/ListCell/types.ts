@@ -87,7 +87,7 @@ export interface ListCellProps {
   /** Fade element rendered right below the picker header (e.g. LinearGradient). */
   pickerTopFade?: ReactNode;
 
-  variant?: 'classic';
+  variant?: 'classic' | 'mini';
 }
 
 /** @deprecated Use `ListCellProps` instead. */

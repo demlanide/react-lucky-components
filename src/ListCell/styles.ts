@@ -142,3 +142,24 @@ export const TrailingSelection = styled.View`
   flex-direction: row;
   align-items: center;
 `;
+
+/* ── Mini variant ─────────────────────────────────────────────────── */
+
+export const MiniCellPressable = styled(TouchableOpacity)`
+  flex-direction: row;
+  align-items: center;
+  background-color: white;
+  border-radius: 44px;
+  padding: 8px 12px;
+  gap: 8px;
+  align-self: flex-start;
+`;
+
+export const MiniTitleText = styled.Text`
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.08px;
+  color: ${TEXT_PRIMARY};
+  flex: 1;
+`;

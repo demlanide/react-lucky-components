@@ -9,6 +9,8 @@ import {
   ImageWrapper,
   Leading,
   LeadingImage,
+  MiniCellPressable,
+  MiniTitleText,
   SubtitleText,
   TitleGroup,
   TitleText,
@@ -163,6 +165,22 @@ export function ListCell({
     value,
     disabled,
   });
+
+  if (variant === 'mini') {
+    return (
+      <MiniCellPressable
+        onPress={handlePress}
+        disabled={disabled}
+        testID={testID}
+        style={style}
+      >
+        {leading && (leading as ReactNode)}
+        {title != null && <MiniTitleText numberOfLines={1}>{title}</MiniTitleText>}
+        {subtitle != null && (typeof subtitle === 'string' ? <MiniTitleText>{subtitle}</MiniTitleText> : subtitle)}
+        <Icon name="chevron-right" size={16} color={colors.gray400} />
+      </MiniCellPressable>
+    );
+  }
 
   const hasTextSubtitle = typeof subtitle === 'string';
 

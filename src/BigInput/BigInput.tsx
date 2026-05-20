@@ -1,5 +1,5 @@
-import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, Modal } from 'react-native';
+import { forwardRef, startTransition, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { Keyboard, Modal, TextInput } from 'react-native';
 import { Icon } from '../Icon';
 import { Picker } from '../Picker/Picker';
 import { BIG_INPUT_TOKENS } from './constants';
@@ -17,7 +17,7 @@ import {
 } from './styles';
 import type { BigInputProps } from './types';
 
-export function BigInput({
+export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
   title = 'Enter amount',
   isNumeral = false,
   value,
@@ -33,7 +33,12 @@ export function BigInput({
   inputStyle,
   underlineStyle,
   ...textInputProps
-}: BigInputProps) {
+}: BigInputProps, ref) {
+  const textInputRef = useRef<TextInput>(null);
+  useImperativeHandle(ref, () => textInputRef.current!, []);
+  // styled-components v6 RN types omit 'ref'; cast to pass it safely
+  const AnyValueInput = ValueInput as React.ComponentType<any>;
+
   const [detailPickerVisible, setDetailPickerVisible] = useState(false);
   const [uncontrolledDetail, setUncontrolledDetail] = useState(detail ?? '');
   const [draftValue, setDraftValue] = useState(() => value ?? defaultValue ?? '');
@@ -107,7 +112,8 @@ export function BigInput({
       <Container style={containerStyle}>
         {title.length > 0 && <Title>{title}</Title>}
         <ValueRow>
-          <ValueInput
+          <AnyValueInput
+            ref={textInputRef}
             {...textInputProps}
             value={isValueControlled ? draftValue : undefined}
             defaultValue={isValueControlled ? undefined : defaultValue}
@@ -168,4 +174,4 @@ export function BigInput({
       )}
     </>
   );
-}
+});
