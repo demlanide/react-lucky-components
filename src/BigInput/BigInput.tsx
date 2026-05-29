@@ -1,5 +1,5 @@
 import { forwardRef, startTransition, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import { Keyboard, Modal, TextInput } from 'react-native';
+import { Keyboard, Modal, Platform, TextInput } from 'react-native';
 import { Icon } from '../Icon';
 import { Picker } from '../Picker/Picker';
 import { BIG_INPUT_TOKENS } from './constants';
@@ -40,6 +40,7 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
   const AnyValueInput = ValueInput as React.ComponentType<any>;
 
   const [detailPickerVisible, setDetailPickerVisible] = useState(false);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
   const [uncontrolledDetail, setUncontrolledDetail] = useState(detail ?? '');
   const [draftValue, setDraftValue] = useState(() => value ?? defaultValue ?? '');
   const lastControlledValueRef = useRef(value);
@@ -60,6 +61,18 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
     lastControlledValueRef.current = value;
     setDraftValue(value ?? '');
   }, [isValueControlled, value]);
+
+  useEffect(() => {
+    if (!detailPickerVisible) {
+      setKeyboardHeight(0);
+      return;
+    }
+    const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const showSub = Keyboard.addListener(showEvent, (e) => setKeyboardHeight(e.endCoordinates.height));
+    const hideSub = Keyboard.addListener(hideEvent, () => setKeyboardHeight(0));
+    return () => { showSub.remove(); hideSub.remove(); };
+  }, [detailPickerVisible]);
 
   const matchedDetailOption = useMemo(() => {
     if (!hasDetailOptions || currentDetail.length === 0) return undefined;
@@ -157,7 +170,7 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
         >
           <DetailPickerSheetBackdrop>
             <DetailPickerOverlay onPress={closeDetailPicker} />
-            <DetailPickerContainer>
+            <DetailPickerContainer $keyboardInset={keyboardHeight}>
               <Picker
                 items={detailChangeList}
                 selectedValue={selectedDetailValue}
@@ -167,6 +180,8 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
                 searchable={detailChangeList.length > 8}
                 grabber
                 fitContent
+                keyboardInset={keyboardHeight}
+                headerBackgroundColor="#eff4f7"
               />
             </DetailPickerContainer>
           </DetailPickerSheetBackdrop>

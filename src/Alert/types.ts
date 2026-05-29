@@ -16,5 +16,10 @@ export interface AlertProps {
   /** Optional description text style overrides */
   descriptionStyle?: StyleProp<TextStyle>;
   /** Optional type of alert */
-  type?: 'info' | 'error';
+  type?: 'info' | 'error' | 'promo';
+  /** Optional trailing action button (e.g. "Invite"). Sits right of the content. */
+  action?: {
+    label: string;
+    onPress: () => void;
+  };
 }

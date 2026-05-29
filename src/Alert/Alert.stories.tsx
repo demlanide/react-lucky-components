@@ -44,3 +44,25 @@ export const CustomEmoji: Story = {
     emoji: '🎉',
   },
 };
+
+export const Promo: Story = {
+  args: {
+    type: 'promo',
+    title: 'Пригласите участников группы',
+    description: undefined,
+    emoji: undefined,
+  },
+};
+
+export const PromoWithAction: Story = {
+  args: {
+    type: 'promo',
+    title: 'Пригласите участников группы',
+    description: undefined,
+    emoji: undefined,
+    action: {
+      label: 'Пригласить',
+      onPress: () => console.log('invite pressed'),
+    },
+  },
+};

@@ -182,7 +182,9 @@ export function Picker({
     return { maxHeight: maxListHeight, flexGrow: 0 };
   }, [fitContent, listContentHeight, maxListHeight]);
 
-  const scrollEnabled = !fitContent || listContentHeight > maxListHeight;
+  // Always true — keyboardShouldPersistTaps relies on UIScrollView gesture recognizers
+  // which are disabled when scrollEnabled=false, breaking keyboard persistence on tap.
+  const scrollEnabled = true;
 
   const containerStyle = useMemo(
     () => [
@@ -298,7 +300,8 @@ export function Picker({
         keyExtractor={keyExtractor}
         ListHeaderComponent={listHeader}
         ListEmptyComponent={listEmpty}
-        keyboardShouldPersistTaps="handled"
+        keyboardShouldPersistTaps="always"
+        keyboardDismissMode="none"
         contentContainerStyle={listContentContainerStyle}
         onContentSizeChange={fitContent ? handleListContentSizeChange : undefined}
         scrollEnabled={scrollEnabled}

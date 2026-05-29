@@ -137,10 +137,12 @@ const styles = StyleSheet.create({
   dotsTop: {
     marginBottom: 8,
     alignItems: 'center',
+    paddingHorizontal: T.cardHorizontalInset,
   },
   dotsBottom: {
     marginTop: 8,
     alignItems: 'center',
+    paddingHorizontal: T.cardHorizontalInset,
   },
   dotsLeft: {
     justifyContent: 'center',

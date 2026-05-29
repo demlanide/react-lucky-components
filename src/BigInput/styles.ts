@@ -84,9 +84,10 @@ export const DetailPickerOverlay = styled.Pressable`
   background-color: rgba(0, 0, 0, 0.4);
 `;
 
-export const DetailPickerContainer = styled.View`
+export const DetailPickerContainer = styled.View<{ $keyboardInset: number }>`
   background-color: #eff4f7;
   border-top-left-radius: 16px;
   border-top-right-radius: 16px;
   overflow: hidden;
+  padding-bottom: ${({ $keyboardInset }) => $keyboardInset}px;
 `;

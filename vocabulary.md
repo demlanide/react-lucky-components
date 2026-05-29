@@ -4,6 +4,16 @@ Personal glossary of UX/UI design terms relevant to the components in this libra
 
 ---
 
+## Scrolling Page Indicator / Windowed Pagination Dots
+
+A pagination dot row with a fixed visible window. When the total page count exceeds what fits, the strip of dots slides under a clipped viewport so the active dot stays near the center. Edge dots shrink and fade (typically scale 0.3–0.5 on the dot at the very edge, ~0.75 one slot in) to signal that more pages exist beyond. Popularized by Instagram and TikTok photo carousels.
+
+**Key parameters:** window size (how many dots visible), center band (how close to center the active dot is held — usually `floor((window-1)/2)`), edge fade depth (how many slots from the edge get shrunk).
+
+**In this library:** `CardStackDots` (auto-windows when `count` exceeds what fits inside the available width, capped to card horizontal inset). Implemented with a translated strip clipped by an `overflow: 'hidden'` viewport; per-dot scale computed in a Reanimated worklet from distance to the window edge, gated by `leftFade`/`rightFade` factors so dots only shrink when there's actual overflow on that side.
+
+---
+
 ## Fading Edge / Edge Fade
 
 A gradient overlay at the top, bottom, or sides of a scrollable container that fades content out as it approaches the edge. Signals that more content exists beyond the visible boundary. Android has this built-in via `fadingEdgeLength` on ScrollView; iOS has no native equivalent — you build it yourself with gradient masks.
