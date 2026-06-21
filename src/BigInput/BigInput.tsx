@@ -81,7 +81,7 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
     );
   }, [currentDetail, detailChangeList, hasDetailOptions]);
 
-  const detailLabel = matchedDetailOption?.value ?? currentDetail;
+  const detailLabel = matchedDetailOption?.triggerLabel ?? matchedDetailOption?.value ?? currentDetail;
   const selectedDetailValue = matchedDetailOption?.value ?? detailChangeList[0]?.value;
 
   const handleChangeText = useCallback(

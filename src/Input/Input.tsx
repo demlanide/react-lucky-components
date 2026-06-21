@@ -11,6 +11,7 @@ import {
   RequiredAsterisk,
   RightIconWrap,
   StyledInput,
+  StyledValueText,
   SupportingText,
 } from './styles';
 import { INPUT_TOKENS } from './constants';
@@ -117,6 +118,12 @@ export const Input = forwardRef<TextInput, InputProps>(function Input({
 
   const supportingText = hasError ? errorText : helperText;
 
+  // A read-only field with a line limit renders its value as Text so it can tail-ellipsize.
+  const truncateValue =
+    editable === false &&
+    typeof textInputProps.numberOfLines === 'number' &&
+    textInputProps.numberOfLines > 0;
+
   return (
     <Container style={containerStyle}>
       <InputWrapper
@@ -140,18 +147,29 @@ export const Input = forwardRef<TextInput, InputProps>(function Input({
           </AnimatedPlaceholderWrap>
         )}
         <InputRow>
-          <NativeInput
-            ref={nativeInputRef}
-            {...textInputProps}
-            value={isControlled ? value : undefined}
-            defaultValue={isControlled ? undefined : defaultValue}
-            onChangeText={handleChangeText}
-            editable={editable}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-            placeholderTextColor={placeholderTextColor ?? INPUT_TOKENS.input.placeholderColor}
-            style={[{ flex: 1 }, inputStyle]}
-          />
+          {truncateValue ? (
+            // Read-only display: render the value as Text so it can ellipsize on overflow.
+            <StyledValueText
+              numberOfLines={textInputProps.numberOfLines}
+              ellipsizeMode="tail"
+              style={[{ flex: 1 }, inputStyle]}
+            >
+              {currentValue}
+            </StyledValueText>
+          ) : (
+            <NativeInput
+              ref={nativeInputRef}
+              {...textInputProps}
+              value={isControlled ? value : undefined}
+              defaultValue={isControlled ? undefined : defaultValue}
+              onChangeText={handleChangeText}
+              editable={editable}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
+              placeholderTextColor={placeholderTextColor ?? INPUT_TOKENS.input.placeholderColor}
+              style={[{ flex: 1 }, inputStyle]}
+            />
+          )}
         </InputRow>
         {rightIcon != null && <RightIconWrap>{rightIcon}</RightIconWrap>}
       </InputWrapper>

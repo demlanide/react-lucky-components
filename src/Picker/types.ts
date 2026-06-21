@@ -8,6 +8,11 @@ export interface PickerItem {
   subtitle?: string;
   /** Unique value identifying this option */
   value: string;
+  /**
+   * Optional short label shown in a compact trigger (e.g. BigInput's detail pill).
+   * Falls back to `value` when omitted. Does not affect the picker row, which uses `label`.
+   */
+  triggerLabel?: string;
   /** Additional properties */
   [key: string]: unknown;
 }

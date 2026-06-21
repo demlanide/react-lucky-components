@@ -29,7 +29,7 @@ export const BUTTON_VARIANT_COLORS: Record<
 
 export const BUTTON_TOKENS = {
   borderRadius: 44,
-  padding: 12,
+  padding: 8,
   minHeight: 44,
   gap: 8,
   activeOpacity: 0.7,
@@ -37,7 +37,7 @@ export const BUTTON_TOKENS = {
     fontFamily: 'SF Pro Display Regular',
     fontSize: 15,
     fontWeight: '600' as const,
-    lineHeight: 20,
+    lineHeight: 28,
     letterSpacing: -0.23,
   },
 } as const;

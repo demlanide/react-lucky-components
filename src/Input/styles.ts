@@ -112,6 +112,19 @@ export const StyledInput = styled.TextInput`
   margin: 0;
 `;
 
+// Read-only value rendered as Text (not TextInput) so a long value can be
+// tail-truncated with an ellipsis — TextInput cannot ellipsize. Mirrors StyledInput's type.
+export const StyledValueText = styled.Text`
+  font-family: ${INPUT_TOKENS.input.fontFamily};
+  font-size: ${INPUT_TOKENS.input.fontSize}px;
+  font-weight: ${INPUT_TOKENS.input.fontWeight};
+  line-height: ${INPUT_TOKENS.input.lineHeight}px;
+  letter-spacing: ${INPUT_TOKENS.input.letterSpacing}px;
+  color: ${INPUT_TOKENS.input.color};
+  padding: 0;
+  margin: 0;
+`;
+
 export const SupportingText = styled.Text<{ $isError: boolean }>`
   font-family: ${INPUT_TOKENS.supporting.fontFamily};
   font-size: ${INPUT_TOKENS.supporting.fontSize}px;

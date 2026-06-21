@@ -148,8 +148,8 @@ export const DayText = styled.Text<{
 /* ── Save button ─────────────────────────────────────────────────── */
 
 export const SaveButton = styled(RNPressable)`
-  height: 50px;
-  border-radius: ${CALENDAR.borderRadius}px;
+  height: 44px;
+  border-radius: 44px;
   background-color: ${CALENDAR.colors.saveButton};
   align-items: center;
   justify-content: center;
