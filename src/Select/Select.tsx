@@ -46,6 +46,7 @@ export function Select({
   inputWrapperStyle,
   testID,
   closeModalOnValueChange = false,
+  renderTrigger,
 }: SelectProps) {
   const [visible, setVisible] = useState(false);
   const [isModalMounted, setIsModalMounted] = useState(false);
@@ -224,26 +225,30 @@ export function Select({
 
   return (
     <>
-      <Pressable
-        onPress={open}
-        disabled={disabled}
-        accessibilityRole="button"
-        accessibilityState={{ disabled }}
-        testID={testID}
-      >
-        <Input
-          placeholder={placeholder}
-          required={required}
-          value={selectedLabel}
-          helperText={helperText}
-          errorText={errorText}
-          editable={false}
-          rightIcon={<Icon name="chevron-down" />}
-          containerStyle={containerStyle}
-          inputWrapperStyle={inputWrapperStyle}
-          pointerEvents="none"
-        />
-      </Pressable>
+      {renderTrigger ? (
+        renderTrigger({ open, selectedLabel, disabled })
+      ) : (
+        <Pressable
+          onPress={open}
+          disabled={disabled}
+          accessibilityRole="button"
+          accessibilityState={{ disabled }}
+          testID={testID}
+        >
+          <Input
+            placeholder={placeholder}
+            required={required}
+            value={selectedLabel}
+            helperText={helperText}
+            errorText={errorText}
+            editable={false}
+            rightIcon={<Icon name="chevron-down" />}
+            containerStyle={containerStyle}
+            inputWrapperStyle={inputWrapperStyle}
+            pointerEvents="none"
+          />
+        </Pressable>
+      )}
 
       <Modal
         visible={isModalMounted}

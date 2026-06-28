@@ -1,11 +1,15 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Modal } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DAY_LABELS, MONTH_NAMES } from './constants';
 import { DayCell, EmptyDayCell } from './DayCell';
 import { ChevronLeft, ChevronRight } from './icons';
 import {
+  ButtonRow,
   CalendarBody,
   CalendarHeaderRow,
+  ClearButton,
+  ClearButtonText,
   DayLabelCell,
   DayLabelText,
   DayLabelsRow,
@@ -40,6 +44,8 @@ export interface CalendarModalProps {
   initialMonth: number;
   minDate: Date | null;
   maxDate: Date | null;
+  saveLabel?: string;
+  clearLabel?: string;
   onSave: (single: string | undefined, range: DateRangeValue) => void;
   onClose: () => void;
 }
@@ -55,10 +61,13 @@ export function CalendarModal({
   initialMonth,
   minDate,
   maxDate,
+  saveLabel = 'Save',
+  clearLabel = 'Clear',
   onSave,
   onClose,
 }: CalendarModalProps) {
   const today = useMemo(() => new Date(), []);
+  const insets = useSafeAreaInsets();
 
   const [viewYear, setViewYear] = useState(initialYear);
   const [viewMonth, setViewMonth] = useState(initialMonth);
@@ -154,6 +163,13 @@ export function CalendarModal({
     });
   }, [pendingSingle, pendingRange, onSave]);
 
+  /* ── Clear ──────────────────────────────────────────────────────── */
+
+  const handleClear = useCallback(() => {
+    setPendingSingle(undefined);
+    setPendingRange({});
+  }, []);
+
   /* ── Day disabled check ─────────────────────────────────────────── */
 
   const isDayDisabled = useCallback(
@@ -230,7 +246,15 @@ export function CalendarModal({
   const canSave =
     mode === 'single'
       ? pendingSingle != null
-      : pendingRange.startDate != null && pendingRange.endDate != null;
+      : // Range mode: an empty range is valid (e.g. a group that runs indefinitely)
+        // and a complete range is valid, but a half-picked range (a start with no end)
+        // is not — so allow save only when start/end are both unset or both set.
+        (pendingRange.startDate != null) === (pendingRange.endDate != null);
+
+  const hasSelection =
+    mode === 'single'
+      ? pendingSingle != null
+      : pendingRange.startDate != null || pendingRange.endDate != null;
 
   return (
     <Modal
@@ -241,6 +265,7 @@ export function CalendarModal({
     >
       <ModalOverlay onPress={onClose}>
         <ModalContainer
+          $bottomInset={insets.bottom}
           onStartShouldSetResponder={() => true}
           onTouchEnd={(e) => e.stopPropagation()}
         >
@@ -276,16 +301,28 @@ export function CalendarModal({
 
           <CalendarBody>{calendarContent}</CalendarBody>
 
-          <SaveButton
-            onPress={handleSave}
-            disabled={!canSave}
-            accessibilityLabel="Save date"
-            accessibilityRole="button"
-            testID="datepicker-save-button"
-            style={{ opacity: canSave ? 1 : 0.4 }}
-          >
-            <SaveButtonText>Save</SaveButtonText>
-          </SaveButton>
+          <ButtonRow>
+            {hasSelection && (
+              <ClearButton
+                onPress={handleClear}
+                accessibilityLabel={clearLabel}
+                accessibilityRole="button"
+                testID="datepicker-clear-button"
+              >
+                <ClearButtonText>{clearLabel}</ClearButtonText>
+              </ClearButton>
+            )}
+            <SaveButton
+              onPress={handleSave}
+              disabled={!canSave}
+              accessibilityLabel={saveLabel}
+              accessibilityRole="button"
+              testID="datepicker-save-button"
+              style={{ opacity: canSave ? 1 : 0.4 }}
+            >
+              <SaveButtonText>{saveLabel}</SaveButtonText>
+            </SaveButton>
+          </ButtonRow>
         </ModalContainer>
       </ModalOverlay>
     </Modal>

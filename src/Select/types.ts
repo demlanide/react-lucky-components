@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { PickerItem } from '../Picker/types';
 
@@ -34,4 +35,14 @@ export interface SelectProps {
   testID?: string;
   /** Close the modal when the value changes */
   closeModalOnValueChange?: boolean;
+  /**
+   * Render a custom trigger in place of the default Input field. Receives `open`
+   * to show the bottom sheet, plus the current selected label and disabled state.
+   * When omitted, the default Input-with-chevron trigger is rendered.
+   */
+  renderTrigger?: (props: {
+    open: () => void;
+    selectedLabel: string;
+    disabled: boolean;
+  }) => ReactNode;
 }

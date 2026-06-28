@@ -31,6 +31,10 @@ export interface DatePickerProps {
   errorText?: string;
   /** Disabled state — field is not pressable. */
   disabled?: boolean;
+  /** Label for the modal's confirm button. @default 'Save' */
+  saveLabel?: string;
+  /** Label for the modal's clear button, shown only when a value is selected. @default 'Clear' */
+  clearLabel?: string;
   /** Style for the outer container. */
   containerStyle?: StyleProp<ViewStyle>;
   /** Style for the input wrapper. */

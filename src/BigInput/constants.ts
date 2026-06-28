@@ -30,6 +30,12 @@ export const BIG_INPUT_TOKENS = {
   maxInputWidth: 280,
   widthPerCharacter: 42,
 
+  /** Base font size of the value text; shrinks to fit when the value is long. */
+  inputFontSize: 34,
+  /** Smallest font size the value is allowed to shrink to before clipping. */
+  inputMinFontSize: 16,
+  inputLineHeight: 40,
+
   inputPlaceholderColor: '#8E8E93',
   topPadding: 8,
   bottomPadding: 8,

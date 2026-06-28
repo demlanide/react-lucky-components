@@ -79,6 +79,7 @@ export function ListCell({
   onPress,
   // Radio / Checkbox
   selected = false,
+  hideChevron = false,
   // Selector
   items = [],
   selectedValue,
@@ -177,7 +178,7 @@ export function ListCell({
         {leading && (leading as ReactNode)}
         {title != null && <MiniTitleText numberOfLines={1}>{title}</MiniTitleText>}
         {subtitle != null && (typeof subtitle === 'string' ? <MiniTitleText>{subtitle}</MiniTitleText> : subtitle)}
-        <Icon name="chevron-right" size={16} color={colors.gray400} />
+        {!hideChevron && <Icon name="chevron-right" size={16} color={colors.gray400} />}
       </MiniCellPressable>
     );
   }

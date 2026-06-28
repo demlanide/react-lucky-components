@@ -18,6 +18,8 @@ export function DatePicker({
   helperText,
   errorText,
   disabled = false,
+  saveLabel,
+  clearLabel,
   containerStyle,
   inputWrapperStyle,
   testID,
@@ -129,6 +131,8 @@ export function DatePicker({
         initialMonth={initMonth}
         minDate={minDate}
         maxDate={maxDate}
+        saveLabel={saveLabel}
+        clearLabel={clearLabel}
         onSave={handleSave}
         onClose={close}
       />

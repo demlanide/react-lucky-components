@@ -17,11 +17,12 @@ export const ModalOverlay = styled(RNPressable)`
   background-color: rgba(0, 0, 0, 0.4);
 `;
 
-export const ModalContainer = styled.View`
+export const ModalContainer = styled.View<{ $bottomInset: number }>`
   background-color: ${CALENDAR.colors.background};
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
-  padding-bottom: 16px;
+  /* Clear the home indicator: safe-area inset plus the standard bottom gap. */
+  padding-bottom: ${({ $bottomInset }) => $bottomInset + 16}px;
 `;
 
 export const Grabber = styled.View`
@@ -145,16 +146,21 @@ export const DayText = styled.Text<{
     $isSelected ? CALENDAR.colors.accentText : CALENDAR.colors.primary};
 `;
 
-/* ── Save button ─────────────────────────────────────────────────── */
+/* ── Footer buttons (Clear + Save) ───────────────────────────────── */
+
+export const ButtonRow = styled.View`
+  flex-direction: row;
+  gap: 12px;
+  padding-horizontal: ${CALENDAR.padding}px;
+`;
 
 export const SaveButton = styled(RNPressable)`
+  flex: 1;
   height: 44px;
   border-radius: 44px;
   background-color: ${CALENDAR.colors.saveButton};
   align-items: center;
   justify-content: center;
-  margin-horizontal: ${CALENDAR.padding}px;
-  margin-bottom: ${CALENDAR.padding}px;
 `;
 
 export const SaveButtonText = styled.Text`
@@ -163,6 +169,23 @@ export const SaveButtonText = styled.Text`
   line-height: 22px;
   letter-spacing: -0.43px;
   color: ${CALENDAR.colors.saveButtonText};
+`;
+
+export const ClearButton = styled(RNPressable)`
+  flex: 1;
+  height: 44px;
+  border-radius: 44px;
+  background-color: ${CALENDAR.colors.rangeBackground};
+  align-items: center;
+  justify-content: center;
+`;
+
+export const ClearButtonText = styled.Text`
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.43px;
+  color: ${CALENDAR.colors.primary};
 `;
 
 /* ── Calendar content wrapper ─────────────────────────────────────── */

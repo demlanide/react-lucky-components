@@ -32,9 +32,9 @@ export const ValueRow = styled.View`
 
 export const ValueInput = styled.TextInput<{ $isNumeral: boolean }>`
   font-family: 'SF Pro';
-  font-size: 34px;
+  font-size: ${BIG_INPUT_TOKENS.inputFontSize}px;
   font-weight: 700;
-  line-height: 40px;
+  line-height: ${BIG_INPUT_TOKENS.inputLineHeight}px;
   letter-spacing: 0.4;
   color: #2C2C2C;
   text-align: right;
@@ -43,6 +43,23 @@ export const ValueInput = styled.TextInput<{ $isNumeral: boolean }>`
   padding-right: 8px;
   padding-vertical: 0;
   margin: 0;
+`;
+
+/**
+ * Off-screen mirror of ValueInput's typography used only to measure the natural
+ * width of the value text (at base font size) so the input can shrink to fit.
+ */
+export const MeasureText = styled.Text`
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  font-family: 'SF Pro';
+  font-size: ${BIG_INPUT_TOKENS.inputFontSize}px;
+  font-weight: 700;
+  line-height: ${BIG_INPUT_TOKENS.inputLineHeight}px;
+  letter-spacing: 0.4;
+  padding-right: 8px;
 `;
 
 export const DetailTrigger = styled.Pressable<{ $disabled: boolean }>`

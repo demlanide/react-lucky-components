@@ -72,6 +72,9 @@ export interface ListCellProps {
   /** Whether the radio/checkbox is selected (trailing='radio' | 'checkbox') */
   selected?: boolean;
 
+  /** Hides the trailing chevron in the `mini` variant (e.g. when the cell isn't navigable). @default false */
+  hideChevron?: boolean;
+
   /** Options for the Picker (trailing='selector'); required when trailing is 'selector' */
   items?: PickerItem[];
   /** Currently selected value (trailing='selector') */

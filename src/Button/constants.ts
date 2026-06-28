@@ -37,7 +37,7 @@ export const BUTTON_TOKENS = {
     fontFamily: 'SF Pro Display Regular',
     fontSize: 15,
     fontWeight: '600' as const,
-    lineHeight: 28,
+    lineHeight: 20,
     letterSpacing: -0.23,
   },
 } as const;

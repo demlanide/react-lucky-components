@@ -149,3 +149,13 @@ A component that catches a JavaScript error thrown during rendering of its child
 **Fallback UI:** the placeholder a boundary renders once it has caught an error — typically a glyph + apology message + recovery actions ("Try again" to reset, "Go back" to escape a persistently-broken screen). Show raw error text only in `__DEV__`.
 
 **In this project:** `ErrorBoundary` (headless), `ErrorState` (branded fallback, mirrors `OfflineState`), `ScreenErrorBoundary`, and `screenErrorBoundaryLayout` (drop-in `screenLayout` value). Layered: an app-root boundary in `App.tsx` + per-screen boundaries on every stack navigator. Reports caught errors to Sentry.
+
+---
+
+## Delayed Loader / Spinner Debounce
+
+A loading indicator that is held back for a short grace period (≈300–500ms) after loading starts, so a fast fetch resolves before the spinner ever appears. Prevents the jarring flash-of-loader when data arrives almost instantly; only genuinely slow loads ever show the indicator. The flag resets the instant loading ends, so it never lingers.
+
+**React Native notes:** Implemented with a `setTimeout` that sets a boolean true after the delay and a cleanup that clears it on unmount or when loading flips false. Gate the loader render on this flag instead of the raw `isLoading`.
+
+**In this project:** `useDelayedFlag(active, delayMs = 500)` hook (`src/hooks/useDelayedFlag.ts`). First use: GroupSettings screen — `SectionLoader` only renders once the group fetch has lasted past 1s.
