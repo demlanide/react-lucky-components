@@ -123,11 +123,11 @@ export const LabelText = styled.Text<{ $color: string; $focused: boolean }>`
 
 export const Badge = styled.View`
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 4px;
+  top: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 4.5px;
   background-color: #b2f549;
   z-index: 1;
 `;
