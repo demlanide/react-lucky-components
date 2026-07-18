@@ -29,12 +29,23 @@ function CardStackInner<Item>(
   ref: React.Ref<CardStackRef>
 ) {
   const canCommitSwipe = data.length > 1;
-  const { pan, tx, ty, progress, triggerSwipe, resetSwipe } = useSwipeGesture({
+  const {
+    pan,
+    tx,
+    ty,
+    progress,
+    activeIndexSv,
+    flyingIndex,
+    flyTx,
+    flyTy,
+    triggerSwipe,
+    resetSwipe,
+  } = useSwipeGesture({
     activeIndex,
+    dataLength: data.length,
     swipeThreshold,
     swipeVelocity,
     swipeCommitDuration,
-    maxVisible,
     canCommitSwipe,
     onSwipeRelease,
     onSwiped,
@@ -53,16 +64,22 @@ function CardStackInner<Item>(
   for (let di = 0; di < data.length; di++) {
     const item = data[di];
     const key = keyExtractor(item, di);
-    const offset = (di - activeIndex + data.length) % data.length;
-    const isTop = offset === 0;
-    const isVisible = offset < maxVisible;
+    // React's view of the top card — used only for gesture attachment and
+    // pointerEvents. Visual position derives from activeIndexSv inside the
+    // card's worklet, so a committed swipe restyles all cards atomically on
+    // the UI thread instead of waiting for this component to re-render.
+    const isTop = (di - activeIndex + data.length) % data.length === 0;
 
     cards.push(
       <StackCard
         key={key}
+        index={di}
+        dataLength={data.length}
         isTop={isTop}
-        position={offset}
-        visible={isVisible}
+        activeIndexSv={activeIndexSv}
+        flyingIndex={flyingIndex}
+        flyTx={flyTx}
+        flyTy={flyTy}
         pan={pan}
         tx={tx}
         ty={ty}

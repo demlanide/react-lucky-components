@@ -9,9 +9,19 @@ import Animated, {
 import { CARD_STACK_TOKENS as T } from './constants';
 
 interface StackCardProps {
+  /** This card's index in the data array (stable — keys are item-identity). */
+  index: number;
+  dataLength: number;
+  /**
+   * React's view of "is this the top card" — used ONLY for gesture
+   * attachment and pointerEvents. All visual state derives from the shared
+   * values below, so the visuals never wait on a React commit.
+   */
   isTop: boolean;
-  position: number;
-  visible: boolean;
+  activeIndexSv: SharedValue<number>;
+  flyingIndex: SharedValue<number>;
+  flyTx: SharedValue<number>;
+  flyTy: SharedValue<number>;
   pan: ReturnType<typeof Gesture.Pan>;
   tx: SharedValue<number>;
   ty: SharedValue<number>;
@@ -22,18 +32,21 @@ interface StackCardProps {
 }
 
 /**
- * Unified card wrapper that keeps a stable React identity regardless of
- * whether the card is the active (top) card or a behind/off-screen card.
- *
- * Uses a single useAnimatedStyle for both states so that Reanimated never
- * needs to swap one animated style object for another on the native view,
- * which avoids stale property issues (e.g. opacity: 0 lingering after a
- * card transitions from behind to top).
+ * Unified card wrapper with a single useAnimatedStyle whose branches are
+ * all driven by shared values (never by React props), so the committed-swipe
+ * index flip — which happens atomically on the UI thread in useSwipeGesture —
+ * restyles every card in the same frame. Deriving top/behind from React
+ * props here is what used to flash the previous card's content for a frame:
+ * the UI thread kept the old branch while the drag values were already reset.
  */
 export function StackCard({
+  index,
+  dataLength,
   isTop,
-  position,
-  visible,
+  activeIndexSv,
+  flyingIndex,
+  flyTx,
+  flyTy,
   pan,
   tx,
   ty,
@@ -45,7 +58,25 @@ export function StackCard({
   const noop = useRef(Gesture.Manual()).current;
 
   const animStyle = useAnimatedStyle(() => {
-    if (isTop) {
+    // The just-swiped card keeps flying on its own values: the index flip
+    // happens at swipeCommitDuration (early), long before flyDuration ends,
+    // and must not cut the fly-out short.
+    if (flyingIndex.value === index) {
+      return {
+        transform: [
+          { translateX: flyTx.value },
+          { translateY: flyTy.value },
+          { rotate: `${flyTx.value * T.rotationPerPx}deg` },
+        ],
+        opacity: 1,
+        zIndex: maxVisible + 1,
+      };
+    }
+
+    const offset =
+      (index - activeIndexSv.value + dataLength) % dataLength;
+
+    if (offset === 0) {
       return {
         transform: [
           { translateX: tx.value },
@@ -57,27 +88,28 @@ export function StackCard({
       };
     }
 
+    const visible = offset < maxVisible;
     return {
       transform: [
         {
           scale: interpolate(
             progress.value,
             [0, 1],
-            [1 - T.scaleStep * position, 1 - T.scaleStep * (position - 1)]
+            [1 - T.scaleStep * offset, 1 - T.scaleStep * (offset - 1)]
           ),
         },
         {
           translateY: interpolate(
             progress.value,
             [0, 1],
-            [T.offsetStep * position, T.offsetStep * (position - 1)]
+            [T.offsetStep * offset, T.offsetStep * (offset - 1)]
           ),
         },
       ],
       opacity: visible
         ? interpolate(progress.value, [0, 0.001], [0, 1], Extrapolation.CLAMP)
         : 0,
-      zIndex: visible ? maxVisible - position : -1,
+      zIndex: visible ? maxVisible - offset : -1,
     };
   });
 
