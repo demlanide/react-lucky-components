@@ -1,5 +1,4 @@
-import React, { useRef } from 'react';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import React from 'react';
 import Animated, {
   Extrapolation,
   useAnimatedStyle,
@@ -13,16 +12,19 @@ interface StackCardProps {
   index: number;
   dataLength: number;
   /**
-   * React's view of "is this the top card" — used ONLY for gesture
-   * attachment and pointerEvents. All visual state derives from the shared
-   * values below, so the visuals never wait on a React commit.
+   * React's view of "is this the top card" — used ONLY for pointerEvents.
+   * All visual state derives from the shared values below, so the visuals
+   * never wait on a React commit. The swipe gesture lives on the stack
+   * viewport (one GestureDetector in CardStack), NOT per card: moving a
+   * single gesture instance between detectors breaks it on backward index
+   * jumps — the newly-top detector attaches (new handlerTag) before the old
+   * one detaches, and the detach then drops the just-created handler.
    */
   isTop: boolean;
   activeIndexSv: SharedValue<number>;
   flyingIndex: SharedValue<number>;
   flyTx: SharedValue<number>;
   flyTy: SharedValue<number>;
-  pan: ReturnType<typeof Gesture.Pan>;
   tx: SharedValue<number>;
   ty: SharedValue<number>;
   progress: SharedValue<number>;
@@ -47,7 +49,6 @@ export function StackCard({
   flyingIndex,
   flyTx,
   flyTy,
-  pan,
   tx,
   ty,
   progress,
@@ -55,8 +56,6 @@ export function StackCard({
   style,
   children,
 }: StackCardProps) {
-  const noop = useRef(Gesture.Manual()).current;
-
   const animStyle = useAnimatedStyle(() => {
     // The just-swiped card keeps flying on its own values: the index flip
     // happens at swipeCommitDuration (early), long before flyDuration ends,
@@ -114,13 +113,11 @@ export function StackCard({
   });
 
   return (
-    <GestureDetector gesture={isTop ? pan : noop}>
-      <Animated.View
-        style={[style, animStyle]}
-        pointerEvents={isTop ? 'auto' : 'none'}
-      >
-        {children}
-      </Animated.View>
-    </GestureDetector>
+    <Animated.View
+      style={[style, animStyle]}
+      pointerEvents={isTop ? 'auto' : 'none'}
+    >
+      {children}
+    </Animated.View>
   );
 }

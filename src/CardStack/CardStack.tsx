@@ -1,5 +1,6 @@
 import React, { useImperativeHandle, forwardRef } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { GestureDetector } from 'react-native-gesture-handler';
 import { CARD_STACK_TOKENS as T } from './constants';
 import { useSwipeGesture } from './useSwipeGesture';
 import { StackCard } from './StackCard';
@@ -64,10 +65,10 @@ function CardStackInner<Item>(
   for (let di = 0; di < data.length; di++) {
     const item = data[di];
     const key = keyExtractor(item, di);
-    // React's view of the top card — used only for gesture attachment and
-    // pointerEvents. Visual position derives from activeIndexSv inside the
-    // card's worklet, so a committed swipe restyles all cards atomically on
-    // the UI thread instead of waiting for this component to re-render.
+    // React's view of the top card — used only for pointerEvents. Visual
+    // position derives from activeIndexSv inside the card's worklet, so a
+    // committed swipe restyles all cards atomically on the UI thread instead
+    // of waiting for this component to re-render.
     const isTop = (di - activeIndex + data.length) % data.length === 0;
 
     cards.push(
@@ -80,7 +81,6 @@ function CardStackInner<Item>(
         flyingIndex={flyingIndex}
         flyTx={flyTx}
         flyTy={flyTy}
-        pan={pan}
         tx={tx}
         ty={ty}
         progress={progress}
@@ -115,7 +115,14 @@ function CardStackInner<Item>(
           <View style={[styles.dotsSlot, styles.dotsLeft]}>{dots}</View>
         )}
 
-        <View style={styles.cardsViewport}>{cards}</View>
+        {/* ONE detector for the whole stack: the pan is index-agnostic (the
+            top card is resolved via activeIndexSv inside the worklets), and
+            per-card detectors that pass a shared gesture instance around
+            break the handler on backward index jumps (wrap-around / dot
+            press back) — attach-before-detach drops the fresh handlerTag. */}
+        <GestureDetector gesture={pan}>
+          <View style={styles.cardsViewport}>{cards}</View>
+        </GestureDetector>
 
         {dots && isVerticalDots && dotsPosition === 'right' && (
           <View style={[styles.dotsSlot, styles.dotsRight]}>{dots}</View>

@@ -1,7 +1,7 @@
 {
   "name": "@demlanide/react-lucky-components",
   "url": "https://github.com/demlanide/react-lucky-components",
-  "version": "0.1.18",
+  "version": "0.1.19",
   "description": "Styled React Native components: Switch, Tabs (floating glass tab bar), and tab icons",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
