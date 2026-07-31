@@ -31,9 +31,6 @@ export function CardStackDots({
   style,
 }: CardStackDotsProps) {
   const isVertical = position === 'left' || position === 'right';
-  const containerX = useSharedValue(0);
-  const containerY = useSharedValue(0);
-  const containerW = useSharedValue(0);
   const containerH = useSharedValue(0);
   const lastPanIdx = useSharedValue(-1);
   const pressing = useSharedValue(0);
@@ -66,23 +63,23 @@ export function CardStackDots({
 
   const handlePillLayout = useCallback(
     (e: LayoutChangeEvent) => {
-      containerW.value = e.nativeEvent.layout.width;
       containerH.value = e.nativeEvent.layout.height;
-      e.target.measureInWindow?.((x: number, y: number) => {
-        containerX.value = x;
-        containerY.value = y;
-      });
     },
-    [containerW, containerH, containerX, containerY]
+    [containerH]
   );
 
+  // Index math uses the gesture's LOCAL coordinates (e.x/e.y are relative to
+  // the view the detector is attached to — the pill itself). Never derive it
+  // from absoluteX + a measureInWindow'd origin: the one-shot measurement can
+  // land mid-transition (release builds lay out fast enough to hit it) and a
+  // stale origin sends every touch to a clamped index.
   const handlePan = useCallback(
-    (absoluteX: number, absoluteY: number) => {
+    (x: number, y: number) => {
       'worklet';
       if (isVertical) {
         const total = count * dotStep - dotGap;
-        const start = containerY.value + (containerH.value - total) / 2;
-        const idx = Math.round((absoluteY - start) / dotStep);
+        const start = (containerH.value - total) / 2;
+        const idx = Math.round((y - start) / dotStep);
         const clamped = Math.max(0, Math.min(count - 1, idx));
         if (clamped !== lastPanIdx.value) {
           lastPanIdx.value = clamped;
@@ -90,8 +87,7 @@ export function CardStackDots({
         }
         return;
       }
-      const start = containerX.value + D.pillHorizontalPadding;
-      const stripCoord = (absoluteX - start) + offsetSV.value * dotStep;
+      const stripCoord = (x - D.pillHorizontalPadding) + offsetSV.value * dotStep;
       const idx = Math.round(stripCoord / dotStep);
       const clamped = Math.max(0, Math.min(count - 1, idx));
       if (clamped !== lastPanIdx.value) {
@@ -104,8 +100,6 @@ export function CardStackDots({
       dotStep,
       dotGap,
       isVertical,
-      containerX,
-      containerY,
       containerH,
       lastPanIdx,
       onDotPress,
@@ -117,10 +111,10 @@ export function CardStackDots({
     .onBegin((e: GestureStateChangeEvent<PanGestureHandlerEventPayload>) => {
       pressing.value = withTiming(1, { duration: D.pressAnimateIn });
       lastPanIdx.value = -1;
-      handlePan(e.absoluteX, e.absoluteY);
+      handlePan(e.x, e.y);
     })
     .onUpdate((e: GestureUpdateEvent<PanGestureHandlerEventPayload>) => {
-      handlePan(e.absoluteX, e.absoluteY);
+      handlePan(e.x, e.y);
     })
     .onEnd(() => {
       pressing.value = withTiming(0, { duration: D.pressAnimateOut });
