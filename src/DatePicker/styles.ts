@@ -193,4 +193,8 @@ export const ClearButtonText = styled.Text`
 export const CalendarBody = styled.View`
   padding-top: 8px;
   padding-bottom: 16px;
+  /* Fixed at the 6-week maximum a month can span: the sheet keeps ONE height
+     across months, so the month-nav chevrons stay put under a rapidly tapping
+     finger instead of jumping when a 5-row month flips to a 6-row one. */
+  height: ${CALENDAR.cellSize * 6 + 8 + 16}px;
 `;

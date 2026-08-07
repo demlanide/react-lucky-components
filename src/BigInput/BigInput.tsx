@@ -20,9 +20,7 @@ import type { BigInputProps } from './types';
 
 /**
  * The device's decimal separator ('.' or ','). RU/EU locales render the
- * `decimal-pad` with a comma, so "0,5" must be understood as 0.5. We detect it
- * once and, when it's a comma, use a space for thousands grouping so the
- * grouping separator and the decimal separator can never be confused.
+ * `decimal-pad` with a comma, so "0,5" must be understood as 0.5.
  */
 const DECIMAL_SEP: '.' | ',' = (() => {
   try {
@@ -32,7 +30,12 @@ const DECIMAL_SEP: '.' | ',' = (() => {
     return '.';
   }
 })();
-const GROUP_SEP = DECIMAL_SEP === ',' ? ' ' : ',';
+/**
+ * Thousands grouping is a THIN SPACE for every locale: a subtle gap reads as
+ * grouping without competing with the decimal separator ("2 107" vs "2,107"),
+ * and it can never be confused with a comma decimal.
+ */
+const GROUP_SEP = '\u2009';
 
 /**
  * Normalize a displayed/typed value to a clean, parseFloat-friendly string:
@@ -87,6 +90,12 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
     return isNumeral ? formatNumeralDisplay(initial) : initial;
   });
   const lastControlledValueRef = useRef(value);
+  // Grouping count of the currently displayed value — used to detect the
+  // keystrokes where a separator appears/disappears (999→1 000), the only
+  // moments the native field needs an offset reset while focused.
+  const lastGroupSepCountRef = useRef(
+    ((value ?? defaultValue ?? '').match(new RegExp(GROUP_SEP, 'g')) ?? []).length,
+  );
 
   // Auto-shrink: measure how wide the value would render at the base font size
   // and scale it down so long numbers (with thousands separators) never clip.
@@ -118,7 +127,9 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
     if (!isValueControlled) return;
     if (lastControlledValueRef.current === value) return;
     lastControlledValueRef.current = value;
-    setDraftValue(isNumeral ? formatNumeralDisplay(value ?? '') : value ?? '');
+    const next = isNumeral ? formatNumeralDisplay(value ?? '') : value ?? '';
+    lastGroupSepCountRef.current = (next.match(new RegExp(GROUP_SEP, 'g')) ?? []).length;
+    setDraftValue(next);
   }, [isNumeral, isValueControlled, value]);
 
   useEffect(() => {
@@ -167,9 +178,29 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
   const handleChangeText = useCallback(
     (text: string) => {
       // For numeral inputs, show thousands separators but emit a clean
-      // (comma-free) value so consumers can parseFloat() it directly.
+      // (separator-free) value so consumers can parseFloat() it directly.
       const emitted = isNumeral ? sanitizeNumeral(text) : text;
-      setDraftValue(isNumeral ? formatNumeralDisplay(emitted) : text);
+      const formatted = isNumeral ? formatNumeralDisplay(emitted) : text;
+      setDraftValue(formatted);
+
+      // iOS: inserting/removing a grouping separator makes the text longer or
+      // shorter than what the user typed; UITextField's intrinsic width catches
+      // up a frame later and its stale scroll offset clips the leading digit
+      // ("3 010" shows as " 010"). On exactly those keystrokes, re-set the
+      // native text next frame — offset resets, caret lands at the end (where
+      // amount entry lives anyway).
+      if (isNumeral && Platform.OS === 'ios') {
+        const sepCount = (formatted.match(new RegExp(GROUP_SEP, 'g')) ?? []).length;
+        if (sepCount !== lastGroupSepCountRef.current) {
+          lastGroupSepCountRef.current = sepCount;
+          requestAnimationFrame(() => {
+            const node = textInputRef.current;
+            node?.setNativeProps({ text: '' });
+            node?.setNativeProps({ text: formatted });
+          });
+        }
+      }
+
       if (!onChangeText) return;
 
       if (isValueControlled) {
@@ -182,6 +213,24 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
       onChangeText(emitted);
     },
     [isNumeral, isValueControlled, onChangeText],
+  );
+
+  // iOS keeps UITextField's internal scroll offset from the last focused edit
+  // when the controlled value is reformatted mid-typing (inserting a grouping
+  // separator shifts the text). Blurred, that stale offset clips the LAST
+  // digit ("2 107" renders as "2 10"); focused again, the digit "reappears".
+  // Re-setting the native text on blur forces a fresh layout at offset zero.
+  const handleValueBlur = useCallback(
+    (e: unknown) => {
+      if (isNumeral && Platform.OS === 'ios') {
+        const node = textInputRef.current;
+        node?.setNativeProps({ text: '' });
+        node?.setNativeProps({ text: draftValue });
+      }
+      (textInputProps.onBlur as ((ev: unknown) => void) | undefined)?.(e);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [draftValue, isNumeral, textInputProps.onBlur],
   );
 
   const openDetailPicker = useCallback(() => {
@@ -220,6 +269,7 @@ export const BigInput = forwardRef<TextInput, BigInputProps>(function BigInput({
             defaultValue={isValueControlled ? undefined : defaultValue}
             editable={editable}
             onChangeText={handleChangeText}
+            onBlur={handleValueBlur}
             keyboardType={isNumeral ? (textInputProps.keyboardType ?? 'decimal-pad') : textInputProps.keyboardType}
             placeholder={textInputProps.placeholder ?? ''}
             placeholderTextColor={placeholderTextColor}
