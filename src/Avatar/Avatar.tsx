@@ -31,6 +31,7 @@ export function Avatar({
   noDetails = false,
   shapes,
   onPhotoChange,
+  onNamePress,
   testID,
   accessibilityLabel,
 }: AvatarProps) {
@@ -117,14 +118,28 @@ export function Avatar({
     </Container>
   );
 
+  const nameText = name && (
+    <AvatarName
+      numberOfLines={1}
+    >
+      {name}
+    </AvatarName>
+  );
+
   const nameNode = (
     <AvatarNameContainer>
-      {name && (
-        <AvatarName
-          numberOfLines={1}
+      {onNamePress ? (
+        <Pressable
+          onPress={onNamePress}
+          accessibilityRole="button"
+          accessibilityLabel={name}
+          hitSlop={{ top: 8, bottom: 8, left: 16, right: 16 }}
+          testID="avatar-name-button"
         >
-          {name}
-        </AvatarName>
+          {nameText}
+        </Pressable>
+      ) : (
+        nameText
       )}
       {email && (
         <AvatarEmail

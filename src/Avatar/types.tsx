@@ -27,6 +27,8 @@ export interface AvatarProps {
   shapes?: AvatarShape;
   /** Called when the user taps the edit badge. Use this to open gallery/camera and then pass the selected image to your API. */
   onPhotoChange?: (imageUri: string) => void;
+  /** Called when the user taps the name. When omitted the name is plain, non-interactive text. */
+  onNamePress?: () => void;
   /** Forwarded to root container. */
   testID?: string;
   /** Custom accessibility label. */
